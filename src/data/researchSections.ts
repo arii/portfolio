@@ -1,7 +1,7 @@
 // Plain, import-free module: also loaded by scripts/generate-sitemap.js (node) and scripts/generate-spa-stubs.js (tsx).
 export type PrimarySection = 'research' | 'devai';
 
-export const RESEARCH_ONLY_SLUGS: readonly string[] = [
+const RESEARCH_ONLY_SLUGS: readonly string[] = [
   'bwsi-racecar',
   'delivery-bots',
   'leac-monitoring-software',

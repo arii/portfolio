@@ -86,10 +86,6 @@ export function parseCodeReviewVerdict(feedback: string): 'pass' | 'fail' | 'war
   return 'pass';
 }
 
-export function parseCodeReviewState(feedback: string): CodeReviewState | undefined {
-  return parseCodeReviewStateDetailed(feedback).state;
-}
-
 /**
  * Validates the findings schema to ensure all required fields are present.
  * Performs deep type checking to avoid runtime crashes on malformed LLM output.
