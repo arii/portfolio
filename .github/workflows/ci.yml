@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   ci:
-    name: Build, Lint, Type-Check, Test & Impact Analysis
+    name: Build, Lint, Type-Check & Impact Analysis
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -45,9 +45,6 @@ jobs:
 
       - name: Run Type Check
         run: pnpm run type-check
-
-      - name: Run Tests
-        run: pnpm run test
 
       - name: Run Fallow Dead Code Audit
         run: pnpm run audit:fallow

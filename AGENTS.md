@@ -81,3 +81,5 @@ To run these tools locally:
    - Run `pnpm run impact:gemini-review` to trigger visual UX audits of layout shifts or issues using the Gemini API.
    - Run `pnpm run impact:gemini-code-review` to trigger regular code reviews.
 
+All changes must be verified through functional integration tests. Unit tests are deprecated and should not be added.
+
