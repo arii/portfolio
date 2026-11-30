@@ -32,8 +32,8 @@ coverage
 # Bower dependency directory (https://bower.io/)
 bower_components
 
-# node-modules
-node_modules/
+# node-modules (no trailing slash: also blocks a stray *file* named node_modules)
+node_modules
 .pnpm-store/
 jspm_packages/
 
