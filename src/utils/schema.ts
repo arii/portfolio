@@ -98,6 +98,7 @@ function normalizeUrlPath(pathStr: string): string {
   return normalized;
 }
 
+// fallow-ignore-next-line unused-export -- consumed internally by getPersonAndProfileSchema
 export function getOrganizationSchema() {
   return {
     '@type': ['ProfessionalService', 'Organization'],
@@ -147,6 +148,7 @@ export function getOrganizationSchema() {
   };
 }
 
+// fallow-ignore-next-line unused-export -- consumed internally by getPersonAndProfileSchema
 export function getSiteNavigationSchema() {
   return NAV_ITEMS.map((item, index) => {
     const normPath = normalizeUrlPath(item.path);
