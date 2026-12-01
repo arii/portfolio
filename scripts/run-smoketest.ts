@@ -14,10 +14,19 @@ const IGNORED_ERRORS = [
   /Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin/
 ];
 
+// Report-only CSP violations are diagnostics only ("...report-only... no action was taken"),
+// so they must not fail the smoke test. Chromium logs them as console errors from the
+// violating (cross-origin) frame, e.g. Google's iframe reporting `frame-ancestors 'self'`.
+const REPORT_ONLY_CSP = /report-only[\s\S]*no action was taken|no action was taken[\s\S]*report-only/i;
+
 function isIgnored(msg: string): boolean {
   return IGNORED_ERRORS.some(pattern =>
     pattern instanceof RegExp ? pattern.test(msg) : msg.includes(pattern)
   );
+}
+
+function isReportOnlyCspWarning(msg: string): boolean {
+  return /report-only/i.test(msg) && REPORT_ONLY_CSP.test(msg);
 }
 
 async function autoscroll(page: any) {
@@ -57,7 +66,7 @@ async function main() {
     const pageErrors: string[] = [];
 
     page.on('console', (msg) => {
-      if (msg.type() === 'error' && !isIgnored(msg.text())) {
+      if (msg.type() === 'error' && !isIgnored(msg.text()) && !isReportOnlyCspWarning(msg.text())) {
         consoleErrors.push(`[Console Error] ${msg.text()}`);
       }
     });
