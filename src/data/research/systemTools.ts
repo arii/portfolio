@@ -12,11 +12,7 @@ export const systemTools: ResearchTool[] = [
     canonicalPath: '/devai/gitops-pr-reviewer/',
     image: '/assets/research/boomtick-devai-tools/boomtick-cli-audit.webp',
     imageAlt: 'Boomtick CLI audit and health check terminal output',
-    sourceUrl: 'https://github.com/arii/boomtick',
-    parentFlagship: {
-      id: 'boomtick',
-      title: 'Boomtick'
-    }
+    sourceUrl: 'https://github.com/arii/boomtick'
   },
   {
     id: 'deployment-impact-analyzer',

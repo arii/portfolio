@@ -15,17 +15,6 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
     ? tool.canonicalPath.replace(/^\/?(research|devai)\//, '').replace(/^\//, '').replace(/\/+$/, '')
     : '';
 
-  const handleParentClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    e.preventDefault();
-    const el = document.getElementById('flagship');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.hash = '#flagship';
-    }
-  };
-
   return (
     <article
       className={`p-4 bg-surface/50 border border-line rounded-2xl transition-all space-y-2 relative group ${
@@ -85,19 +74,6 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
       {tool.metrics && (
         <div className="pointer-events-none text-[11px] font-semibold text-accent z-10 relative">
           {tool.metrics}
-        </div>
-      )}
-
-      {tool.parentFlagship && (
-        <div className="pt-0.5 z-10 relative">
-          <a
-            href="#flagship"
-            onClick={handleParentClick}
-            className="inline-flex items-center gap-1 text-[10px] bg-accent/10 text-accent hover:bg-accent/20 border border-accent/20 px-2 py-0.5 rounded-md font-medium transition-colors focus:outline-none focus:ring-1 focus:ring-accent"
-            aria-label={`Part of ${tool.parentFlagship.title} flagship project`}
-          >
-            <span>Part of <strong className="font-semibold">{tool.parentFlagship.title}</strong></span>
-          </a>
         </div>
       )}
 
