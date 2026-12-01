@@ -1,5 +1,5 @@
 import { chromium } from '@playwright/test';
-import { startPreview, stopPreview, waitForServer } from './impact-review-utils';
+import { startPreview, stopPreview } from './impact-review-utils';
 import path from 'path';
 import fs from 'fs';
 
@@ -44,9 +44,10 @@ async function autoscroll(page: any) {
 async function main() {
   console.log('🚀 Starting Smoke Test with Autoscroll...');
   const server = startPreview(process.cwd(), PORT);
+  let exitCode = 0;
 
   try {
-    await waitForServer(BASE_URL);
+    await server.ready;
     console.log(`✅ Server is ready at ${BASE_URL}`);
 
     const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
@@ -179,18 +180,22 @@ async function main() {
 
     if (hasFailure) {
       console.error('❌ Smoke test completed with failures.');
-      process.exit(1);
+      exitCode = 1;
     } else {
       console.log(`✅ Smoke test completed successfully! Visited ${visited.size} pages.`);
-      process.exit(0);
+      exitCode = 0;
     }
 
   } catch (error) {
     console.error('❌ Smoke test crashed:', error);
-    process.exit(1);
+    exitCode = 1;
   } finally {
     stopPreview(server);
+    process.exitCode = exitCode;
   }
 }
 
-main();
+main().catch(error => {
+  console.error('❌ Smoke test failed:', error);
+  process.exitCode = 1;
+});

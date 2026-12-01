@@ -1,4 +1,6 @@
 import { spawn, type ChildProcess } from 'child_process';
+import { createInterface } from 'node:readline';
+import { stripVTControlCharacters } from 'node:util';
 import fs from 'fs';
 import path from 'path';
 import { ARTIFACTS_DIR, DOM_REVIEW_DIR, VISUAL_SUMMARY_PATH } from './visualReviewConstants';
@@ -165,39 +167,51 @@ export function combinedSeverity(...severities: Array<'LOW' | 'MEDIUM' | 'HIGH' 
   return 'LOW';
 }
 
-export function startPreview(cwd: string, port: number): ChildProcess {
-  const child = spawn('pnpm', ['exec', 'vite', 'preview', '--host', '127.0.0.1', '--port', String(port)], {
+type Preview = {
+  child: ChildProcess;
+  ready: Promise<void>;
+};
+
+export function startPreview(cwd: string, port: number): Preview {
+  const child = spawn('pnpm', ['exec', 'vite', 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
     cwd,
     stdio: ['ignore', 'pipe', 'pipe'],
     env: {
       ...process.env,
       VITE_BASE_PATH: '/'
-    }
+    },
+    detached: true
   });
 
   child.stdout?.on('data', data => process.stdout.write(`[preview:${port}] ${String(data)}`));
   child.stderr?.on('data', data => process.stderr.write(`[preview:${port}] ${String(data)}`));
 
-  return child;
-}
-
-export async function waitForServer(url: string, timeoutMs = 30_000): Promise<void> {
-  const started = Date.now();
-  while (Date.now() - started < timeoutMs) {
-    try {
-      const response = await fetch(url);
-      if (response.ok || response.status < 500) return;
-    } catch {
-      // Retry until timeout.
+  const url = `http://127.0.0.1:${port}/`;
+  const ready = new Promise<void>((resolve, reject) => {
+    const lines = createInterface({ input: child.stdout! });
+    function finish(error?: Error) {
+      clearTimeout(timer);
+      lines.close();
+      child.stdout?.resume();
+      child.off('exit', onExit);
+      if (error) reject(error);
+      else resolve();
     }
-    await new Promise(resolve => setTimeout(resolve, 500));
-  }
+    function onExit(code: number | null, signal: string | null) {
+      finish(new Error(`Preview process exited with ${signal ?? `code ${code}`} before listening at ${url}`));
+    }
+    const timer = setTimeout(() => finish(new Error(`Timed out waiting for preview to listen at ${url}`)), 30_000);
+    child.once('error', finish);
+    child.once('exit', onExit);
+    lines.on('line', line => {
+      const match = stripVTControlCharacters(line).trim().match(/^➜\s+Local:\s+(\S+)$/);
+      if (match?.[1] === url && child.exitCode === null && child.signalCode === null) finish();
+    });
+  });
 
-  throw new Error(`Timed out waiting for ${url}`);
+  return { child, ready };
 }
 
-export function stopPreview(child: ChildProcess): void {
-  if (!child.killed) {
-    child.kill('SIGTERM');
-  }
+export function stopPreview({ child }: Preview): void {
+  process.kill(-child.pid!, 'SIGTERM');
 }
