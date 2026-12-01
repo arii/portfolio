@@ -15,7 +15,6 @@ import {
   startPreview,
   stopPreview,
   visualSeverity,
-  waitForServer,
   type VisualRouteSummary,
   type LayoutMetrics,
   type LayoutValidation
@@ -345,7 +344,7 @@ async function main(): Promise<void> {
   const CONCURRENCY = isNaN(rawConcurrency) || rawConcurrency < 1 ? 3 : Math.min(rawConcurrency, 10);
 
   try {
-    await Promise.all([waitForServer(baseUrl), waitForServer(headUrl)]);
+    await Promise.all([basePreview.ready, headPreview.ready]);
 
     const baseBrowser = await chromium.launch();
     const headBrowser = await chromium.launch();
@@ -395,15 +394,18 @@ async function main(): Promise<void> {
       } catch {
         console.error('❌ Anti-pattern validation failed during visual review phase.');
       }
-      process.exit(1);
+      throw new Error('Visual review detected layout regressions');
     }
   } finally {
-    stopPreview(basePreview);
-    stopPreview(headPreview);
+    try {
+      stopPreview(basePreview);
+    } finally {
+      stopPreview(headPreview);
+    }
   }
 }
 
 main().catch(error => {
   console.error(`❌ Visual diff failed: ${error instanceof Error ? error.message : String(error)}`);
-  process.exit(1);
+  process.exitCode = 1;
 });
