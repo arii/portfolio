@@ -3,7 +3,6 @@ import { ResearchTool } from '@/types/research';
 export const systemTools: ResearchTool[] = [
   {
     id: 'gitops-pr-reviewer',
-    taxonomyBucket: 'infrastructure',
     title: 'Boomtick DevAI PR Reviewer & MCP Architecture',
     subtitle: 'Automated PR Auditing & Dual-Layer Harness',
     description: 'Autonomous LLM-powered PR auditing pipeline and dual-layer harness combining boomtick-mcp for agentic tool calls and td CLI for deterministic execution and GitHub Actions automation.',
@@ -21,7 +20,6 @@ export const systemTools: ResearchTool[] = [
   },
   {
     id: 'deployment-impact-analyzer',
-    taxonomyBucket: 'infrastructure',
     title: 'Visual Impact / UX Audit',
     subtitle: 'VISUAL IMPACT ANALYSIS PIPELINE',
     description: 'Traces code changes through import graphs to execute targeted Playwright visual validation, catching layout shifts from AI-generated code and cutting screenshot volume by up to 90%.',
@@ -36,7 +34,6 @@ export const systemTools: ResearchTool[] = [
   },
   {
     id: 'ai-experiments',
-    taxonomyBucket: 'infrastructure',
     title: 'AI Experiments & RAG Pipelines',
     subtitle: 'WCS Scraper, Ecommerce Automation, and AI Blog Drafter',
     description: 'A collection of custom developer tools, background ETL pipelines, vector-indexed RAG retrieval systems, and automated merchandising workflows.',
@@ -49,8 +46,6 @@ export const systemTools: ResearchTool[] = [
   },
   {
     id: 'versiontruth',
-    inDevMessage: { highlight: '⚠ Hackathon submission (NandaHack, 2026)', rest: '(not yet in production)' },
-    taxonomyBucket: 'infrastructure',
     title: 'VersionTruth: Eliminating Version Hallucinations in Agentic CI',
     subtitle: 'The antidote to version hallucinations',
     description: 'I created a tool that provides real-time ground-truth for npm, Node, and GitHub Actions, built as a live agent skill for NandaHack.',

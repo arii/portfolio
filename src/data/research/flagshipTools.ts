@@ -3,7 +3,6 @@ import { ResearchTool } from '@/types/research';
 export const flagshipTools: ResearchTool[] = [
   {
     id: 'boomtick',
-    taxonomyBucket: 'infrastructure',
     title: 'Boomtick',
     subtitle: 'AGENTIC DEVAI HARNESS & MCP ARCHITECTURE',
     description: 'Autonomous developer agent harness, MCP protocol server (boomtick-mcp), and deterministic CLI toolkit (td) that automates PR code reviews, triage workflows, and repository health audits across multi-model AI pipelines.',
@@ -23,7 +22,6 @@ export const flagshipTools: ResearchTool[] = [
   },
   {
     id: 'sf-promises',
-    taxonomyBucket: 'infrastructure',
     title: 'SF Promises',
     subtitle: 'SOURCED VERDICTS ON SF PUBLIC COMMITMENTS',
     description: 'Agentic verification pipeline that tracks San Francisco public promises against archived official sources: verbatim extraction, adversarial kept/broken advocates, and a deterministic code-only arbitrator with quarantine gating. Winner of "Best Use Of Keenable" at the Archil "Agents need solid ground" Hackathon.',
@@ -43,7 +41,6 @@ export const flagshipTools: ResearchTool[] = [
   },
   {
     id: 'wcs-navigator',
-    taxonomyBucket: 'product',
     title: 'WCS Navigator',
     subtitle: 'WCS COMMUNITY PLATFORM & RAG PIPELINES',
     description: 'Full-stack West Coast Swing event navigation platform featuring automated WSDC event scraping, ETL pipelines, vector-indexed RAG content retrieval, and integrated merchandising automation.',
@@ -63,8 +60,6 @@ export const flagshipTools: ResearchTool[] = [
   },
   {
     id: 'hrm-flagship',
-    inDevMessage: { highlight: 'Intended to run locally on your own server.', rest: ' No live site available.' },
-    taxonomyBucket: 'product',
     title: 'HRM (Heart Rate Monitor)',
     description: "Real-time Web Bluetooth HR telemetry synchronized across multi-client sessions via WebSockets, featuring dynamic zone calculations, Spotify SDK automation, and workout analytics. Originally prototyped in 2020 for remote training, HRM's v2 rewrite served as the foundational testbed for RepoAuditor and autonomous CI/CD PR review guardrails.",
     shortDescription: 'Real-time Web Bluetooth heart-rate telemetry synced across clients via WebSockets.',
@@ -82,8 +77,6 @@ export const flagshipTools: ResearchTool[] = [
   },
   {
     id: 'repo-auditor-ai',
-    inDevMessage: { highlight: 'Development is inactive.', rest: ' This historical project is no longer maintained.' },
-    taxonomyBucket: 'product',
     title: 'RepoAuditor AI',
     description: 'A GitHub-focused DevAI workflow console for inspecting pull requests, analyzing workflow health, generating structured AI-assisted review output, creating follow-up issues, and coordinating Jules coding-agent dispatch. Built on Jules and GitHub Actions with CI/CD; now retired.',
     shortDescription: 'GitHub DevAI console for PR inspection, AI reviews, and Jules agent coordination.',
@@ -101,8 +94,6 @@ export const flagshipTools: ResearchTool[] = [
   },
   {
     id: 'boomtick-blog',
-    inDevMessage: { highlight: 'RAG + LLM tooling in active development.', rest: ' This site is the production environment where I am building and validating those pipelines.' },
-    taxonomyBucket: 'product',
     title: 'BoomTick.blog',
     subtitle: 'LIVE DEVELOPMENT ENVIRONMENT',
     description: 'I built a West Coast Swing community platform and active testbed for RAG pipelines and LLM-assisted content workflows currently in development. Includes SEO-optimized publishing, analytics, and experiments with Printful API integration for automated merch listing generation.',
@@ -123,7 +114,6 @@ export const flagshipTools: ResearchTool[] = [
   },
   {
     id: 'phd-thesis',
-    taxonomyBucket: 'product',
     title: 'Reliably Arranging Objects',
     subtitle: 'MIT CSAIL PH.D. THESIS',
     description: 'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions to increase assembly reliability from 1.9% to 80.7% on a PR2 robot.',
@@ -141,7 +131,6 @@ export const flagshipTools: ResearchTool[] = [
   },
   {
     id: 'masters-thesis',
-    taxonomyBucket: 'product',
     title: 'Learning a Strategy for Whole-Arm Grasping',
     subtitle: 'MIT S.M. THESIS, CSAIL',
     description: 'I investigated reinforcement learning policies for bimanual and whole-arm grasping of bulky, irregular objects under real-world physical uncertainty. I formulated contact-rich control strategies that use compliant arm surfaces and multi-modal feedback to stabilize grasping without prior geometric part models.',

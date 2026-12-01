@@ -20,7 +20,6 @@ export interface ResearchTool {
   description: string;
   shortDescription?: string;
   category: string;
-  taxonomyBucket?: 'product' | 'infrastructure';
   status: string;
   tags: string[];
   canonicalPath?: string;
@@ -33,14 +32,9 @@ export interface ResearchTool {
   programmingLanguage?: string | string[];
   applicationCategory?: string;
   isFlagship?: boolean;
-  excludeFromEngineeringTools?: boolean;
   image?: string;
   imageAlt?: string;
   metrics?: string;
-  inDevMessage?: {
-    highlight: string;
-    rest: string;
-  };
   customPreview?: {
     logo: { prefix: string; accent: string; suffix: string };
     headline: { text: string; accent?: string }[];
