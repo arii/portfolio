@@ -3,7 +3,6 @@ import { ResearchTool } from '@/types/research';
 export const autonomousTools: ResearchTool[] = [
   {
     id: 'duckietown',
-    taxonomyBucket: 'infrastructure',
     title: 'MIT Duckietown (Autonomous Taxi Fleet)',
     description: 'An open-source, low-cost robotics education and research platform for autonomous driving, multi-agent fleet coordination, and lane tracking for rubber ducks.',
     category: 'Robotics & Autonomy',
@@ -17,7 +16,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'bwsi-racecar',
-    taxonomyBucket: 'infrastructure',
     title: 'BeaverWorks Summer Institute (RACECAR)',
     description: 'I led instruction and developed curricula for autonomous miniature racecars with labs on visual servoing, motion planning, and ROS (ISEC 2017 & AAAI/EAAI Model AI Publication).',
     category: 'Education',
@@ -31,7 +29,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'delivery-bots',
-    taxonomyBucket: 'infrastructure',
     title: 'Delivery Bots (Multi-Robot Coordination under Uncertainty)',
     description: 'Decentralized multi-agent package delivery in dynamic human environments (RSS 2015 Best Paper Finalist & IJRR journal publication).',
     category: 'Robotics & Autonomy',
@@ -44,7 +41,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'graduate-engineering-projects',
-    taxonomyBucket: 'infrastructure',
     title: 'Graduate Engineering Projects',
     subtitle: 'MIT Advanced Systems',
     description: 'I built advanced graduate-level engineering systems at MIT spanning real-time computer vision control, ordinal machine learning ranking, and parameterized hardware accelerators.',
@@ -74,7 +70,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'boop-light-detector',
-    taxonomyBucket: 'product',
     title: 'Boop Light Detector',
     description: 'I developed an iOS app for blind and visually impaired users to detect light levels (from daylight to lamps) and interpret values through sound.',
     category: 'Software',
@@ -89,7 +84,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'feels',
-    taxonomyBucket: 'product',
     title: 'Feels',
     description: 'I co-built an online data collection and training platform that classifies a sealed cup\'s contents (liquid, candy, or screws) from motor torques alone using a lift–swirl–predict routine, with 86–89% empty detection on the stock arm.',
     category: 'Robotics & Manipulation',
@@ -103,7 +97,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'light-therapy-mit',
-    taxonomyBucket: 'infrastructure',
     title: 'Light Therapy at MIT',
     description: 'I launched a campus-wide seasonal affective disorder (SAD) wellness initiative funded by the MindHandHeart Innovation Fund.',
     category: 'Community Health & Wellness',
@@ -117,7 +110,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'leac-monitoring-software',
-    taxonomyBucket: 'infrastructure',
     title: 'Lab Energy Assessment Center (LEAC)',
     description: 'I created network monitoring software to analyze lab energy consumption as the Lead Technology Developer in collaboration with MIT Green Labs and MIT Sustainability.',
     category: 'Software',
@@ -130,7 +122,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'robocon-mit',
-    taxonomyBucket: 'infrastructure',
     title: 'RoboCon Technical Workshop Platform',
     description: 'I served as committee chairperson and lead web designer for the inaugural cross-departmental robotics workshop at MIT.',
     category: 'Web',
@@ -143,7 +134,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'cad-cam-dental-workflow',
-    taxonomyBucket: 'product',
     title: 'CAD/CAM Robotic Dental Crowning Workflow',
     subtitle: 'UCSC Bionics Lab',
     description: 'I implemented robotic trajectory planning, 6-DOF manipulation, and dynamic registration for autonomous dental crowning and implant preparation with Dr. Jacob Rosen.',
@@ -159,7 +149,6 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'undergraduate-projects',
-    taxonomyBucket: 'infrastructure',
     title: 'Undergraduate Engineering Projects',
     subtitle: 'UCSC Robotics & Hardware Systems',
     description: 'I built foundational undergraduate robotics and embedded hardware projects at UCSC, spanning CMPE 100 logic design, CMPE 121 microprocessor systems, CMPE 118 mechatronics, and custom microcontroller-based LED game side projects.',
