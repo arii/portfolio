@@ -75,6 +75,10 @@ const routes = [
         element: lazyLoad(() => import('@/pages/Consulting')),
       },
       {
+        path: 'projects',
+        element: lazyLoad(() => import('@/pages/Projects')),
+      },
+      {
         path: 'devai',
         element: lazyLoad(() => import('@/pages/DevAI')),
       },
