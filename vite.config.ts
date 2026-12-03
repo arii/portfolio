@@ -1,4 +1,4 @@
-import { defineConfig, Plugin } from 'vitest/config';
+import { defineConfig, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { fileURLToPath } from 'url';
@@ -128,13 +128,6 @@ export default defineConfig(() => {
           },
         },
       },
-    },
-    test: {
-      globals: true,
-      environment: 'jsdom',
-      setupFiles: './src/test/setup.ts',
-      testTimeout: 15000,
-      exclude: ['**/node_modules/**', '**/dist/**', '**/.tmp-main/**', '**/.pnpm-store/**', '**/cypress/**', '**/node_modules-main/**'],
     },
   };
 });
