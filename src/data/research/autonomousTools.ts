@@ -157,21 +157,5 @@ export const autonomousTools: ResearchTool[] = [
     tags: ['Robotics', 'Mechatronics', 'Embedded systems', 'Digital logic', 'Microcontrollers', 'UCSC', 'Hardware'],
     image: '/assets/research/undergraduate-projects/flip_flop.webp',
     canonicalPath: '/research/undergraduate-projects/'
-  },
-  {
-    id: 'robotics-research-trial',
-    title: 'Robotics research trial',
-    description: 'About three-week engagement, Nov 30–Dec 18, 2026: training, fine-tuning, and evaluating policies and world models.',
-    category: 'Robotics & AI',
-    status: 'In progress',
-    tags: ['Policy training', 'Fine-tuning', 'World models', 'Evaluation']
-  },
-  {
-    id: 'language-conditioned-grasping',
-    title: 'Language-conditioned grasping with foundation models',
-    description: 'A self-learning tutorial project: VLM grounding, segmentation, grasp synthesis, and motion planning, all in simulation. In progress.',
-    category: 'Robotics & AI',
-    status: 'In progress',
-    tags: ['VLM', 'Segmentation', 'Grasp synthesis', 'Motion planning', 'Simulation']
   }
 ];
