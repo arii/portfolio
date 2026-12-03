@@ -7,7 +7,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Bot, Briefcase, Cpu, Compass, Server, Cloud, Laptop } from 'lucide-react';
-import { heroContent, PHILOSOPHY_TENETS, FEATURE_CALLOUTS } from '@/data/home';
+import { heroContent, PHILOSOPHY_TENETS, FEATURE_CALLOUTS, RECENT_UPDATE } from '@/data/home';
 import { FEATURED_CARDS } from '@/config/content';
 import HeroPathCard from '@/components/ui/HeroPathCard';
 import SEO from '@/components/SEO';
@@ -72,6 +72,12 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
               {heroContent.bioParagraphs.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
+              <p className="text-sm font-semibold text-accent">
+                Recent:{' '}
+                <Link to={RECENT_UPDATE.href} className="underline underline-offset-4 hover:text-text-main">
+                  {RECENT_UPDATE.text}
+                </Link>
+              </p>
             </div>
           </div>
 

@@ -65,7 +65,7 @@ export const profileData: ProfileData = {
       icon: Award
     }
   ],
-  availability: "Open to Senior/Staff SWE roles, robotics contracts, and DevAI consulting, especially where robotics and AI-assisted engineering overlap.",
+  availability: "Now booking consulting engagements, especially where robotics and AI-assisted engineering overlap.",
   highlights: [
     {
       period: "2026 – Present",

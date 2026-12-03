@@ -9,6 +9,7 @@ export interface SEOProps {
   ogImage?: string;
   twitterCard?: 'summary' | 'summary_large_image';
   jsonLd?: Record<string, any> | Record<string, any>[];
+  noIndex?: boolean;
 }
 
 const DEFAULT_TITLE = 'AI & Robotics Engineering Portfolio | Ariel Anders, PhD';
@@ -25,6 +26,7 @@ const SEO: React.FC<SEOProps> = ({
   ogImage = DEFAULT_IMAGE,
   twitterCard = 'summary_large_image',
   jsonLd,
+  noIndex = false,
 }) => {
   let fullTitle = DEFAULT_TITLE;
   if (title) {
@@ -55,6 +57,7 @@ const SEO: React.FC<SEOProps> = ({
       <title data-rh="true">{fullTitle}</title>
       <meta data-rh="true" name="description" content={description} />
       <link data-rh="true" rel="canonical" href={fullUrl} />
+      {noIndex && <meta data-rh="true" name="robots" content="noindex" />}
 
       {/* Open Graph / Facebook Meta Tags */}
       <meta data-rh="true" property="og:site_name" content="Ariel Anders Portfolio" />

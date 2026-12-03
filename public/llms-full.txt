@@ -14,6 +14,7 @@
 
 - [Home](https://arii.github.io/): Main portfolio landing page highlighting core domain pillars, flagship DevAI tools, and robotics research.
 - [About & Bio](https://arii.github.io/about/): Career background, doctoral research at MIT CSAIL, industry leadership, and consulting services.
+- [Robotics & AI Consulting](https://arii.github.io/consulting/): Navigation and localization reviews, technical audits, and technical diligence for robotics teams, with fixed-scope audits and advisory engagements.
 - [Agentic DevAI Projects](https://arii.github.io/devai/): Showcase of stateful multi-agent developer workflows, MCP servers, CI/CD guardrails, and AI code reviewing infrastructure.
 - [Robotics Research](https://arii.github.io/research/): Comprehensive PhD/Master's thesis research, peer-reviewed publications, motion planning under uncertainty, and hardware projects.
 - [Technical Resume](https://arii.github.io/resume/): Interactive career experience, publication record, technical skills, and downloadable PDF resume.
@@ -1753,8 +1754,6 @@ In every case, the failure is the same: an agent's internal sense of "the latest
 The catalyst for VersionTruth was a recurring failure in agentic code review workflows. When deploying targeted reviewer agents—designed for low token usage, minimal context, and fast execution—both primary coding and reviewer agents confidently recommended downgrading `actions/checkout` to `@v4`.
 
 For historical context, `v4.1.0` was released in September 2023, while `v5.0.1` launched in November 2025, and subsequent stable releases reached `v7.0.0`.
-
-![AI incorrectly flagging v6 as invalid and suggesting a downgrade to v4](/images/studies/ai-incorrect-v4-suggestion.webp)
 
 This represents a classic out-of-distribution data error. The models encountered version tags (e.g., `v6`) released after their training cutoffs. Lacking real-time registry access, they hallucinated that the unfamiliar version was invalid and suggested reverting to the latest version present in their training data.
 
