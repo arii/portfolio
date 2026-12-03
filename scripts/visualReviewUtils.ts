@@ -92,23 +92,27 @@ export function buildVisualReviewPayload(summary: VisualRouteSummary): Array<{ t
 
   // 1. Grab the DOM diff for ground truth
   const routeDomDir = path.join(DOM_REVIEW_DIR, summary.slug);
-  const domDiffPath = path.join(routeDomDir, 'diff.txt');
+  const domDiffPath = path.join(routeDomDir, `diff${summary.suffix}.txt`);
   let domDiffContext = 'No DOM diff available.';
   if (fs.existsSync(domDiffPath)) {
     const diffContent = fs.readFileSync(domDiffPath, 'utf8');
     domDiffContext = diffContent.length > 3000
       ? diffContent.slice(0, 3000) + '\n...[TRUNCATED]'
       : diffContent;
+  } else {
+    console.warn(`Missing DOM text diff: ${domDiffPath}`);
   }
 
   // 2. Grab the DOM structure diff
-  const structureDiffPath = path.join(routeDomDir, 'structure-diff.txt');
+  const structureDiffPath = path.join(routeDomDir, `structure-diff${summary.suffix}.txt`);
   let structureDiffContext = 'No DOM structure diff available.';
   if (fs.existsSync(structureDiffPath)) {
     const diffContent = fs.readFileSync(structureDiffPath, 'utf8');
     structureDiffContext = diffContent.length > 2000
       ? diffContent.slice(0, 2000) + '\n...[TRUNCATED]'
       : diffContent;
+  } else {
+    console.warn(`Missing DOM structure diff: ${structureDiffPath}`);
   }
 
   // 3. Build the payload

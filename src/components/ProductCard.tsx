@@ -14,7 +14,6 @@ export interface ProductCardProps {
 // screenshots are not referenced from their data entry.
 function getCardImage(tool: ResearchTool): string | null {
   if (tool.id === 'hrm-flagship') return '/assets/research/hrm-flagship.webp';
-  if (tool.id === 'repo-auditor-ai') return '/assets/research/repo-auditor-ai.webp';
   return tool.image || null;
 }
 
@@ -54,9 +53,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate, onImageClic
           </h3>
           <div className="flex items-center space-x-1.5 bg-bg border border-line px-2 py-1 rounded-md shrink-0">
             <span className={`w-2 h-2 rounded-md ${
-              tool.status === 'Live' ? 'bg-accent' :
-              tool.status === 'Local only' ? 'bg-accent' :
-              tool.status === 'In development' ? 'bg-accent-sky' : 'bg-muted-foreground'
+              tool.status === 'Live' ? 'bg-accent' : 'bg-muted-foreground'
             }`}></span>
             <span className="text-xs font-semibold text-text-main pr-0.5">{tool.status}</span>
           </div>

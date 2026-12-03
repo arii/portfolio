@@ -22,8 +22,8 @@ export const IMPACT_CONFIG = {
   // Global triggers and fallback URLs
   GLOBAL_TRIGGERS: [
     'src/App.tsx',
-    'src/config/routes.ts',
-    'src/layouts/MainLayout.tsx',
+    'src/main.tsx',
+    'src/components/Layout.tsx',
     'src/index.css'
   ],
   DEFAULT_STATIC_PAGES: [
@@ -43,9 +43,7 @@ export const IMPACT_CONFIG = {
   } as Record<string, string>,
 
   // Content folder to URL prefix mapping
-  CONTENT_MAP: {
-    'src/content/research/': '/devai/'
-  } as Record<string, string>,
+  RESEARCH_CONTENT_DIR: 'src/content/research/',
 
   // Performance and resource limits
   MAX_BUFFER: 10 * 1024 * 1024 // 10MB buffer for large dependency graphs
