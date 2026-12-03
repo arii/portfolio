@@ -25,12 +25,6 @@
     "audit:dependencies": "pnpm audit --audit-level high",
     "verify": "run-s lint type-check audit:dead-code audit:duplication audit:dependencies",
     "ci:local": "pnpm run verify",
-    "impact:analysis": "tsx scripts/impact-analysis.ts",
-    "impact:build-main": "tsx scripts/impact-build-main.ts",
-    "impact:visual-diff": "tsx scripts/impact-visual-diff.ts",
-    "impact:dom-diff": "NODE_OPTIONS=--max-old-space-size=8192 tsx scripts/impact-dom-diff.ts",
-    "impact:gemini-review": "tsx scripts/impact-ai-review.ts gemini",
-    "impact:gemini-code-review": "tsx scripts/impact-ai-code-review.ts gemini",
     "test:smoke": "tsx scripts/run-smoketest.ts"
   },
   "knip": {
