@@ -13,6 +13,7 @@ export const DEVAI_SMALLER_TOOLS: SmallerTool[] = [
     name: 'BackUp',
     description:
       'a free posture coach that runs entirely in your browser. Camera frames never leave the tab.',
+    href: 'https://arii.github.io/posture-guard/app/',
   },
   {
     id: 'localform-ai',

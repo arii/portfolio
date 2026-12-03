@@ -37,14 +37,8 @@ export const heroContent: HeroContent = {
   title: 'Roboticist & Senior Software Engineer',
   bioParagraphs: [
     'I build reliable software for robotics and autonomous systems, from motion planning and localization to production infrastructure and AI-assisted development.',
-    'Now booking consulting engagements for teams shipping autonomous systems: technical audits, advisory, and diligence.',
+    'Available for senior/staff engineering leadership, technical audits, and advisory for teams shipping autonomous systems.',
   ],
-};
-
-// Single "Recent" line under the homepage bio, linking to the SF Promises write-up.
-export const RECENT_UPDATE = {
-  text: 'SF Promises won "Best Use Of Keenable" at the Archil Hackathon.',
-  href: '/devai/sf-promises',
 };
 
 export const PHILOSOPHY_TENETS: PhilosophyTenet[] = [
