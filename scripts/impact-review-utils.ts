@@ -2,8 +2,17 @@ import { spawn, type ChildProcess } from 'child_process';
 import { createInterface } from 'node:readline';
 import { stripVTControlCharacters } from 'node:util';
 import fs from 'fs';
+import type { Page } from '@playwright/test';
 import path from 'path';
 import { ARTIFACTS_DIR, DOM_REVIEW_DIR, VISUAL_SUMMARY_PATH } from './visualReviewConstants';
+
+export async function assertRouteContent(page: Page, canonicalPath: string): Promise<void> {
+  await page.waitForFunction(expected => {
+    const link = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')).at(-1);
+    const pathname = link ? new URL(link.href).pathname.replace(/\/$/, '') || '/' : '';
+    return pathname === expected && !!document.querySelector('main h1');
+  }, canonicalPath.replace(/\/$/, '') || '/', { timeout: 5000 });
+}
 
 export interface ImpactAnalysisArtifact {
   routes?: string[];

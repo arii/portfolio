@@ -42,9 +42,17 @@ Agents working in this workspace must strictly adhere to the following tool hier
 
 # Project-Specific Agent Instructions
 
+For manual commands that expect workspace-installed executables on `PATH`,
+use `scripts/resolve-cli.sh <command> [args...]`. This wrapper is not part of
+the application or CI; use normal `pnpm run` for package scripts.
+
 This file contains rules and instructions for AI agents working on this portfolio codebase.
 
 ## YouTube Video Embedding Guidelines
+
+`scripts/youtube-to-gif.py` is a manual capture tool for clipping a YouTube
+video to a research-page preview. Run it with `--help` for its options; the
+conversion requires ffmpeg and downloads the source video.
 
 When referencing YouTube videos in markdown files (under `src/content/`):
 
@@ -82,4 +90,3 @@ To run these tools locally:
    - Run `pnpm run impact:gemini-code-review` to trigger regular code reviews.
 
 All changes must be verified through functional integration tests. Unit tests are deprecated and should not be added.
-

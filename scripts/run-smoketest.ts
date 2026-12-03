@@ -1,10 +1,13 @@
 import { chromium } from '@playwright/test';
-import { startPreview, stopPreview } from './impact-review-utils';
+import { assertRouteContent, startPreview, stopPreview } from './impact-review-utils';
+import { canonicalArticleUrl } from './impact-analysis-utils';
 import path from 'path';
 import fs from 'fs';
 
 const PORT = 4175;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
+const BASE_PATH = ('/' + (process.env.VITE_BASE_PATH || '') + '/').replace(/\/+/g, '/');
+const siteUrl = (route: string) => new URL(route.replace(/^\//, ''), BASE_URL + BASE_PATH).href;
 
 const IGNORED_ERRORS = [
   /Vercel Web Analytics/,
@@ -80,12 +83,8 @@ async function main() {
     // Start with the home page and core pages
     const visited = new Set<string>();
     const queue: string[] = [
-      `${BASE_URL}/#/`,
-      `${BASE_URL}/#/devai`,
-      `${BASE_URL}/#/research`,
-      `${BASE_URL}/#/resume`,
-      `${BASE_URL}/#/about`
-    ];
+      '/', '/devai', '/research', '/resume', '/about', '/consulting'
+    ].map(siteUrl);
 
     // Find all markdown content files to queue individual detail pages
     const contentDir = path.join(process.cwd(), 'src/content/research');
@@ -93,8 +92,7 @@ async function main() {
       const mdFiles = fs.readdirSync(contentDir).filter(file => file.endsWith('.md'));
       const slugs = mdFiles.map(file => file.replace('.md', ''));
       for (const slug of slugs) {
-        queue.push(`${BASE_URL}/#/research/${slug}`);
-        queue.push(`${BASE_URL}/#/devai/${slug}`);
+        queue.push(siteUrl(canonicalArticleUrl(path.join(contentDir, `${slug}.md`))));
       }
     }
 
@@ -117,18 +115,20 @@ async function main() {
         response = await page.goto(currentUrl, { waitUntil: 'domcontentloaded', timeout: 10000 });
       }
 
-      // Check HTTP response status (if page is outside HashRouter fallback routing)
+      // Check HTTP response status.
       if (response && response.status() >= 400) {
         console.error(`❌ HTTP Error: Received status code ${response.status()} for ${currentUrl}`);
         hasFailure = true;
       }
 
-      // Check if the page didn't crash or load blank (check for layout main element)
-      const hasMainContent = await page.evaluate(() => {
-        return !!document.querySelector('main') || !!document.querySelector('#root');
-      });
-      if (!hasMainContent) {
-        console.error(`❌ Error: Page loaded blank (missing main/root element) for ${currentUrl}`);
+      const route = '/' + new URL(currentUrl).pathname.slice(BASE_PATH.length);
+      const article = /^\/(devai|research)\/([^/]+)\/?$/.exec(route);
+      const file = article ? path.join(contentDir, `${article[2]}.md`) : null;
+      const expected = file && fs.existsSync(file) ? canonicalArticleUrl(file) : route;
+      try {
+        await assertRouteContent(page, expected === '/portfolio' ? '/devai' : expected);
+      } catch {
+        console.error(`❌ Route content for ${currentUrl} did not match ${expected}`);
         hasFailure = true;
       }
 
@@ -172,13 +172,14 @@ async function main() {
       const internalLinks = await page.evaluate((base) => {
         const anchors = Array.from(document.querySelectorAll('a[href]'));
         return anchors
-          .map(a => (a as HTMLAnchorElement).href)
-          .filter(href => href.startsWith(base));
+          .map(a => new URL((a as HTMLAnchorElement).href))
+          .filter(url => url.origin === base)
+          .map(url => url.origin + url.pathname);
       }, BASE_URL);
 
       for (const link of internalLinks) {
         if (!visited.has(link) && !queue.includes(link)) {
-          if (link.startsWith(`${BASE_URL}/#/`) && !link.includes('/assets/')) {
+          if (new URL(link).pathname.startsWith(BASE_PATH) && !link.includes('/assets/') && !/\.[a-z0-9]+$/i.test(new URL(link).pathname)) {
             queue.push(link);
           }
         }

@@ -13,6 +13,7 @@ export interface VisualReviewState {
 export interface VisualRouteSummary {
   route: string;
   slug: string;
+  suffix: string;
   differencePercent: number;
   severity: 'LOW' | 'MEDIUM' | 'HIGH';
   beforeCroppedPath?: string;

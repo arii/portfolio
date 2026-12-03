@@ -9,6 +9,7 @@ import { PNG } from 'pngjs';
 import sharp from 'sharp';
 import {
   VISUAL_REVIEW_DIR,
+  assertRouteContent,
   ensureDirectory,
   readImpactAnalysis,
   routeToSlug,
@@ -113,10 +114,17 @@ async function captureRoute(
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       const page = await context.newPage();
       try {
-        const hashRoute = route.startsWith('/#') ? route : `/#${route}`;
-        const targetUrl = new URL(hashRoute, base).toString();
+        const appBase = new URL(base);
+        if (appBase.pathname === '/' && process.env.VITE_BASE_PATH) {
+          appBase.pathname = ('/' + process.env.VITE_BASE_PATH + '/').replace(/\/+/g, '/');
+        } else if (!appBase.pathname.endsWith('/')) {
+          appBase.pathname += '/';
+        }
+        const targetUrl = new URL(route.replace(/^\//, ''), appBase).toString();
         // Wait for domcontentloaded, but set a reasonable timeout (e.g., 15s)
-        await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 15_000 });
+        const response = await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 15_000 });
+        if (!response?.ok()) throw new Error(`Route ${route} returned HTTP ${response?.status() ?? 'unknown'}`);
+        await assertRouteContent(page, route);
 
         // Custom wait: ensure body tag is available/loaded
         await page.waitForSelector('body', { state: 'attached', timeout: 5_000 });

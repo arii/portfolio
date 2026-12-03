@@ -1,9 +1,12 @@
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
+import ts from 'typescript';
+import { parse } from 'yaml';
+import { getPrimarySection } from '../src/data/researchSections';
 import { IMPACT_CONFIG } from '../scripts/impact-analysis.config';
 function getSlugs(): string[] {
-  const dir = 'src/content/research';
+  const dir = IMPACT_CONFIG.RESEARCH_CONTENT_DIR;
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir)
     .filter(f => f.endsWith('.md'))
@@ -21,8 +24,7 @@ function getAllRoutes() {
     '/about'
   ];
   slugs.forEach(slug => {
-    stubs.push(`/devai/${slug}`);
-    stubs.push(`/research/${slug}`);
+    stubs.push(canonicalArticleUrl(path.join(IMPACT_CONFIG.RESEARCH_CONTENT_DIR, `${slug}.md`)));
   });
   return { stubs };
 }
@@ -373,37 +375,37 @@ export function findAffectedFiles(
 /**
  * Maps resolved file paths to their application routes by analyzing the router configuration.
  */
-export function getDynamicRouteMapping(graph: DependencyGraph): Record<string, string> {
-  const mapping: Record<string, string> = {};
-  const routesModule = graph.modules.find(m => m.source === 'src/config/routes.ts');
-  if (!routesModule) return mapping;
-
-  const routesFilePath = 'src/config/routes.ts';
-  if (!fs.existsSync(routesFilePath)) return mapping;
-
-  const routesContent = fs.readFileSync(routesFilePath, 'utf-8');
-  const routeConfigs = routesContent.split(/\{[\s\n]*path:/);
-
-  routesModule.dependencies.forEach(dep => {
-    if (dep.dynamic && dep.resolved) {
-      const modulePath = dep.module || '';
-      if (!modulePath) return;
-
-      const escapedModule = modulePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const moduleRegex = new RegExp(`import\\(['"]${escapedModule}['"]\\)`);
-
-      for (const config of routeConfigs) {
-        if (moduleRegex.test(config)) {
-          const pathMatch = config.match(/^\s*['"]([^'"]+)['"]/);
-          if (pathMatch && pathMatch[1]) {
-            mapping[dep.resolved] = pathMatch[1];
-            break;
+export function getDynamicRouteMapping(graph: DependencyGraph): Record<string, string[]> {
+  const routerFile = 'src/main.tsx';
+  const routesModule = graph.modules.find(m => m.source === routerFile);
+  if (!routesModule) throw new Error(`Router missing from dependency graph: ${routerFile}`);
+  const { dependencies } = routesModule;
+  const source = ts.createSourceFile(routerFile, fs.readFileSync(routerFile, 'utf-8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const mapping: Record<string, string[]> = {};
+  function walk(node: ts.Node) {
+    if (ts.isObjectLiteralExpression(node)) {
+      const property = (name: string) => node.properties.find((item): item is ts.PropertyAssignment =>
+        ts.isPropertyAssignment(item) && item.name.getText(source) === name);
+      const route = property('path')?.initializer;
+      const element = property('element')?.initializer;
+      if (route && ts.isStringLiteral(route) && element && route.text !== '*') {
+        const routePath = '/' + route.text.replace(/^\//, '');
+        function collect(child: ts.Node) {
+          if (ts.isCallExpression(child) && child.expression.kind === ts.SyntaxKind.ImportKeyword) {
+            const specifier = child.arguments[0];
+            if (specifier && ts.isStringLiteral(specifier)) {
+              const dependency = dependencies.find(dep => dep.resolved && dep.module === specifier.text);
+              if (dependency) (mapping[dependency.resolved] ??= []).push(routePath);
+            }
           }
+          ts.forEachChild(child, collect);
         }
+        ts.forEachChild(element, collect);
       }
     }
-  });
-
+    ts.forEachChild(node, walk);
+  }
+  walk(source);
   return mapping;
 }
 
@@ -413,7 +415,7 @@ export function getDynamicRouteMapping(graph: DependencyGraph): Record<string, s
 export function resolveAffectedUrls(
   allAffected: string[],
   changedFiles: string[],
-  dynamicRouteMapping: Record<string, string>,
+  dynamicRouteMapping: Record<string, string[]>,
   staticAffected: string[]
 ): string[] {
   const pageComponentFiles = Object.keys(dynamicRouteMapping);
@@ -431,18 +433,14 @@ export function resolveAffectedUrls(
   );
 
   const pageUrls = Array.from(new Set(affectedPages.flatMap(pageFile => {
-    if (dynamicRouteMapping[pageFile]) {
-      const routePattern = dynamicRouteMapping[pageFile];
-      if (routePattern === '/') return authoritativeSitemapUrls.includes('/') ? ['/'] : [];
-
-      const staticPrefixMatch = routePattern.match(/^(\/[a-z0-9-]+)\/:[a-zA-Z0-9_]+$/);
-      if (staticPrefixMatch) {
-        const prefix = `${staticPrefixMatch[1]}/`;
-        return authoritativeSitemapUrls.filter(url => url.startsWith(prefix) && url !== staticPrefixMatch[1]);
-      }
-
-      if (authoritativeSitemapUrls.includes(routePattern)) return [routePattern];
+    if (pageFile === 'src/pages/ResearchDetailPage.tsx') {
+      return authoritativeSitemapUrls.filter(url => /^\/(research|devai)\//.test(url));
     }
+    const matches = dynamicRouteMapping[pageFile]?.flatMap(pattern => {
+      const prefix = pattern.match(/^(\/[a-z0-9-]+)\/:[a-zA-Z0-9_]+$/)?.[1];
+      return authoritativeSitemapUrls.filter(url => prefix ? url.startsWith(`${prefix}/`) : url === pattern);
+    });
+    if (matches?.length) return matches;
     return mapPageToUrls(pageFile, authoritativeSitemapUrls);
   })));
 
@@ -455,20 +453,15 @@ export function resolveAffectedUrls(
 /**
  * Handles content changes and maps them to URLs.
  */
+export function canonicalArticleUrl(file: string): string {
+  const slug = path.basename(file, '.md');
+  const frontmatter = /^---\r?\n([\s\S]+?)\r?\n---/.exec(fs.readFileSync(file, 'utf8'))?.[1];
+  const data = frontmatter ? parse(frontmatter) : {};
+  return `/${getPrimarySection({ slug, category: String(data?.category ?? '') })}/${slug}`;
+}
+
 function getContentAffectedUrls(changedFiles: string[]): string[] {
-  const urls: string[] = [];
-  for (const file of changedFiles) {
-    for (const [dir, prefix] of Object.entries(IMPACT_CONFIG.CONTENT_MAP)) {
-      if (file.startsWith(dir) && file.endsWith('.md')) {
-        // Only include files that still exist (avoid 404s in visual diff for deleted files)
-        if (fs.existsSync(path.resolve(process.cwd(), file))) {
-          const slug = path.basename(file, '.md');
-          urls.push(`${prefix}${slug}`);
-        }
-      }
-    }
-  }
-  return urls;
+  return changedFiles.filter(file => file.startsWith(IMPACT_CONFIG.RESEARCH_CONTENT_DIR) && file.endsWith('.md') && fs.existsSync(file)).map(canonicalArticleUrl);
 }
 
 /**
@@ -481,17 +474,13 @@ function getAffectedUrlsByPublicFiles(changedFiles: string[]): string[] {
 
   const searchStrings = publicFiles.map(f => f.replace(/^public/, ''));
 
-  for (const [dir, prefix] of Object.entries(IMPACT_CONFIG.CONTENT_MAP)) {
-    const mdFiles = exec(`find ${dir} -name "*.md"`).split('\n').filter(Boolean);
-    for (const mdFile of mdFiles) {
-      const content = fs.readFileSync(mdFile, 'utf-8');
-      for (const searchStr of searchStrings) {
-        if (content.includes(searchStr)) {
-          const slug = path.basename(mdFile, '.md');
-          urls.add(`${prefix}${slug}`);
-          urls.add(prefix.replace(/\/$/, ''));
-        }
-      }
+  for (const slug of getSlugs()) {
+    const file = path.join(IMPACT_CONFIG.RESEARCH_CONTENT_DIR, `${slug}.md`);
+    const content = fs.readFileSync(file, 'utf-8');
+    if (searchStrings.some(search => content.includes(search))) {
+      const url = canonicalArticleUrl(file);
+      urls.add(url);
+      urls.add(url.slice(0, url.lastIndexOf('/')));
     }
   }
   return Array.from(urls);
