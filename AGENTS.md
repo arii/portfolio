@@ -42,17 +42,9 @@ Agents working in this workspace must strictly adhere to the following tool hier
 
 # Project-Specific Agent Instructions
 
-For manual commands that expect workspace-installed executables on `PATH`,
-use `scripts/resolve-cli.sh <command> [args...]`. This wrapper is not part of
-the application or CI; use normal `pnpm run` for package scripts.
-
 This file contains rules and instructions for AI agents working on this portfolio codebase.
 
 ## YouTube Video Embedding Guidelines
-
-`scripts/youtube-to-gif.py` is a manual capture tool for clipping a YouTube
-video to a research-page preview. Run it with `--help` for its options; the
-conversion requires ffmpeg and downloads the source video.
 
 When referencing YouTube videos in markdown files (under `src/content/`):
 
@@ -67,26 +59,5 @@ When referencing YouTube videos in markdown files (under `src/content/`):
      [![Alt Text](/path/to/image.gif)](https://www.youtube.com/watch?v=XXXXXX#no-embed)
      ```
 
-## Deployment Impact Analysis & Code Reviews
-
-This portfolio workspace contains self-contained scripts to perform local deployment impact analyses, visual diff reviews, and AI code reviews using the Gemini API.
-
-To run these tools locally:
-
-1. **Deployment Impact Analysis**:
-   - Run `pnpm run impact:analysis` to generate a dependency blast-radius analysis report under `artifacts/impact-analysis/`. This identifies which user-facing routes are affected by the changes.
-
-2. **Baseline Main Branch Preparation**:
-   - Run `pnpm run impact:build-main` to checkout a baseline worktree of the latest main branch under `.tmp-main/` and build it.
-
-3. **Visual Diff Comparison**:
-   - Run `pnpm run impact:visual-diff` to spin up local previews of both the baseline and current head, capture screenshots of the impacted routes, perform visual pixel diffs, and save them to `artifacts/visual-review/`.
-
-4. **DOM Diff Generation**:
-   - Run `pnpm run impact:dom-diff` to compare the normalized DOM trees of baseline vs head, output detailed analysis results to `artifacts/dom-review/`, and generate a main markdown review summary at `artifacts/deployment-review.md`.
-
-5. **AI Reviews**:
-   - Run `pnpm run impact:gemini-review` to trigger visual UX audits of layout shifts or issues using the Gemini API.
-   - Run `pnpm run impact:gemini-code-review` to trigger regular code reviews.
-
 All changes must be verified through functional integration tests. Unit tests are deprecated and should not be added.
+

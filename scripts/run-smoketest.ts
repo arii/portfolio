@@ -1,8 +1,79 @@
-import { chromium } from '@playwright/test';
-import { assertRouteContent, startPreview, stopPreview } from './impact-review-utils';
-import { canonicalArticleUrl } from './impact-analysis-utils';
+import { chromium, type Page } from '@playwright/test';
+import { spawn, type ChildProcess } from 'child_process';
+import { createInterface } from 'node:readline';
+import { stripVTControlCharacters } from 'node:util';
 import path from 'path';
 import fs from 'fs';
+import { parse } from 'yaml';
+import { getPrimarySection } from '../src/data/researchSections';
+
+type Preview = {
+  child: ChildProcess;
+  ready: Promise<void>;
+};
+
+export function startPreview(cwd: string, port: number): Preview {
+  const child = spawn('pnpm', ['exec', 'vite', 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
+    cwd,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: {
+      ...process.env,
+      VITE_BASE_PATH: '/'
+    },
+    detached: true
+  });
+
+  child.stdout?.on('data', data => process.stdout.write(`[preview:${port}] ${String(data)}`));
+  child.stderr?.on('data', data => process.stderr.write(`[preview:${port}] ${String(data)}`));
+
+  const url = `http://127.0.0.1:${port}/`;
+  const ready = new Promise<void>((resolve, reject) => {
+    const lines = createInterface({ input: child.stdout! });
+    function finish(error?: Error) {
+      clearTimeout(timer);
+      lines.close();
+      child.stdout?.resume();
+      child.off('exit', onExit);
+      if (error) reject(error);
+      else resolve();
+    }
+    function onExit(code: number | null, signal: string | null) {
+      finish(new Error(`Preview process exited with ${signal ?? `code ${code}`} before listening at ${url}`));
+    }
+    const timer = setTimeout(() => finish(new Error(`Timed out waiting for preview to listen at ${url}`)), 30_000);
+    child.once('error', finish);
+    child.once('exit', onExit);
+    lines.on('line', line => {
+      const match = stripVTControlCharacters(line).trim().match(/^➜\s+Local:\s+(\S+)$/);
+      if (match?.[1] === url && child.exitCode === null && child.signalCode === null) finish();
+    });
+  });
+
+  return { child, ready };
+}
+
+export function stopPreview({ child }: Preview): void {
+  process.kill(-child.pid!, 'SIGTERM');
+}
+
+export async function assertRouteContent(page: Page, canonicalPath: string): Promise<void> {
+  await page.waitForFunction(
+    (expected) => {
+      const link = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')).at(-1);
+      const pathname = link ? new URL(link.href).pathname.replace(/\/$/, '') || '/' : '';
+      return pathname === expected && !!document.querySelector('main h1');
+    },
+    canonicalPath.replace(/\/$/, '') || '/',
+    { timeout: 5000 },
+  );
+}
+
+export function canonicalArticleUrl(file: string): string {
+  const slug = path.basename(file, '.md');
+  const frontmatter = /^---\r?\n([\s\S]+?)\r?\n---/.exec(fs.readFileSync(file, 'utf8'))?.[1];
+  const data = frontmatter ? parse(frontmatter) : {};
+  return `/${getPrimarySection({ slug, category: String(data?.category ?? '') })}/${slug}`;
+}
 
 const PORT = 4175;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
@@ -115,7 +186,7 @@ async function main() {
         response = await page.goto(currentUrl, { waitUntil: 'domcontentloaded', timeout: 10000 });
       }
 
-      // Check HTTP response status.
+      // Check HTTP response status (if page is outside HashRouter fallback routing)
       if (response && response.status() >= 400) {
         console.error(`❌ HTTP Error: Received status code ${response.status()} for ${currentUrl}`);
         hasFailure = true;
@@ -129,6 +200,15 @@ async function main() {
         await assertRouteContent(page, expected === '/portfolio' ? '/devai' : expected);
       } catch {
         console.error(`❌ Route content for ${currentUrl} did not match ${expected}`);
+        hasFailure = true;
+      }
+
+      // Check if the page didn't crash or load blank (check for layout main element)
+      const hasMainContent = await page.evaluate(() => {
+        return !!document.querySelector('main') || !!document.querySelector('#root');
+      });
+      if (!hasMainContent) {
+        console.error(`❌ Error: Page loaded blank (missing main/root element) for ${currentUrl}`);
         hasFailure = true;
       }
 
