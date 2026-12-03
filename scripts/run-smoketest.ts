@@ -1,9 +1,11 @@
-import { chromium } from '@playwright/test';
+import { chromium, type Page } from '@playwright/test';
 import { spawn, type ChildProcess } from 'child_process';
 import { createInterface } from 'node:readline';
 import { stripVTControlCharacters } from 'node:util';
 import path from 'path';
 import fs from 'fs';
+import { parse } from 'yaml';
+import { getPrimarySection } from '../src/data/researchSections';
 
 type Preview = {
   child: ChildProcess;
@@ -54,8 +56,29 @@ export function stopPreview({ child }: Preview): void {
   process.kill(-child.pid!, 'SIGTERM');
 }
 
+export async function assertRouteContent(page: Page, canonicalPath: string): Promise<void> {
+  await page.waitForFunction(
+    (expected) => {
+      const link = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')).at(-1);
+      const pathname = link ? new URL(link.href).pathname.replace(/\/$/, '') || '/' : '';
+      return pathname === expected && !!document.querySelector('main h1');
+    },
+    canonicalPath.replace(/\/$/, '') || '/',
+    { timeout: 5000 },
+  );
+}
+
+export function canonicalArticleUrl(file: string): string {
+  const slug = path.basename(file, '.md');
+  const frontmatter = /^---\r?\n([\s\S]+?)\r?\n---/.exec(fs.readFileSync(file, 'utf8'))?.[1];
+  const data = frontmatter ? parse(frontmatter) : {};
+  return `/${getPrimarySection({ slug, category: String(data?.category ?? '') })}/${slug}`;
+}
+
 const PORT = 4175;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
+const BASE_PATH = ('/' + (process.env.VITE_BASE_PATH || '') + '/').replace(/\/+/g, '/');
+const siteUrl = (route: string) => new URL(route.replace(/^\//, ''), BASE_URL + BASE_PATH).href;
 
 const IGNORED_ERRORS = [
   /Vercel Web Analytics/,
@@ -131,12 +154,8 @@ async function main() {
     // Start with the home page and core pages
     const visited = new Set<string>();
     const queue: string[] = [
-      `${BASE_URL}/#/`,
-      `${BASE_URL}/#/devai`,
-      `${BASE_URL}/#/research`,
-      `${BASE_URL}/#/resume`,
-      `${BASE_URL}/#/about`
-    ];
+      '/', '/devai', '/research', '/resume', '/about', '/consulting'
+    ].map(siteUrl);
 
     // Find all markdown content files to queue individual detail pages
     const contentDir = path.join(process.cwd(), 'src/content/research');
@@ -144,8 +163,7 @@ async function main() {
       const mdFiles = fs.readdirSync(contentDir).filter(file => file.endsWith('.md'));
       const slugs = mdFiles.map(file => file.replace('.md', ''));
       for (const slug of slugs) {
-        queue.push(`${BASE_URL}/#/research/${slug}`);
-        queue.push(`${BASE_URL}/#/devai/${slug}`);
+        queue.push(siteUrl(canonicalArticleUrl(path.join(contentDir, `${slug}.md`))));
       }
     }
 
@@ -171,6 +189,17 @@ async function main() {
       // Check HTTP response status (if page is outside HashRouter fallback routing)
       if (response && response.status() >= 400) {
         console.error(`❌ HTTP Error: Received status code ${response.status()} for ${currentUrl}`);
+        hasFailure = true;
+      }
+
+      const route = '/' + new URL(currentUrl).pathname.slice(BASE_PATH.length);
+      const article = /^\/(devai|research)\/([^/]+)\/?$/.exec(route);
+      const file = article ? path.join(contentDir, `${article[2]}.md`) : null;
+      const expected = file && fs.existsSync(file) ? canonicalArticleUrl(file) : route;
+      try {
+        await assertRouteContent(page, expected === '/portfolio' ? '/devai' : expected);
+      } catch {
+        console.error(`❌ Route content for ${currentUrl} did not match ${expected}`);
         hasFailure = true;
       }
 
@@ -223,13 +252,14 @@ async function main() {
       const internalLinks = await page.evaluate((base) => {
         const anchors = Array.from(document.querySelectorAll('a[href]'));
         return anchors
-          .map(a => (a as HTMLAnchorElement).href)
-          .filter(href => href.startsWith(base));
+          .map(a => new URL((a as HTMLAnchorElement).href))
+          .filter(url => url.origin === base)
+          .map(url => url.origin + url.pathname);
       }, BASE_URL);
 
       for (const link of internalLinks) {
         if (!visited.has(link) && !queue.includes(link)) {
-          if (link.startsWith(`${BASE_URL}/#/`) && !link.includes('/assets/')) {
+          if (new URL(link).pathname.startsWith(BASE_PATH) && !link.includes('/assets/') && !/\.[a-z0-9]+$/i.test(new URL(link).pathname)) {
             queue.push(link);
           }
         }
