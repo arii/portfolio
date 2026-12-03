@@ -62,6 +62,13 @@ const Navigation: React.FC = () => {
             })}
           </nav>
 
+          <Link
+            to="/consulting#contact"
+            className="hidden md:inline-flex items-center rounded-md border border-border px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold text-text-main hover:bg-muted transition-colors min-h-[44px] whitespace-nowrap"
+          >
+            Work with me
+          </Link>
+
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}

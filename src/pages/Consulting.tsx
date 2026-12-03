@@ -44,6 +44,34 @@ const SERVICE_ICONS: Record<ConsultingIconName, LucideIcon> = {
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ariel-anders/';
 
+// Case study copy mirrors the consulting prototype's selected work cards.
+const SELECTED_WORK = [
+  {
+    id: 'deployment-impact-analyzer',
+    title: 'Visual Impact / UX Audit',
+    description:
+      'Traces code changes through import graphs to execute targeted Playwright visual validation, catching layout shifts from AI-generated code and cutting screenshot volume by up to 90%.',
+    href: '/devai/deployment-impact-analyzer',
+    linkLabel: 'Read the case study',
+  },
+  {
+    id: 'sf-promises',
+    title: 'SF Promises',
+    description:
+      'Agentic verification pipeline that tracks San Francisco public promises against archived official sources: verbatim extraction, adversarial kept/broken advocates, and a deterministic code-only arbitrator with quarantine gating.',
+    href: '/devai/sf-promises',
+    linkLabel: 'Read the case study',
+  },
+  {
+    id: 'conformant-planning-manipulation',
+    title: 'Reliably Arranging Objects',
+    description:
+      'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions to increase assembly reliability from 1.9% to 80.7% on a PR2 robot.',
+    href: '/research/conformant-planning-manipulation',
+    linkLabel: 'Read the research',
+  },
+];
+
 interface ConsultingCtaGroupProps {
   alignCenter?: boolean;
   showLinkedIn?: boolean;
@@ -227,6 +255,33 @@ const Consulting: React.FC = () => {
         </Grid>
       </Box>
 
+      {/* Selected work */}
+      <Box as="section" aria-labelledby="work-heading" className="space-y-5">
+        <h2 id="work-heading" className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">
+          Selected work
+        </h2>
+        <Grid cols={1} md={3} gap={5}>
+          {SELECTED_WORK.map((item) => (
+            <Box
+              as="article"
+              key={item.id}
+              p={6}
+              className="bg-surface/60 border border-line rounded-2xl space-y-3 hover:border-accent/40 transition-colors"
+            >
+              <h3 className="text-base sm:text-lg font-bold text-text-main text-balance">{item.title}</h3>
+              <p className="text-sm text-text-body leading-relaxed text-pretty">{item.description}</p>
+              <a
+                href={item.href}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+              >
+                <span>{item.linkLabel}</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </Box>
+          ))}
+        </Grid>
+      </Box>
+
       {/* Currently building */}
       <Box as="section" p={6} className="border border-accent/20 bg-accent/5 rounded-3xl sm:p-8 space-y-3">
         <Stack direction="row" align="center" className="text-sm font-semibold text-text-main space-x-1.5">
@@ -250,7 +305,12 @@ const Consulting: React.FC = () => {
       <FAQSection faqs={CONSULTING_FAQS} />
 
       {/* Closing CTA */}
-      <Box as="section" p={6} className="bg-surface/60 border border-line rounded-3xl sm:p-10 text-center space-y-4">
+      <Box
+        as="section"
+        id="contact"
+        p={6}
+        className="bg-surface/60 border border-line rounded-3xl sm:p-10 text-center space-y-4"
+      >
         <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight text-balance">
           Have a robot that works in the lab but not in the building?
         </h2>

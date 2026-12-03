@@ -1102,6 +1102,7 @@ export function generateSpaStubs() {
   // 5. Generate redirect stubs with canonical and meta-refresh tags for alias / double-prefixed paths
   const redirectRoutes = [
     { from: 'portfolio', to: '/devai/', canonical: `${SITE_URL}/devai/` },
+    { from: 'projects', to: '/devai/', canonical: `${SITE_URL}/devai/` },
     { from: 'devai/devai', to: '/devai/', canonical: `${SITE_URL}/devai/` },
     { from: 'research/research', to: '/research/', canonical: `${SITE_URL}/research/` },
     { from: 'devai/repo-auditor-ai', to: '/devai/#repo-auditor-ai', canonical: `${SITE_URL}/devai/` },

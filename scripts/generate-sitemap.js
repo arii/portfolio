@@ -145,7 +145,6 @@ export function generateSitemap() {
   const corePages = [
     { path: '/', file: path.resolve(__dirname, '../src/pages/Home.tsx') },
     { path: '/consulting/', file: path.resolve(__dirname, '../src/pages/Consulting.tsx') },
-    { path: '/projects/', file: path.resolve(__dirname, '../src/pages/Projects.tsx') },
     { path: '/devai/', file: path.resolve(__dirname, '../src/pages/DevAIListPage.tsx') },
     { path: '/research/', file: path.resolve(__dirname, '../src/pages/ResearchListPage.tsx') },
     { path: '/about/', file: path.resolve(__dirname, '../src/pages/About.tsx') },

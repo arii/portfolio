@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { getAllResearchPosts } from '@/data/research';
 import { getPrimarySection } from '@/data/researchSections';
 import { DEVAI_FLAGSHIPS } from '@/data/devai-projects';
+import { DEVAI_SMALLER_TOOLS } from '@/data/devai-smaller-tools';
 import ResearchCard from '@/components/ResearchCard';
 import ProductCard from '@/components/ProductCard';
 import ImageLightbox from '@/components/ImageLightbox';
@@ -129,6 +130,27 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {imageProducts.map((tool) => (<ProductCard key={tool.id} tool={tool} onNavigate={onNavigate} onImageClick={setLightboxImage} />))}
+        </div>
+      </section>
+
+      <section className="space-y-6" id="smaller-tools">
+        <h2 className="text-base sm:text-lg font-bold text-text-main">More DevAI tools</h2>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {DEVAI_SMALLER_TOOLS.map((tool) => (
+            <article key={tool.id} className="rounded-2xl border border-line bg-surface p-6">
+              <h3 className="text-base font-bold text-text-main">
+                {tool.href ? (
+                  <a href={tool.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent">
+                    {tool.name}
+                  </a>
+                ) : (
+                  tool.name
+                )}
+                :
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-body">{tool.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 

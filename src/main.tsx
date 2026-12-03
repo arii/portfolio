@@ -67,6 +67,10 @@ const routes = [
         element: <Navigate to="/devai" replace />,
       },
       {
+        path: 'projects',
+        element: <Navigate to="/devai" replace />,
+      },
+      {
         path: 'about',
         element: lazyLoad(() => import('@/pages/About')),
       },
@@ -75,8 +79,8 @@ const routes = [
         element: lazyLoad(() => import('@/pages/Consulting')),
       },
       {
-        path: 'projects',
-        element: lazyLoad(() => import('@/pages/Projects')),
+        path: 'consulting-prototype',
+        element: lazyLoad(() => import('@/pages/ConsultingPrototype')),
       },
       {
         path: 'devai',
