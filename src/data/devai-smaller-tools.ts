@@ -13,13 +13,14 @@ export const DEVAI_SMALLER_TOOLS: SmallerTool[] = [
     name: 'BackUp',
     description:
       'a free posture coach that runs entirely in your browser. Camera frames never leave the tab.',
-    href: 'https://arii.github.io/posture-guard/app/',
+    href: 'https://arii.github.io/backup/app/',
   },
   {
     id: 'localform-ai',
     name: 'LocalForm AI',
     description:
       "a Chrome extension that drafts form answers from a profile you control, using Chrome's built-in AI.",
+    href: 'https://github.com/arii/localform-ai',
   },
   {
     id: 'wcs-weekend-packer',
@@ -33,5 +34,6 @@ export const DEVAI_SMALLER_TOOLS: SmallerTool[] = [
     name: 'TokensWithTaste',
     description:
       'a token-spend gateway, queue, and ledger across my repos. It routes each task to the model class the task needs and records a reconciled cost receipt per run. In progress.',
+    href: 'https://github.com/arii/remote-server',
   },
 ];
