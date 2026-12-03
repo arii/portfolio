@@ -85,7 +85,6 @@ export const flagshipTools: ResearchTool[] = [
     tags: ['DevAI', 'GitHub API', 'Multi-Agent', 'Workflow'],
     externalUrl: 'https://repo-auditor-ai.vercel.app/',
     externalLinkDisplayLabel: 'Historical Demo',
-    sourceUrl: 'https://github.com/arii/hrm-project-management',
     programmingLanguage: ['TypeScript', 'GitHub API', 'Node.js', 'Google Gemini AI'],
     applicationCategory: 'DeveloperTool',
     isFlagship: true,
