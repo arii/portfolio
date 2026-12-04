@@ -1,8 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { RESEARCH_AUTONOMOUS, RESEARCH_THESIS } from '@/data/research-papers';
 import FlagshipCard from '@/components/FlagshipCard';
 import ToolCard from '@/components/ToolCard';
-import ImageLightbox from '@/components/ImageLightbox';
 import { Layers, Wrench } from 'lucide-react';
 import SEO from '@/components/SEO';
 import {
@@ -17,8 +16,6 @@ export interface ResearchListPageProps {
 }
 
 const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-
   const autonomousTools = useMemo(() => RESEARCH_AUTONOMOUS, []);
   const thesisTools = useMemo(() => RESEARCH_THESIS, []);
 
@@ -73,7 +70,7 @@ const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
           <span className="text-sm font-semibold text-text-dim">MIT CSAIL</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl">
-          {thesisTools.map((tool) => (<FlagshipCard key={tool.id} tool={tool} onNavigate={onNavigate} onImageClick={setLightboxImage} />))}
+          {thesisTools.map((tool) => (<FlagshipCard key={tool.id} tool={tool} onNavigate={onNavigate} />))}
         </div>
       </section>
 
@@ -85,8 +82,6 @@ const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
           {autonomousTools.map((tool) => (<ToolCard key={tool.id} tool={tool} onNavigate={onNavigate} />))}
         </div>
       </section>
-
-      <ImageLightbox imageSrc={lightboxImage} onClose={() => setLightboxImage(null)} />
     </div>
   );
 };

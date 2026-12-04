@@ -7,10 +7,9 @@ import { GithubIcon } from '@/components/SocialIcons';
 export interface FlagshipCardProps {
   tool: ResearchTool;
   onNavigate: (slug: string) => void;
-  onImageClick: (src: string) => void;
 }
 
-const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate, onImageClick }) => {
+const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
   const getToolIcon = (t: ResearchTool) => {
     if (t.id.includes('hrm')) return Activity;
     if (t.id.includes('experiments')) return FlaskConical;
@@ -30,6 +29,27 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate, onImageCl
   const isDSpace = !!tool.externalUrl?.includes('dspace.mit.edu');
   const preferDeepDive = !!(tool.canonicalPath && targetSlug && (isDSpace || !tool.externalUrl));
 
+  const imageClassName = 'relative z-10 block w-full shrink-0 aspect-[16/10] max-h-48 sm:max-h-64 overflow-hidden bg-bg border-b border-line group/img';
+  const imageNode = imageSrc ? (
+    <SafeImage
+      src={imageSrc}
+      alt={tool.imageAlt || tool.title}
+      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-102"
+      containerClassName="w-full h-full"
+    />
+  ) : null;
+
+  // The image links to the same destination as the title: the in-app deep-dive
+  // when preferred, otherwise the external page, canonical path or source repo.
+  const handleInternalNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.stopPropagation();
+    if (onNavigate && targetSlug && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      onNavigate(targetSlug);
+    }
+  };
+  const externalImageHref = tool.externalUrl || tool.sourceUrl || '';
+
   return (
     <article
       className="relative group rounded-3xl border border-line bg-surface p-0 flex flex-col justify-between overflow-hidden transition-all hover:border-accent hover:shadow-glow focus-within:ring-2 focus-within:ring-accent"
@@ -45,19 +65,29 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate, onImageCl
           <div className="text-xs text-text-dim">{tool.customPreview.tagline}</div>
         </div>
       ) : imageSrc ? (
-        <button
-          type="button"
-          aria-label={`Enlarge preview of ${tool.title}`}
-          onClick={() => onImageClick(imageSrc)}
-          className="relative z-10 w-full shrink-0 aspect-[16/10] max-h-48 sm:max-h-64 overflow-hidden bg-bg border-b border-line cursor-zoom-in group/img"
-        >
-          <SafeImage
-            src={imageSrc}
-            alt={tool.imageAlt || tool.title}
-            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-102"
-            containerClassName="w-full h-full"
-          />
-        </button>
+        preferDeepDive || (!tool.externalUrl && tool.canonicalPath) ? (
+          <a
+            href={tool.canonicalPath}
+            aria-label={`Read the ${tool.title} deep-dive`}
+            onClick={handleInternalNav}
+            className={imageClassName}
+          >
+            {imageNode}
+          </a>
+        ) : externalImageHref ? (
+          <a
+            href={externalImageHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${tool.title}`}
+            onClick={(e) => e.stopPropagation()}
+            className={imageClassName}
+          >
+            {imageNode}
+          </a>
+        ) : (
+          <div className={imageClassName}>{imageNode}</div>
+        )
       ) : null}
 
       <div className="p-6 flex-grow flex flex-col justify-between space-y-4">

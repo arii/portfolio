@@ -37,6 +37,9 @@ node_modules
 .pnpm-store/
 jspm_packages/
 
+# npm lockfile (this project uses pnpm; pnpm-lock.yaml is the lockfile)
+package-lock.json
+
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
 
