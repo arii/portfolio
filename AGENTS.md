@@ -61,3 +61,6 @@ When referencing YouTube videos in markdown files (under `src/content/`):
 
 All changes must be verified through functional integration tests. Unit tests are deprecated and should not be added.
 
+## Link & Content Integrity
+
+Never leave a link to a page that doesn't exist. When you add, remove, or rename a page, route, card, or link, check the whole repo for references to it and update or remove every one in the same change — including llms.txt, llms-full.txt, the sitemap, README files, and any data files. A change that adds or removes a link target is not done until every internal link in the repo resolves to a real page.
