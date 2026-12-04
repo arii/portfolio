@@ -3,6 +3,8 @@ import { ArrowRight, Calendar, CheckCircle2, Mail } from 'lucide-react';
 import SEO from '@/components/SEO';
 import { Box, Stack, Grid } from '@/components/layout';
 import headshot from '@/assets/roboticist.jpg';
+import headshotWebp from '@/assets/roboticist.webp';
+import SafeImage from '@/components/ui/SafeImage';
 import { AUTHOR_EMAIL, getPersonAndProfileSchema } from '@/utils/schema';
 import {
   CONSULTING_CREDENTIALS,
@@ -119,11 +121,15 @@ const ConsultingPrototype: React.FC = () => {
           </ul>
         </Stack>
         <Box className="rounded-3xl overflow-hidden border border-line bg-surface/60">
-          <img
+          <SafeImage
             src={headshot}
+            webpSrc={headshotWebp}
             alt="Ariel Anders, PhD, roboticist"
-            className="w-full h-auto object-cover"
+            width={960}
+            height={949}
             loading="eager"
+            decoding="async"
+            className="w-full h-auto object-cover"
           />
         </Box>
       </Grid>

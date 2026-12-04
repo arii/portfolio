@@ -34,7 +34,7 @@ pnpm preview      # serve the built dist/ at http://localhost:3000
 ```sh
 pnpm lint
 pnpm type-check
-pnpm test
+pnpm test:smoke
 pnpm audit:fallow
 ```
 
