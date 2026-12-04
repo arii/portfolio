@@ -134,10 +134,20 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
         <h2 className="text-base sm:text-lg font-bold text-text-main">More DevAI tools</h2>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {DEVAI_SMALLER_TOOLS.map((tool) => (
-            <article key={tool.id} className="rounded-2xl border border-line bg-surface p-6">
+            <article
+              key={tool.id}
+              className={`relative rounded-2xl border border-line bg-surface p-6${
+                tool.href ? ' group transition-all hover:border-accent hover:shadow-glow' : ''
+              }`}
+            >
               <h3 className="text-base font-bold text-text-main">
                 {tool.href ? (
-                  <a href={tool.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent">
+                  <a
+                    href={tool.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-accent"
+                  >
                     {tool.name}
                   </a>
                 ) : (
