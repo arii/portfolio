@@ -51,7 +51,7 @@ export const flagshipTools: ResearchTool[] = [
     canonicalPath: '/devai/ai-experiments/',
     image: '/assets/research/ai-experiments/wcs-scraper.webp',
     imageAlt: 'WCS Navigator and WSDC automated event telemetry scraping and ETL validation console',
-    externalUrl: 'https://boomtick.blog',
+    externalUrl: 'https://boomtick.blog/wcs-navigator',
     externalLinkDisplayLabel: 'Visit BoomTick.blog',
     sourceUrl: 'https://github.com/arii/tech-dancer',
     programmingLanguage: ['TypeScript', 'Next.js', 'Python', 'Tailwind CSS'],

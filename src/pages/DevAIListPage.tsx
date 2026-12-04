@@ -1,11 +1,10 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { getAllResearchPosts } from '@/data/research';
 import { getPrimarySection } from '@/data/researchSections';
 import { DEVAI_FLAGSHIPS } from '@/data/devai-projects';
 import { DEVAI_SMALLER_TOOLS } from '@/data/devai-smaller-tools';
 import ResearchCard from '@/components/ResearchCard';
 import ProductCard from '@/components/ProductCard';
-import ImageLightbox from '@/components/ImageLightbox';
 import { Layers } from 'lucide-react';
 import SEO from '@/components/SEO';
 import {
@@ -27,8 +26,6 @@ const IMAGE_PRODUCT_IDS = ['boomtick', 'sf-promises', 'wcs-navigator', 'hrm-flag
 const DUPLICATED_ARTICLE_SLUGS = ['sf-promises', 'hrm-architecture', 'gitops-pr-reviewer', 'ai-experiments'];
 
 const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-
   useEffect(() => {
     const handleHashScroll = () => {
       const hash = window.location.hash;
@@ -129,7 +126,7 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {imageProducts.map((tool) => (<ProductCard key={tool.id} tool={tool} onNavigate={onNavigate} onImageClick={setLightboxImage} />))}
+          {imageProducts.map((tool) => (<ProductCard key={tool.id} tool={tool} onNavigate={onNavigate} />))}
         </div>
       </section>
 
@@ -172,8 +169,6 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
           {filteredPosts.map((post) => (<ResearchCard key={post.slug} post={post} onSelect={onNavigate} />))}
         </div>
       </section>
-
-      <ImageLightbox imageSrc={lightboxImage} onClose={() => setLightboxImage(null)} />
     </div>
   );
 };
