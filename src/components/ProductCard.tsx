@@ -7,7 +7,6 @@ import { GithubIcon } from '@/components/SocialIcons';
 export interface ProductCardProps {
   tool: ResearchTool;
   onNavigate: (slug: string) => void;
-  onImageClick: (src: string) => void;
 }
 
 // Resolve the card image, including the hardcoded assets used by tools whose
@@ -17,9 +16,9 @@ function getCardImage(tool: ResearchTool): string | null {
   return tool.image || null;
 }
 
-// The image card is the single entry point to the product's deep-dive article:
-// the image is the content, the text below it is a caption.
-const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate, onImageClick }) => {
+// The image card is the single entry point to the product's live page:
+// clicking the image opens the live thing, the text below it is a caption.
+const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
   const imageSrc = getCardImage(tool);
 
   const targetSlug = tool.canonicalPath
@@ -30,12 +29,13 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate, onImageClic
     <div
       className="group rounded-3xl border border-line bg-surface p-0 flex flex-col overflow-hidden transition-all hover:border-accent hover:shadow-glow"
     >
-      {imageSrc && (
-        <button
-          type="button"
-          aria-label={`Enlarge ${tool.title} preview`}
-          onClick={() => onImageClick(imageSrc)}
-          className="relative block w-full aspect-[16/10] max-h-48 sm:max-h-64 overflow-hidden bg-bg border-b border-line cursor-zoom-in group/img"
+      {imageSrc && tool.externalUrl ? (
+        <a
+          href={tool.externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open the live ${tool.title} page`}
+          className="relative block w-full aspect-[16/10] max-h-48 sm:max-h-64 overflow-hidden bg-bg border-b border-line group/img"
         >
           <SafeImage
             src={imageSrc}
@@ -43,8 +43,36 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate, onImageClic
             className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-102"
             containerClassName="w-full h-full"
           />
-        </button>
-      )}
+        </a>
+      ) : imageSrc && targetSlug ? (
+        <a
+          href={tool.canonicalPath}
+          aria-label={`Read the ${tool.title} engineering deep-dive`}
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey) {
+              e.preventDefault();
+              onNavigate(targetSlug);
+            }
+          }}
+          className="relative block w-full aspect-[16/10] max-h-48 sm:max-h-64 overflow-hidden bg-bg border-b border-line group/img"
+        >
+          <SafeImage
+            src={imageSrc}
+            alt={tool.imageAlt || tool.title}
+            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-102"
+            containerClassName="w-full h-full"
+          />
+        </a>
+      ) : imageSrc ? (
+        <div className="relative block w-full aspect-[16/10] max-h-48 sm:max-h-64 overflow-hidden bg-bg border-b border-line">
+          <SafeImage
+            src={imageSrc}
+            alt={tool.imageAlt || tool.title}
+            className="w-full h-full object-cover object-top"
+            containerClassName="w-full h-full"
+          />
+        </div>
+      ) : null}
 
       <div className="p-5 flex-grow flex flex-col space-y-3">
         <div className="flex items-start justify-between gap-2">
