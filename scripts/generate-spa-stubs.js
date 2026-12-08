@@ -444,7 +444,7 @@ function renderDevAiHtml(contentDir) {
   for (const tool of imageProducts) {
     const targetUrl = tool.externalUrl || tool.canonicalPath || `/devai/#${tool.id}`;
     const image = getDevAiCardImage(tool);
-    html += `<article><h3><a href="${escapeHtml(targetUrl)}">${escapeHtml(tool.title)}</a>${tool.status ? ` <em>${escapeHtml(tool.status)}</em>` : ''}</h3>`;
+    html += `<article><h3><a href="${escapeHtml(targetUrl)}">${escapeHtml(tool.title)}</a></h3>`;
     if (image) {
       html += `<img src="${escapeHtml(image)}" alt="${escapeHtml(tool.imageAlt || tool.title)}" loading="lazy">`;
     }

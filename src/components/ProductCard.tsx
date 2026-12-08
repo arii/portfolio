@@ -57,32 +57,22 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
       )}
 
       <div className="p-5 flex-grow flex flex-col gap-3">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-lg font-bold text-text-main font-display group-hover:text-accent transition-colors text-balance">
-            {primaryHref ? (
-              <a
-                href={primaryHref}
-                target={isExternalPrimary ? '_blank' : undefined}
-                rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
-                aria-label={isExternalPrimary ? `Open the live ${tool.title} page` : `Read the Deep-Dive: ${tool.title}`}
-                onClick={!isExternalPrimary ? handleInternalClick : undefined}
-                className="no-underline text-inherit focus:outline-none after:absolute after:inset-0 after:z-10 after:content-['']"
-              >
-                {tool.title}
-              </a>
-            ) : (
-              tool.title
-            )}
-          </h3>
-          {tool.status && (
-            <div className="pointer-events-none flex items-center space-x-1.5 bg-bg border border-line px-2 py-1 rounded-md shrink-0">
-              <span className={`w-2 h-2 rounded-md ${
-                tool.status === 'Live' ? 'bg-accent' : 'bg-muted-foreground'
-              }`}></span>
-              <span className="text-xs font-semibold text-text-main pr-0.5">{tool.status}</span>
-            </div>
+        <h3 className="text-lg font-bold text-text-main font-display group-hover:text-accent transition-colors text-balance">
+          {primaryHref ? (
+            <a
+              href={primaryHref}
+              target={isExternalPrimary ? '_blank' : undefined}
+              rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
+              aria-label={isExternalPrimary ? `Open the live ${tool.title} page` : `Read the Deep-Dive: ${tool.title}`}
+              onClick={!isExternalPrimary ? handleInternalClick : undefined}
+              className="no-underline text-inherit focus:outline-none after:absolute after:inset-0 after:z-10 after:content-['']"
+            >
+              {tool.title}
+            </a>
+          ) : (
+            tool.title
           )}
-        </div>
+        </h3>
 
         <p className="text-sm text-text-dim leading-relaxed text-pretty">{tool.shortDescription || tool.description}</p>
 
@@ -99,7 +89,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
             <span>Read the Deep-Dive</span><ArrowRight className="h-3.5 w-3.5" />
           </a>
         ) : (
-          <div className="relative z-20 mt-auto flex flex-wrap gap-2 pt-1">
+          <div className="pointer-events-none relative z-20 mt-auto flex flex-wrap gap-2 pt-1 [&>a]:pointer-events-auto">
             {tool.externalUrl && (
               <a
                 href={tool.externalUrl}
