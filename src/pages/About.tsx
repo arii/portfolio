@@ -16,13 +16,14 @@ const About: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-8 sm:space-y-12">
+    <>
       <SEO
         title="About & Background"
         description="Learn about Ariel Anders, PhD (MIT CSAIL): roboticist, AI software engineer, research background, current availability, and personal projects."
         canonicalUrl="/about"
         jsonLd={aboutSchemas}
       />
+      <div className="space-y-8 sm:space-y-12">
       <header className="space-y-3 border-b border-line/20 pb-6 sm:pb-8">
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">
           About Ariel
@@ -111,7 +112,8 @@ const About: React.FC = () => {
           </div>
         </aside>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

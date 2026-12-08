@@ -107,13 +107,13 @@ const MermaidChart = ({ codeString }: { codeString: string }) => {
         // Find the injected SVG and apply pan-zoom
         const svgElement = ref.current.querySelector('svg');
         if (svgElement) {
+          const isMobileView = window.innerWidth < 768;
           svgElement.style.maxWidth = '100%';
           svgElement.style.height = 'auto';
-          svgElement.style.minHeight = '350px';
           svgElement.style.overflow = 'visible';
 
-          const isMobileView = window.innerWidth < 768;
           if (!isMobileView) {
+            svgElement.style.minHeight = '350px';
             svgPanZoom(svgElement, {
               zoomEnabled: true,
               controlIconsEnabled: false,
@@ -150,14 +150,14 @@ const MermaidChart = ({ codeString }: { codeString: string }) => {
           .mermaid-container {
             overflow-x: auto !important;
             overflow-y: hidden !important;
-            justify-content: flex-start !important;
+            justify-content: center !important;
             -webkit-overflow-scrolling: touch;
           }
           .mermaid-container svg {
-            max-width: none !important;
-            width: auto !important;
-            min-width: 800px !important; /* Force a minimum readable width on mobile */
+            max-width: 100% !important;
+            width: 100% !important;
             height: auto !important;
+            padding: 8px !important;
           }
         }
         @media (min-width: 768px) {
@@ -294,9 +294,11 @@ const MermaidChart = ({ codeString }: { codeString: string }) => {
           stroke-width: 1px !important;
         }
         /* Style padding of SVG cleanly for proper containment */
-        .mermaid svg {
-          padding: 36px !important;
-          overflow: visible !important;
+        @media (min-width: 768px) {
+          .mermaid svg {
+            padding: 36px !important;
+            overflow: visible !important;
+          }
         }
       `}</style>
       <div
@@ -304,8 +306,8 @@ const MermaidChart = ({ codeString }: { codeString: string }) => {
         tabIndex={0}
         role="region"
         aria-label="Scrollable diagram"
-        className="mermaid-container flex flex-row justify-center focus-visible:-outline-offset-2"
-        style={{ width: '100%', minHeight: '600px', padding: '1rem' }}
+        className="mermaid-container flex flex-row justify-center focus-visible:-outline-offset-2 p-3 sm:p-4 sm:min-h-[420px]"
+        style={{ width: '100%' }}
       />
     </Box>
   );
@@ -485,7 +487,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
   };
 
   return (
-    <article className="mx-auto max-w-4xl px-4 py-12 space-y-8">
+    <>
       <SEO
         title={post.title}
         description={post.summary}
@@ -494,31 +496,24 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
         ogImage={ogImage}
         jsonLd={graphSchema}
       />
-      <button
-        onClick={onBack}
-        className="inline-flex items-center space-x-2 text-sm font-semibold text-text-dim hover:text-accent-sky transition-colors"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>Back to Articles</span>
-      </button>
+      <article className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
+        <button
+          onClick={onBack}
+          className="inline-flex items-center space-x-2 text-sm font-semibold text-text-dim hover:text-accent-sky transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to Articles</span>
+        </button>
 
-      <header className="border-b border-line pb-8 space-y-4">
-        <Stack direction="row" wrap className="gap-2">
-          {post.tags.map((tag) => (
-            <Box
-              as="span"
-              key={tag}
-              px={3}
-              py={1}
-              className="rounded-md bg-accent-sky/10 text-xs font-semibold text-accent-sky border border-accent-sky/15"
-            >
-              {tag}
-            </Box>
-          ))}
-        </Stack>
-        <h1 className="text-3xl sm:text-4xl font-black text-text-main leading-tight">
-          {post.title}
-        </h1>
+        <header className="border-b border-line pb-6 sm:pb-8 space-y-3 sm:space-y-4">
+          {post.tags.length > 0 && (
+            <p className="text-xs font-medium text-text-dim leading-relaxed">
+              {post.tags.join(' · ')}
+            </p>
+          )}
+          <h1 className="text-2xl sm:text-4xl font-black text-text-main leading-tight">
+            {post.title}
+          </h1>
         <div className="flex items-center space-x-6 text-xs text-text-dim">
           <span className="flex items-center space-x-1.5">
             <Calendar className="h-4 w-4 text-text-dim" />
@@ -669,40 +664,10 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
               }
               const id = textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
-              const match = textContent.match(/\(([^)]+)\)\s*$/);
-              let cleanChildren = children;
-              let tag = null;
-
-              if (match) {
-                tag = match[1];
-                if (typeof children === 'string') {
-                  cleanChildren = children.replace(/\s*\([^)]+\)\s*$/, '');
-                } else if (Array.isArray(children)) {
-                  // For arrays, we just replace the tag in the last string element
-                  const newChildren = [...children];
-                  for (let i = newChildren.length - 1; i >= 0; i--) {
-                    if (typeof newChildren[i] === 'string') {
-                      newChildren[i] = newChildren[i].replace(/\s*\([^)]+\)\s*$/, '');
-                      break;
-                    }
-                  }
-                  cleanChildren = newChildren;
-                }
-              }
-
               return (
-                <>
-                  <h2 id={id || undefined} className="text-2xl font-bold text-text-main mt-12 mb-4 pb-2 border-b border-line" {...props}>
-                    {cleanChildren}
-                  </h2>
-                  {tag && (
-                    <Stack direction="row" className="mt-3 mb-6">
-                      <span className="px-2.5 py-1 text-xs font-bold rounded-md bg-accent-sky/10 text-accent-sky border border-accent-sky/20">
-                        {tag}
-                      </span>
-                    </Stack>
-                  )}
-                </>
+                <h2 id={id || undefined} className="text-xl sm:text-2xl font-bold text-text-main mt-10 sm:mt-12 mb-4 pb-2 border-b border-line" {...props}>
+                  {children}
+                </h2>
               );
             },
             h3: ({ children, ...props }) => {
@@ -1009,7 +974,8 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
           {post.content}
         </ReactMarkdown>
       </div>
-    </article>
+      </article>
+    </>
   );
 };
 

@@ -14,8 +14,8 @@ export const ResumeHeader: React.FC<ResumeHeaderProps> = ({
   onLayoutModeChange
 }) => {
   return (
-    <Box as="header" className="border-b border-line/20 pb-6 sm:pb-8">
-      <Stack direction="row" justify="between" align="center" className="flex-col sm:flex-row gap-4">
+    <Box as="header" className="border-b border-line/20 pb-5 sm:pb-8">
+      <Stack direction={{ base: 'col', sm: 'row' }} justify="between" className="items-start sm:items-center gap-3 sm:gap-4">
         <Stack direction="col" className="space-y-1">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">
             <span className="print:hidden">Resume</span>

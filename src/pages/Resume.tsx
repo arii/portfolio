@@ -53,18 +53,19 @@ const Resume: React.FC<ResumeProps> = ({ version = 'v2.1' }) => {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto space-y-10 pb-16 print:space-y-6 print:pb-0 print:max-w-none">
+    <>
       <SEO
         title="Resume & Career Highlights"
         description="View the technical resume and experience of Ariel Anders, PhD (MIT CSAIL): expertise in robotics engineering, AI architecture, and software systems."
         canonicalUrl="/resume"
         jsonLd={resumeSchemas}
       />
-      <ResumeHeader
-        pdfUrl="https://drive.google.com/file/d/14V6KjfEMO12uwNQAhY1OMy2d-_vkGXK_/view"
-        layoutMode={layoutMode}
-        onLayoutModeChange={setLayoutMode}
-      />
+      <div className="max-w-5xl mx-auto space-y-6 sm:space-y-10 pb-4 sm:pb-8 print:space-y-6 print:pb-0 print:max-w-none">
+        <ResumeHeader
+          pdfUrl="https://drive.google.com/file/d/14V6KjfEMO12uwNQAhY1OMy2d-_vkGXK_/view"
+          layoutMode={layoutMode}
+          onLayoutModeChange={setLayoutMode}
+        />
 
       {layoutMode === 'full' ? (
         <div className="space-y-12 print:space-y-6">
@@ -137,9 +138,9 @@ const Resume: React.FC<ResumeProps> = ({ version = 'v2.1' }) => {
           </div>
         </div>
       ) : (
-        <div className="flex flex-col lg:flex-row gap-10 items-stretch print:block print:gap-0">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-stretch print:block print:gap-0">
           {/* Left Column: Primary Experience Track & Projects */}
-          <div className="flex-1 min-w-0 space-y-10 print:space-y-6">
+          <div className="flex-1 min-w-0 space-y-8 sm:space-y-10 print:space-y-6">
             <ExperienceSection
               experiences={resumeData.experience}
               isCollapsible={false}
@@ -148,7 +149,7 @@ const Resume: React.FC<ResumeProps> = ({ version = 'v2.1' }) => {
           </div>
 
           {/* Right Sidebar: Skills, Education, Publications, Teaching & Honors */}
-          <div className="flex-1 min-w-0 space-y-10 print:space-y-6">
+          <div className="flex-1 min-w-0 space-y-8 sm:space-y-10 print:space-y-6">
             <SkillsSection skills={resumeData.skills} />
             <EducationSection education={resumeData.education} />
             <PublicationsSection
@@ -164,7 +165,8 @@ const Resume: React.FC<ResumeProps> = ({ version = 'v2.1' }) => {
       <div className="hidden print:block text-center pt-8 text-xs text-text-dim font-medium">
         Portfolio generated from arii/portfolio {version}
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

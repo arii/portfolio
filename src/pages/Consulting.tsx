@@ -140,13 +140,14 @@ const Consulting: React.FC = () => {
   ];
 
   return (
-    <Stack direction="col" className="space-y-8 sm:space-y-12">
+    <>
       <SEO
         title="Robotics & AI Consulting"
         description="Robotics consultant Ariel Anders, PhD (MIT): navigation and localization reviews, motion-planning architecture, and technical diligence for robotics teams. Fixed-scope audits and advisory retainers."
         canonicalUrl="/consulting"
         jsonLd={consultingSchemas}
       />
+      <Stack direction="col" className="space-y-8 sm:space-y-12">
 
       {/* Hero */}
       <Box as="header" className="space-y-5 border-b border-line/20 pb-6 sm:pb-8">
@@ -323,7 +324,8 @@ const Consulting: React.FC = () => {
           emailLabel={SCHEDULING_URL ? 'Or send an email' : `Email ${AUTHOR_EMAIL}`}
         />
       </Box>
-    </Stack>
+      </Stack>
+    </>
   );
 };
 

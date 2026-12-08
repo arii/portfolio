@@ -48,19 +48,20 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   const homeSchemas = [getPersonAndProfileSchema('/'), getServiceSchema()];
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <>
       <SEO
         description="Explore AI consulting, robotics software engineering, and autonomous systems research by Ariel Anders, PhD (MIT). View open-source tools and deep dives."
         canonicalUrl="/"
         jsonLd={homeSchemas}
       />
+      <div className="space-y-6 sm:space-y-8">
       {/* Restructured to Balanced Vertical Layout with Optimized Spacing */}
-      <section className="bg-surface/60 border border-line rounded-2xl p-6 sm:p-8 shadow-xl backdrop-blur-sm space-y-6">
+      <section className="bg-surface/60 border border-line rounded-2xl p-5 sm:p-8 shadow-xl backdrop-blur-sm space-y-5 sm:space-y-6">
         {/* Top block: Bio and CTAs */}
-        <div className="flex flex-col lg:flex-row lg:justify-between gap-6 lg:gap-8 pb-6 border-b border-line/80">
+        <div className="flex flex-col lg:flex-row lg:justify-between gap-5 sm:gap-6 lg:gap-8 pb-5 sm:pb-6 border-b border-line/80">
           <div className="space-y-3 flex-1">
             <div className="space-y-1">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-text-main tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-text-main tracking-tight leading-tight">
                 {heroContent.name}
               </h1>
               <p className="text-text-body font-semibold text-lg sm:text-xl text-balance">
@@ -165,7 +166,8 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           ))}
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 
