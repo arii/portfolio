@@ -90,6 +90,7 @@ const ConsultingPrototype: React.FC = () => {
         title="Robotics & AI Consulting (Prototype)"
         description="Robotics and AI engineering consulting by Ariel Anders, PhD (MIT): navigation and localization reviews, technical audits, and technical diligence."
         canonicalUrl="/consulting-prototype"
+        noIndex
         jsonLd={[getPersonAndProfileSchema('/consulting-prototype')]}
       />
 
