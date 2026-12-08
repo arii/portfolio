@@ -38,7 +38,7 @@ pnpm test:smoke
 pnpm audit:fallow
 ```
 
-CI (`.github/workflows/ci.yml`) runs these on pull requests.
+CI (`.github/workflows/ci.yml`) runs lint, type-check, the Fallow audit, and the build on pull requests. Run `pnpm test:smoke` locally.
 
 ## Layout
 
