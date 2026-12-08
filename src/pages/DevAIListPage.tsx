@@ -99,7 +99,7 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
   }, [flagshipTools, filteredPosts]);
 
   return (
-    <div className="space-y-12 sm:space-y-16">
+    <>
       <SEO
         title="DevAI & Agentic Automation"
         description="Explore agentic DevAI tools, multi-agent CI/CD workflows, and developer automation software engineered by Ariel Anders, PhD (MIT CSAIL)."
@@ -108,78 +108,80 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
         jsonLd={devAiSchemas}
       />
 
-      <header className="space-y-3 border-b border-line/20 pb-6 sm:pb-8">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">DevAI &amp; Software Systems</h1>
-        <p className="text-text-dim text-sm sm:text-base leading-relaxed">System architectures, agentic CI/CD pipelines, autonomous developer tooling, and shipped production applications.</p>
-      </header>
+      <div className="space-y-8 sm:space-y-14">
+        <header className="space-y-2.5 border-b border-line/20 pb-5 sm:pb-8">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">DevAI &amp; Software Systems</h1>
+          <p className="text-text-dim text-sm sm:text-base leading-relaxed">System architectures, agentic CI/CD pipelines, autonomous developer tooling, and shipped production applications.</p>
+        </header>
 
-      <section className="space-y-8" id="flagship">
-        <div className="border-b border-line pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-          <div className="space-y-1">
-            <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2">
-              <Layers className="h-5 w-5 text-accent" />
-              <span>Products built with DevAI</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-text-dim">
-              Live full-stack consumer apps and platforms built with autonomous agent workflows.
-            </p>
+        <section className="space-y-5 sm:space-y-8" id="flagship">
+          <div className="border-b border-line pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <div className="space-y-1">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2">
+                <Layers className="h-5 w-5 text-accent shrink-0" />
+                <span>Products built with DevAI</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-text-dim">
+                Live full-stack consumer apps and platforms built with autonomous agent workflows.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {imageProducts.map((tool) => (<ProductCard key={tool.id} tool={tool} onNavigate={onNavigate} />))}
-        </div>
-      </section>
-
-      <section className="space-y-6" id="smaller-tools">
-        <h2 className="text-base sm:text-lg font-bold text-text-main">More DevAI tools</h2>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {DEVAI_SMALLER_TOOLS.map((tool) => (
-            <article
-              key={tool.id}
-              className={`relative rounded-2xl border border-line bg-surface p-6${
-                tool.href ? ' group transition-all hover:border-accent hover:shadow-glow' : ''
-              }`}
-            >
-              <h3 className="text-base font-bold text-text-main">
-                {tool.href ? (
-                  <a
-                    href={tool.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-accent"
-                  >
-                    {tool.name}
-                  </a>
-                ) : (
-                  tool.name
-                )}
-                :
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-body">{tool.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-8" id="articles">
-        <div className="border-b border-line pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-          <div className="space-y-1">
-            <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2 font-display">
-              <Layers className="h-5 w-5 text-accent" />
-              <span>Engineering Deep-Dives</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-text-dim">
-              How I build: multi-agent workflows, automated code-auditing guardrails, and agentic CI/CD pipelines that enforce production standards.
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {imageProducts.map((tool) => (<ProductCard key={tool.id} tool={tool} onNavigate={onNavigate} />))}
           </div>
-          <span className="text-sm font-semibold text-text-dim shrink-0">{filteredPosts.length} Articles</span>
-        </div>
+        </section>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {filteredPosts.map((post) => (<ResearchCard key={post.slug} post={post} onSelect={onNavigate} />))}
-        </div>
-      </section>
-    </div>
+        <section className="space-y-4 sm:space-y-6" id="smaller-tools">
+          <h2 className="text-base sm:text-lg font-bold text-text-main">More DevAI tools</h2>
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+            {DEVAI_SMALLER_TOOLS.map((tool) => (
+              <article
+                key={tool.id}
+                className={`relative rounded-2xl border border-line bg-surface p-5 sm:p-6${
+                  tool.href ? ' group transition-all hover:border-accent hover:shadow-glow' : ''
+                }`}
+              >
+                <h3 className="text-base font-bold text-text-main">
+                  {tool.href ? (
+                    <a
+                      href={tool.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-accent"
+                    >
+                      {tool.name}
+                    </a>
+                  ) : (
+                    tool.name
+                  )}
+                  :
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-body">{tool.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-5 sm:space-y-8" id="articles">
+          <div className="border-b border-line pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <div className="space-y-1">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2 font-display">
+                <Layers className="h-5 w-5 text-accent shrink-0" />
+                <span>Engineering Deep-Dives</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-text-dim">
+                How I build: multi-agent workflows, automated code-auditing guardrails, and agentic CI/CD pipelines that enforce production standards.
+              </p>
+            </div>
+            <span className="text-sm font-semibold text-text-dim shrink-0">{filteredPosts.length} Articles</span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+            {filteredPosts.map((post) => (<ResearchCard key={post.slug} post={post} onSelect={onNavigate} />))}
+          </div>
+        </section>
+      </div>
+    </>
   );
 };
 

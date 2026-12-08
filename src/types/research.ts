@@ -20,7 +20,7 @@ export interface ResearchTool {
   description: string;
   shortDescription?: string;
   category: string;
-  status: string;
+  status?: string;
   tags: string[];
   canonicalPath?: string;
   externalUrl?: string;

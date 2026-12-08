@@ -18,7 +18,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const displayedProjects = isCollapsible && !isExpanded ? projects.slice(0, 1) : projects;
 
   return (
-    <section id="projects" className="mb-10 print:mb-6 print:break-inside-avoid scroll-mt-24">
+    <section id="projects" className="print:mb-6 print:break-inside-avoid scroll-mt-24">
       <div className="flex items-center justify-between mb-4 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
         <div className="flex items-center space-x-2.5">
           <FolderGit2 className="h-5 w-5 text-primary print:text-black" />
@@ -40,14 +40,25 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         {displayedProjects.map((project, idx) => (
           <div key={idx} className="bg-card border border-border/80 p-3.5 rounded-xl space-y-2 hover:border-primary/50 transition-colors print:border-none print:p-0 print:bg-transparent">
             <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <h3 className="text-xs font-bold text-foreground print:text-black">{project.title}</h3>
-                {project.link && (
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-primary transition-colors print:hidden" aria-label={`Open ${project.title}`}>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
+              <h3 className="text-xs font-bold text-foreground print:text-black leading-snug">
+                {project.link ? (() => {
+                  const trimmed = project.title.trim();
+                  const splitIdx = trimmed.lastIndexOf(' ');
+                  const leading = splitIdx > 0 ? `${trimmed.slice(0, splitIdx)} ` : '';
+                  const trailing = splitIdx > 0 ? trimmed.slice(splitIdx + 1) : trimmed;
+                  return (
+                    <>
+                      {leading}
+                      <span className="whitespace-nowrap">
+                        {trailing}
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="ml-1 inline-flex min-h-6 min-w-6 items-center justify-center align-middle text-muted-foreground hover:text-primary transition-colors print:hidden" aria-label={`Open ${project.title}`}>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </span>
+                    </>
+                  );
+                })() : project.title}
+              </h3>
               {project.metric && (
                 <span className="shrink-0 px-2 py-0.5 text-[10px] font-semibold rounded-md bg-primary/10 text-primary border border-primary/20 print:border-border print:text-black print:bg-transparent">
                   {project.metric}

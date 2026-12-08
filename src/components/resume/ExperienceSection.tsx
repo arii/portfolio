@@ -25,6 +25,31 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
     }
   }, [isExpanded, isCollapsible]);
 
+  const renderTitleWithLink = (title: string, link?: string, company?: string) => {
+    if (!link) return title;
+    const trimmed = title.trim();
+    const splitIdx = trimmed.lastIndexOf(' ');
+    const leading = splitIdx > 0 ? `${trimmed.slice(0, splitIdx)} ` : '';
+    const trailing = splitIdx > 0 ? trimmed.slice(splitIdx + 1) : trimmed;
+    return (
+      <>
+        {leading}
+        <span className="whitespace-nowrap">
+          {trailing}
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Learn more about ${company || title}`}
+            className="ml-1.5 inline-flex min-h-6 min-w-6 items-center justify-center align-middle text-muted-foreground hover:text-primary transition-colors print:hidden"
+          >
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </span>
+      </>
+    );
+  };
+
   const renderExperienceItem = (exp: ResumeExperience, idx: number, isLegacy = false) => (
     <div
       key={idx}
@@ -35,15 +60,10 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
     >
       <div className="absolute w-3 h-3 bg-primary rounded-md -left-[7px] top-1.5 print:bg-black" />
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-1 print:flex-row print:justify-between print:mb-0.5">
-        <div className="flex items-center gap-2 flex-wrap">
-          <h3 className="text-lg font-bold text-foreground print:text-black leading-tight">{exp.title}</h3>
-          {exp.link && (
-            <a href={exp.link} target="_blank" rel="noopener noreferrer" aria-label={`Learn more about ${exp.company}`} className="inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-primary transition-colors print:hidden">
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          )}
-        </div>
-        <span className="text-xs text-muted-foreground font-medium print:text-text-dim whitespace-nowrap mt-1 sm:mt-0">{exp.period}</span>
+        <h3 className="text-base sm:text-lg font-bold text-foreground print:text-black leading-snug">
+          {renderTitleWithLink(exp.title, exp.link, exp.company)}
+        </h3>
+        <span className="text-xs text-muted-foreground font-medium print:text-text-dim whitespace-nowrap mt-0.5 sm:mt-0">{exp.period}</span>
       </div>
       <div className="text-primary font-semibold mb-2 text-base print:text-black print:mb-1">{exp.company}</div>
       {exp.description && (
@@ -87,8 +107,8 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
   );
 
   return (
-    <section id="experience" className="mb-12 print:mb-8 scroll-mt-24">
-      <div className="flex items-center space-x-3 mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
+    <section id="experience" className="print:mb-8 scroll-mt-24">
+      <div className="flex items-center space-x-3 mb-5 sm:mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
         <Briefcase className="h-6 w-6 text-primary print:text-black" />
         <h2 className="text-2xl font-semibold text-foreground print:text-black">Experience</h2>
       </div>

@@ -24,16 +24,11 @@ const ResearchCard: React.FC<ResearchCardProps> = ({ post, onSelect, basePath })
     <article className="relative group flex flex-col justify-between rounded-xl border border-border bg-card hover:bg-muted/50 p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md overflow-hidden text-foreground">
       <div className="flex-grow flex flex-col justify-between">
         <div>
-          <div className="flex flex-wrap gap-2 mb-3">
-            {post.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-border bg-background px-2 py-0.5 text-xs font-semibold text-text-main whitespace-nowrap"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          {post.tags.length > 0 && (
+            <p className="mb-2 text-xs font-medium text-muted-foreground leading-relaxed">
+              {post.tags.slice(0, 3).join(' · ')}
+            </p>
+          )}
           <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors flex items-start space-x-1">
             <a
               href={targetPath}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, ArrowRight, FlaskConical, Activity, Server, FileText, ShoppingBag, Cpu, Video, Play } from 'lucide-react';
+import { ExternalLink, ArrowRight, Video, Play } from 'lucide-react';
 import { ResearchTool } from '@/types/research';
 import SafeImage from '@/components/ui/SafeImage';
 import { GithubIcon } from '@/components/SocialIcons';
@@ -10,16 +10,6 @@ export interface FlagshipCardProps {
 }
 
 const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
-  const getToolIcon = (t: ResearchTool) => {
-    if (t.id.includes('hrm')) return Activity;
-    if (t.id.includes('experiments')) return FlaskConical;
-    if (t.id.includes('scraper')) return Server;
-    if (t.id.includes('blog-drafter')) return FileText;
-    if (t.id.includes('ecommerce')) return ShoppingBag;
-    return Cpu;
-  };
-
-  const ToolIcon = getToolIcon(tool);
   const imageSrc = tool.image || null;
 
   const targetSlug = tool.canonicalPath
@@ -29,7 +19,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
   const isDSpace = !!tool.externalUrl?.includes('dspace.mit.edu');
   const preferDeepDive = !!(tool.canonicalPath && targetSlug && (isDSpace || !tool.externalUrl));
 
-  const imageClassName = 'relative z-10 block w-full shrink-0 aspect-[16/10] max-h-48 sm:max-h-64 overflow-hidden bg-bg border-b border-line group/img';
+  const imageClassName = 'relative z-10 block w-full shrink-0 aspect-video overflow-hidden bg-bg border-b border-line group/img';
   const imageNode = imageSrc ? (
     <SafeImage
       src={imageSrc}
@@ -90,19 +80,8 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
         )
       ) : null}
 
-      <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="h-10 w-10 rounded-2xl bg-accent/10 flex items-center justify-center border border-accent/20"><ToolIcon className="h-5 w-5 text-accent" /></div>
-            <div className="flex items-center space-x-1.5 bg-surface border border-line px-2 py-1 rounded-md">
-              <span className={`w-2 h-2 rounded-md ${
-                tool.status === 'Live' ? 'bg-accent' :
-                tool.status === 'Local only' ? 'bg-accent' :
-                tool.status === 'In development' ? 'bg-accent-sky' : 'bg-muted-foreground'
-              }`}></span>
-              <span className="text-xs font-semibold text-text-main pr-0.5">{tool.status}</span>
-            </div>
-          </div>
+      <div className="p-5 sm:p-6 flex-grow flex flex-col justify-between space-y-4">
+        <div className="space-y-2.5">
           <div>
             <span className="text-xs text-accent font-semibold block font-sans">{tool.category}</span>
             <h3 className="text-xl font-bold text-text-main mt-1 font-display group-hover:text-accent transition-colors text-balance">
@@ -163,12 +142,12 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
           <p className="text-sm text-text-dim leading-relaxed text-pretty">{tool.description}</p>
         </div>
 
-        <div className="space-y-4 pt-4 border-t border-line">
-          <div className="flex flex-wrap gap-1.5">
-            {tool.tags.map((tag) => (
-              <span key={tag} className="px-2.5 py-0.5 rounded-md text-[10px] bg-surface text-text-dim border border-line">{tag}</span>
-            ))}
-          </div>
+        <div className="space-y-3.5 pt-4 border-t border-line">
+          {tool.tags.length > 0 && (
+            <p className="text-xs text-text-dim leading-relaxed">
+              {tool.tags.join(' · ')}
+            </p>
+          )}
 
           <div className="relative z-10 flex flex-wrap gap-3">
             {tool.canonicalPath && (

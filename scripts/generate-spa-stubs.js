@@ -442,9 +442,9 @@ function renderDevAiHtml(contentDir) {
   html += `<section><h2>Products built with DevAI</h2>`;
   const imageProducts = DEVAI_FLAGSHIPS.filter((tool) => IMAGE_PRODUCT_IDS.includes(tool.id));
   for (const tool of imageProducts) {
-    const targetUrl = tool.canonicalPath || tool.externalUrl || `/devai/#${tool.id}`;
+    const targetUrl = tool.externalUrl || tool.canonicalPath || `/devai/#${tool.id}`;
     const image = getDevAiCardImage(tool);
-    html += `<article><h3><a href="${escapeHtml(targetUrl)}">${escapeHtml(tool.title)}</a> <em>${escapeHtml(tool.status)}</em></h3>`;
+    html += `<article><h3><a href="${escapeHtml(targetUrl)}">${escapeHtml(tool.title)}</a>${tool.status ? ` <em>${escapeHtml(tool.status)}</em>` : ''}</h3>`;
     if (image) {
       html += `<img src="${escapeHtml(image)}" alt="${escapeHtml(tool.imageAlt || tool.title)}" loading="lazy">`;
     }

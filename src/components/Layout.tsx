@@ -41,8 +41,8 @@ const Layout: React.FC<LayoutProps> = ({ className }) => {
       <Navigation />
 
       {/* Main Outlet Page Container */}
-      <main id="main-content" tabIndex={-1} className="flex-grow w-full relative pb-24 lg:pb-16">
-        <div className="max-w-6xl mx-auto px-4 py-8">
+      <main id="main-content" tabIndex={-1} className="flex-grow w-full relative pb-12 sm:pb-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
           <Outlet />
         </div>
       </main>

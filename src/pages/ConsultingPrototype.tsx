@@ -85,7 +85,7 @@ const CTA_SECONDARY =
 
 const ConsultingPrototype: React.FC = () => {
   return (
-    <Stack direction="col" className="space-y-10 sm:space-y-14">
+    <>
       <SEO
         title="Robotics & AI Consulting (Prototype)"
         description="Robotics and AI engineering consulting by Ariel Anders, PhD (MIT): navigation and localization reviews, technical audits, and technical diligence."
@@ -93,6 +93,7 @@ const ConsultingPrototype: React.FC = () => {
         noIndex
         jsonLd={[getPersonAndProfileSchema('/consulting-prototype')]}
       />
+      <Stack direction="col" className="space-y-10 sm:space-y-14">
 
       {/* Hero */}
       <Grid cols={1} lg={2} gap={8} className="items-center">
@@ -254,7 +255,8 @@ const ConsultingPrototype: React.FC = () => {
           </a>
         </Stack>
       </Box>
-    </Stack>
+      </Stack>
+    </>
   );
 };
 

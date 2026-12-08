@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { resolveAssetUrl } from '@/utils/asset';
 
 export interface SafeImageSource {
@@ -32,9 +32,17 @@ const SafeImage: React.FC<SafeImageProps> = ({
 }) => {
   const [hasError, setHasError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   // Resolve main image source
   const resolvedSrc = resolveAssetUrl(src);
+
+  useEffect(() => {
+    setHasError(false);
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setIsLoading(false);
+    }
+  }, [resolvedSrc]);
 
   // Determine WebP source
   let resolvedWebpSrc = resolveAssetUrl(webpSrc);
@@ -54,6 +62,7 @@ const SafeImage: React.FC<SafeImageProps> = ({
   const imageElement = (
     <img
       {...props}
+      ref={imgRef}
       src={resolvedSrc}
       alt={alt}
       loading={loading}
