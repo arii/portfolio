@@ -55,7 +55,7 @@ const Resume: React.FC<ResumeProps> = ({ version = 'v2.1' }) => {
   return (
     <>
       <SEO
-        title="Resume & Career Highlights"
+        title="Ariel Anders, PhD – Resume: Robotics & AI Engineer"
         description="View the technical resume and experience of Ariel Anders, PhD (MIT CSAIL): expertise in robotics engineering, AI architecture, and software systems."
         canonicalUrl="/resume"
         jsonLd={resumeSchemas}

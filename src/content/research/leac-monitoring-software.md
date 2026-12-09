@@ -1,5 +1,5 @@
 ---
-title: "LEAC: Lab Energy Assessment Monitoring Software"
+title: "LEAC: Lab Energy Monitoring Software"
 date: "2017-05-15"
 readTime: 5
 tags:

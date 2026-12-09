@@ -18,7 +18,7 @@ const About: React.FC = () => {
   return (
     <>
       <SEO
-        title="About & Background"
+        title="About Ariel Anders, PhD – Roboticist, MIT CSAIL"
         description="Learn about Ariel Anders, PhD (MIT CSAIL): roboticist, AI software engineer, research background, current availability, and personal projects."
         canonicalUrl="/about"
         jsonLd={aboutSchemas}

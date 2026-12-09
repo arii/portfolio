@@ -1,5 +1,5 @@
 ---
-title: "Learning a Strategy for Whole-Arm Grasping"
+title: "Learning Whole-Arm Grasping"
 date: "2014-06-01"
 readTime: 6
 tags:

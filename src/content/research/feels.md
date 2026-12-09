@@ -10,7 +10,7 @@ tags:
   - Viam
   - MongoDB
 category: "Robotics & Manipulation"
-summary: "We built a torque-based object classification pipeline that requires zero added sensors: a robot arm lifts a sealed cup, swirls it, and classifies the contents from joint motor torques alone, achieving 86–89% empty detection."
+summary: "A robot arm lifts and swirls a sealed cup, then classifies its contents from motor torque alone. It detects empty cups 86–89% of the time."
 image: "/assets/research/feels.webp"
 ---
 

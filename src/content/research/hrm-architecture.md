@@ -1,5 +1,6 @@
 ---
-title: "HRM: Real-Time Biometric Telemetry & Workouts"
+title: "HRM: Live Biometric Telemetry"
+summary: "How HRM streams biometric telemetry from Bluetooth heart-rate monitors to a live workout dashboard for remote training."
 author: "Ariel Anders, PhD"
 category: "DevAI"
 tags: ["React", "Web Bluetooth", "WebSockets", "Spotify API", "DevAI Testbed", "Telemetry"]

@@ -79,7 +79,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           {/* CTA Buttons - High Contrast Solid buttons with dark text to fix accessibility */}
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto lg:w-56 shrink-0 pt-2 lg:pt-0">
             <Link
-              to="/consulting"
+              to="/consulting/"
               onClick={(e) => {
                 if (onNavigate) {
                    e.preventDefault();
@@ -94,7 +94,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
             </Link>
 
             <Link
-              to="/devai"
+              to="/devai/"
               onClick={(e) => {
                 if (onNavigate) {
                    e.preventDefault();
@@ -109,7 +109,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
             </Link>
 
             <Link
-              to="/research"
+              to="/research/"
               onClick={(e) => {
                 if (onNavigate) {
                   e.preventDefault();

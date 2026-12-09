@@ -5,6 +5,33 @@
  * repeat these sentences verbatim.
  */
 
+export const CONSULTING_SELECTED_WORK = [
+  {
+    id: 'deployment-impact-analyzer',
+    title: 'Visual Impact / UX Audit',
+    description:
+      'Traces code changes through import graphs to execute targeted Playwright visual validation, catching layout shifts from AI-generated code and cutting screenshot volume by up to 90%.',
+    href: '/devai/deployment-impact-analyzer/',
+    linkLabel: 'Read the case study',
+  },
+  {
+    id: 'sf-promises',
+    title: 'SF Promises',
+    description:
+      'Agentic verification pipeline that tracks San Francisco public promises against archived official sources: verbatim extraction, adversarial kept/broken advocates, and a deterministic code-only arbitrator with quarantine gating.',
+    href: '/devai/sf-promises/',
+    linkLabel: 'Read the case study',
+  },
+  {
+    id: 'conformant-planning-manipulation',
+    title: 'Reliably Arranging Objects',
+    description:
+      'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions to increase assembly reliability from 1.9% to 80.7% on a PR2 robot.',
+    href: '/research/conformant-planning-manipulation/',
+    linkLabel: 'Read the research',
+  },
+];
+
 export type ConsultingIconName =
   | 'compass'
   | 'bot'

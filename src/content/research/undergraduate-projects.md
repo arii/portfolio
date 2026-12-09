@@ -11,7 +11,7 @@ tags:
   - UCSC
   - Hardware
 category: "Robotics & Hardware"
-summary: "Archive of foundational undergraduate robotics and embedded hardware projects from UCSC—spanning CMPE 100 logic design, CMPE 121 microprocessor systems, CMPE 118 mechatronics, and custom microcontroller-based LED game side projects."
+summary: "UCSC undergraduate robotics and embedded hardware projects: logic design, microprocessor systems, mechatronics and custom microcontroller LED games."
 ---
 
 During my undergraduate studies in Computer Engineering at UC Santa Cruz (UCSC), I built hands-on mechatronics, embedded systems, digital design, and robotics projects. This archive collects demos, footage, and prototype tests from those years.

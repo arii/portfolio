@@ -1,4 +1,5 @@
 import { chromium, type Page } from '@playwright/test';
+import assert from 'node:assert/strict';
 import { spawn, type ChildProcess } from 'child_process';
 import { createInterface } from 'node:readline';
 import { stripVTControlCharacters } from 'node:util';
@@ -80,6 +81,46 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 const BASE_PATH = ('/' + (process.env.VITE_BASE_PATH || '') + '/').replace(/\/+/g, '/');
 const siteUrl = (route: string) => new URL(route.replace(/^\//, ''), BASE_URL + BASE_PATH).href;
 
+async function checkPrerenderedSeo(page: Page) {
+  const routeTitles = {
+    '/': 'Ariel Anders, PhD – Robotics & AI Engineer (MIT)',
+    '/about/': 'About Ariel Anders, PhD – Roboticist, MIT CSAIL',
+    '/resume/': 'Ariel Anders, PhD – Resume: Robotics & AI Engineer',
+  };
+  for (const [route, title] of Object.entries(routeTitles)) {
+    await page.goto(siteUrl(`${route}index.html`));
+    assert.equal(await page.title(), title);
+    const schema = await page.locator('script[type="application/ld+json"]').textContent();
+    assert.equal(schema?.includes('"ProfilePage"'), route === '/about/');
+  }
+  await page.goto(siteUrl('/research/masters-thesis/index.html'));
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  assert.match(description ?? '', /^My Master's thesis .*pose uncertainty\.$/);
+  for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    assert.equal(await page.locator(selector).getAttribute('content'), description);
+  }
+  await page.goto(siteUrl('/consulting/index.html'));
+  for (const heading of ['What I help with', 'How engagements work', 'Selected work', 'Frequently asked questions']) {
+    assert.equal(await page.getByRole('heading', { name: heading }).count(), 1);
+  }
+  assert.ok((await page.locator('main').innerText()).split(/\s+/).length > 350);
+  for (const [file, pattern] of [
+    ['sitemap.xml', /<loc>https:\/\/arii\.github\.io\/consulting\/<\/loc>/],
+    ['llms.txt', /https:\/\/arii\.github\.io\/consulting\//],
+    ['sw.js', /CACHE_PREFIX/],
+  ] as const) {
+    const response = await page.request.get(siteUrl('/' + file));
+    assert.ok(response.ok(), file);
+    const body = await response.text();
+    assert.match(body, pattern);
+    assert.doesNotMatch(body, /__BUILD_ID__|ca-pub-2398582836159289/);
+  }
+  await page.goto(siteUrl('/research/duckietown/index.html'));
+  const videoSchema = await page.locator('script[type="application/ld+json"]').textContent();
+  assert.match(videoSchema ?? '', /2016-04-20T00:00:00-04:00/);
+  console.log('✅ Prerendered SEO, consulting content, sitemap, llms.txt and service worker checks passed.');
+}
+
 const IGNORED_ERRORS = [
   /Vercel Web Analytics/,
   /gtag is not defined/,
@@ -134,6 +175,9 @@ async function main() {
     console.log(`✅ Server is ready at ${BASE_URL}`);
 
     const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+    const staticPage = await browser.newPage({ javaScriptEnabled: false });
+    await checkPrerenderedSeo(staticPage);
+    await staticPage.close();
     const page = await browser.newPage();
 
     const consoleErrors: string[] = [];

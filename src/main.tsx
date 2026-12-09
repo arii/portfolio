@@ -64,11 +64,11 @@ const routes = [
       },
       {
         path: 'portfolio',
-        element: <Navigate to="/devai" replace />,
+        element: <Navigate to="/devai/" replace />,
       },
       {
         path: 'projects',
-        element: <Navigate to="/devai" replace />,
+        element: <Navigate to="/devai/" replace />,
       },
       {
         path: 'about',
