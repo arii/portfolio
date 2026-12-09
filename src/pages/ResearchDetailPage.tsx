@@ -10,6 +10,7 @@ import SafeImage from '@/components/ui/SafeImage';
 import OptimizedVideo from '@/components/ui/OptimizedVideo';
 import { Box, Stack } from '@/components/layout';
 import SEO from '@/components/SEO';
+import ConsultingCallout from '@/components/ConsultingCallout';
 import {
   SITE_URL,
   DEFAULT_LICENSE,
@@ -884,6 +885,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 );
               }
               const hash = src && src.includes('#') ? src.split('#').slice(1).join('#') : '';
+              const dimensions = /(?:^|[&\s])size=(\d+)x(\d+)(?:$|[&\s])/.exec(hash);
               const shouldInvert = hash.includes('invert-dark') || hash.includes('invert');
 
               // Extract max-width from hash
@@ -935,20 +937,27 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 ? `w-full ${aspectClass} relative flex justify-center items-center`
                 : 'w-full flex justify-center items-center';
 
-              const imgClasses = aspectClass
+              const reservedSize = dimensions && !aspectClass
+                ? { aspectRatio: `${dimensions[1]} / ${dimensions[2]}`, maxWidth: Number(dimensions[1]) }
+                : undefined;
+              const imgClasses = aspectClass || reservedSize
                 ? `w-full h-full ${objectFitClass} rounded-xl ${shouldInvert ? 'dark:invert dark:hue-rotate-180 dark:mix-blend-screen' : ''}`
                 : `${maxHeightClass} w-auto max-w-full h-auto ${objectFitClass} rounded-xl ${shouldInvert ? 'dark:invert dark:hue-rotate-180 dark:mix-blend-screen' : ''}`;
 
               return (
                 <figure className={`my-6 space-y-2 ${maxWidthClass}`}>
                   <div className="overflow-hidden rounded-2xl border border-line bg-surface/40 p-2 shadow-lg flex items-center justify-center">
-                    <SafeImage
-                      src={cleanSrc}
-                      alt={displayCaption}
-                      containerClassName={containerClasses}
-                      className={imgClasses}
-                      {...props}
-                    />
+                    <div className={`w-full ${reservedSize ? maxHeightClass : ''}`} style={reservedSize}>
+                      <SafeImage
+                        src={cleanSrc}
+                        alt={displayCaption}
+                        containerClassName={reservedSize ? 'w-full h-full' : containerClasses}
+                        className={imgClasses}
+                        width={dimensions?.[1]}
+                        height={dimensions?.[2]}
+                        {...props}
+                      />
+                    </div>
                   </div>
                   {displayCaption && (
                     <figcaption className="text-center text-xs text-text-dim px-2 leading-relaxed">
@@ -973,7 +982,8 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
         >
           {post.content}
         </ReactMarkdown>
-      </div>
+        </div>
+        <ConsultingCallout />
       </article>
     </>
   );

@@ -4,14 +4,14 @@ export const projectsData: ResumeProject[] = [
   {
     title: "Accessible Tech: Boop Light Detector",
     description: "Developed 'Boop Light Detector' iOS app providing real-time audio pitch modulation and haptic feedback based on ambient light sensor data to assist visual impairment. Over 6,000 App Store downloads.",
-    link: "https://apps.apple.com/app/boop-light-detector/id1527712398",
+    link: "/research/boop-light-detector/",
     metric: "6,000+ App Store Downloads",
     techStack: ["iOS", "Swift / Objective-C", "CoreAudio", "Haptic Engine"]
   },
   {
     title: "Campus Wellness: Light Therapy at MIT",
     description: "Secured grants from the MindHandHeart Innovation Fund to install light therapy lamps across 10+ MIT campus libraries to combat Seasonal Affective Disorder with public checkout infrastructure.",
-    link: "https://mindhandheart.mit.edu/",
+    link: "/research/light-therapy-mit/",
     metric: "10+ Library Installations",
     techStack: ["MindHandHeart Grant", "MIT Libraries", "Public Infrastructure"]
   },

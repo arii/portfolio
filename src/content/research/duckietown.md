@@ -15,7 +15,7 @@ videoUrl: "https://www.youtube.com/watch?v=rPpewHIF2KU"
 videoUploadDate: "2016-04-20T00:00:00-04:00"
 ---
 
-![Inaugural MIT 2.166 Duckietown Class](/assets/research/duckietown.webp)
+![Inaugural MIT 2.166 Duckietown Class](/assets/research/duckietown.webp#size=1024x683)
 
 ## Overview & Inaugural MIT 2.166 Class
 

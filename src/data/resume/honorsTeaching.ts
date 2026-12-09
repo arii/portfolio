@@ -11,7 +11,7 @@ export const honorsData: ResumeHonor[] = [
     title: "MIT Graduate Women of Excellence",
     year: "2017",
     organization: "MIT Office of Graduate Education",
-    link: "https://oge.mit.edu/community/gwmit/"
+    link: "https://oge.mit.edu/oge_news/celebrating-graduate-women-of-excellence/"
   },
   {
     title: "MIT Green Labs Innovation Award ($5,000 grant)",

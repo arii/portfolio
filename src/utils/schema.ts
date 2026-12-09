@@ -1,4 +1,5 @@
 import { NAV_ITEMS } from '@/data/navigation';
+import { CONSULTING_DESCRIPTION, CONSULTING_SERVICES } from '@/data/consulting';
 
 export const SITE_URL = 'https://arii.github.io';
 const AUTHOR_NAME = 'Ariel Anders, PhD';
@@ -338,8 +339,7 @@ export function getConsultingSchema() {
     name: 'Ariel Anders Consulting',
     alternateName: 'Ariel Anders AI & Robotics Consulting',
     url: `${SITE_URL}/consulting/`,
-    description:
-      'Robotics consulting by Ariel Anders, PhD (MIT): navigation and localization reviews, motion-planning architecture, and technical diligence for robotics teams. Fixed-scope audits and advisory retainers.',
+    description: CONSULTING_DESCRIPTION,
     provider: {
       '@id': `${SITE_URL}/about/#person`,
     },
@@ -368,63 +368,11 @@ export function getConsultingSchema() {
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Robotics Consulting Services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Navigation & Localization Reviews',
-            description:
-              'ROS 2 navigation stacks, sensor fusion, and localization drift diagnosis.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Motion Planning & Decision-Making',
-            description:
-              'Onboard planning and behavior for autonomous systems.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Autonomy Architecture & System Design',
-            description:
-              'How behavior, perception, and localization fit together.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Technical Diligence',
-            description:
-              'Independent assessment of robotics stacks for investors and acquirers.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'AI-Assisted Engineering',
-            description:
-              'Agentic CI/CD, RAG-grounded code review, and developer tooling for robotics teams.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Fractional Robotics Leadership',
-            description:
-              'Interim technical leadership for teams building their first real robot.',
-          },
-        },
-      ],
+      name: 'Consulting Services',
+      itemListElement: CONSULTING_SERVICES.map(({ title, description }) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: title, description },
+      })),
     },
     sameAs: AUTHOR_SAME_AS,
   };
@@ -494,13 +442,13 @@ export function getTechArticleSchema(options: TechArticleSchemaOptions) {
       '@type': 'Person',
       '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
     },
     publisher: {
       '@type': 'Person',
       '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
     },
     keywords: options.keywords
       ? options.keywords.join(', ')
