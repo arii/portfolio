@@ -1,4 +1,4 @@
-import { chromium, type Page } from '@playwright/test';
+import { chromium, type Browser, type Page } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { spawn, type ChildProcess } from 'child_process';
 import { createInterface } from 'node:readline';
@@ -104,6 +104,9 @@ async function checkPrerenderedSeo(page: Page) {
   for (const heading of ['What I help with', 'How engagements work', 'Selected work', 'Frequently asked questions']) {
     assert.equal(await page.getByRole('heading', { name: heading }).count(), 1);
   }
+  for (const service of ['Robotics', 'AI Implementation', 'Teaching', 'Technical Writing']) {
+    assert.equal(await page.getByRole('heading', { name: service, exact: true }).count(), 1);
+  }
   assert.ok((await page.locator('main').innerText()).split(/\s+/).length > 350);
   for (const [file, pattern] of [
     ['sitemap.xml', /<loc>https:\/\/arii\.github\.io\/consulting\/<\/loc>/],
@@ -145,6 +148,32 @@ function isReportOnlyCspWarning(msg: string): boolean {
   return /report-only/i.test(msg) && REPORT_ONLY_CSP.test(msg);
 }
 
+async function checkResumeLinks(page: Page) {
+  await page.goto(siteUrl('/resume/'));
+  const projects = page.getByRole('link', { name: 'Open Accessible Tech: Boop Light Detector' });
+  assert.equal(await projects.first().getAttribute('href'), '/research/boop-light-detector/');
+  const honor = page.getByRole('link', { name: 'Learn more about MIT Graduate Women of Excellence' });
+  assert.equal(await honor.first().getAttribute('href'), 'https://oge.mit.edu/oge_news/celebrating-graduate-women-of-excellence/');
+  const hrefs = await page.locator('main a[href]').evaluateAll((anchors) =>
+    [...new Set(anchors.map((anchor) => (anchor as HTMLAnchorElement).href))]
+      .filter((href) => /^https?:/.test(href)));
+  const checks = await Promise.all(hrefs.map(async (href) => {
+    const url = new URL(href);
+    if (url.origin === 'https://arii.github.io') url.host = new URL(BASE_URL).host;
+    if (url.host === new URL(BASE_URL).host) url.protocol = 'http:';
+    const response = await page.request.get(url.href, { timeout: 20_000 });
+    const status = response.status();
+    await response.dispose();
+    return { href, status };
+  }));
+  const broken = checks.filter(({ status }) => status === 404 || status === 410);
+  assert.deepEqual(broken, [], 'Broken resume links');
+  for (const check of checks.filter(({ status }) => status >= 400)) {
+    console.warn(`Resume link could not be verified (HTTP ${check.status}): ${check.href}`);
+  }
+  console.log(`Resume link audit: ${checks.length} HTTP(S) links, zero HTTP 404 or 410`);
+}
+
 async function autoscroll(page: any) {
   await page.evaluate(async () => {
     await new Promise<void>((resolve) => {
@@ -170,17 +199,19 @@ async function main() {
   console.log('🚀 Starting Smoke Test with Autoscroll...');
   const server = startPreview(process.cwd(), PORT);
   let exitCode = 0;
+  let browser: Browser | undefined;
 
   try {
     await server.ready;
     console.log(`✅ Server is ready at ${BASE_URL}`);
 
-    const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+    browser = await chromium.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     await checkPrerenderedSeo(staticPage);
     await staticPage.close();
     await checkFirstPaint(browser, siteUrl);
     const page = await browser.newPage();
+    await checkResumeLinks(page);
 
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
@@ -312,8 +343,6 @@ async function main() {
       }
     }
 
-    await browser.close();
-
     if (hasFailure) {
       console.error('❌ Smoke test completed with failures.');
       exitCode = 1;
@@ -327,6 +356,7 @@ async function main() {
     exitCode = 1;
   } finally {
     stopPreview(server);
+    await browser?.close();
     process.exitCode = exitCode;
   }
 }

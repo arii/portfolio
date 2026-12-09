@@ -34,11 +34,9 @@ export const CONSULTING_SELECTED_WORK = [
 
 export type ConsultingIconName =
   | 'compass'
-  | 'bot'
-  | 'workflow'
-  | 'search'
+  | 'cpu'
   | 'users'
-  | 'cpu';
+  | 'writing';
 
 export interface ConsultingService {
   id: string;
@@ -60,46 +58,32 @@ export interface ConsultingFaq {
 
 export const CONSULTING_SERVICES: ConsultingService[] = [
   {
-    id: 'nav-localization',
-    title: 'Navigation & Localization Reviews',
+    id: 'robotics',
+    title: 'Robotics',
     description:
-      'ROS 2 navigation stacks, sensor fusion, and localization drift: the unglamorous work that decides whether a robot survives contact with the real world.',
+      'ROS and autonomy reviews, navigation and localization diagnosis, motion planning, and technical diligence. Get a prioritized plan for what to fix or validate next.',
     iconName: 'compass',
   },
   {
-    id: 'motion-planning',
-    title: 'Motion Planning & Decision-Making',
+    id: 'ai-implementation',
+    title: 'AI Implementation',
     description:
-      'Onboard planning and behavior for autonomous systems, from pullover maneuvers to warehouse navigation.',
-    iconName: 'bot',
-  },
-  {
-    id: 'architecture',
-    title: 'Autonomy Architecture & System Design',
-    description:
-      'How behavior, perception, and localization fit together. I led a 5-month navigation architecture redesign spanning all three at Robust.AI.',
-    iconName: 'workflow',
-  },
-  {
-    id: 'diligence',
-    title: 'Technical Diligence',
-    description:
-      'Independent assessment for investors and acquirers of whether the stack does what the deck claims.',
-    iconName: 'search',
-  },
-  {
-    id: 'devai-infra',
-    title: 'AI-Assisted Engineering',
-    description:
-      'Agentic CI/CD, RAG-grounded code review, and developer tooling that raise engineering throughput and keep rigor intact.',
+      'Build and evaluate AI workflows for a concrete engineering problem, from automated code review and CI/CD to search across your technical documentation.',
     iconName: 'cpu',
   },
   {
-    id: 'fractional-leadership',
-    title: 'Fractional Robotics Leadership',
+    id: 'teaching',
+    title: 'Teaching',
     description:
-      'Interim technical leadership for teams building their first real robot: stack choices, hiring plans, and the mistakes to skip.',
+      'Hands-on instruction in robotics, ROS, and autonomy. Work through examples and exercises tailored to what your team needs to build.',
     iconName: 'users',
+  },
+  {
+    id: 'technical-writing',
+    title: 'Technical Writing',
+    description:
+      'Explain complex systems in architecture documents, engineering case studies, or tutorials that readers can use to understand and work with the system.',
+    iconName: 'writing',
   },
 ];
 
@@ -156,7 +140,7 @@ export const CONSULTING_CREDENTIALS: string[] = [
   'MIT PhD, Computer Science',
   'Ex-Waymo Motion Planning',
   'First roboticist at Robust.AI',
-  'Autonomous forklifts at Civ Robotics',
+  'About 14 years of ROS and robotics experience',
 ];
 
 /**
@@ -166,4 +150,7 @@ export const CONSULTING_CREDENTIALS: string[] = [
 export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
-  'I am a robotics consultant: MIT PhD, ex-Waymo motion planning, first roboticist hired at Robust.AI. I help teams fix navigation and localization, review autonomy architectures, and diligence robotics bets.';
+  'I work with teams on robotics, AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
+
+export const CONSULTING_DESCRIPTION =
+  'Ariel Anders Consulting offers robotics, AI implementation, teaching, and technical writing in San Francisco and remotely.';

@@ -50,7 +50,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   return (
     <>
       <SEO
-        description="Explore AI consulting, robotics software engineering, and autonomous systems research by Ariel Anders, PhD (MIT). View open-source tools and deep dives."
+        description="Ariel Anders Consulting in San Francisco: robotics, AI implementation, teaching, and technical writing. Explore Ariel’s open-source work and research."
         canonicalUrl="/"
         jsonLd={homeSchemas}
       />
@@ -89,7 +89,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
               className="inline-flex items-center justify-center gap-2 rounded-md bg-text-main hover:bg-text-body text-bg px-5 py-2.5 w-full max-w-xs sm:max-w-none sm:w-auto lg:w-full text-sm font-bold shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main min-h-[44px]"
             >
               <Briefcase className="w-4 h-4" />
-              <span>Work With Me</span>
+              <span>Explore Consulting</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 

@@ -5,8 +5,9 @@ import { parse } from 'yaml';
 import { getPrimarySection } from '../src/data/researchSections.ts';
 
 import { DEVAI_FLAGSHIPS } from '../src/data/devai-projects.ts';
+import { CONSULTING_DESCRIPTION } from '../src/data/consulting.ts';
 import { RESEARCH_AUTONOMOUS, RESEARCH_THESIS } from '../src/data/research-papers.ts';
-import { getVideoObjectSchema } from '../src/utils/schema.ts';
+import { getConsultingSchema, getVideoObjectSchema } from '../src/utils/schema.ts';
 import { parseVideoUrl } from '../src/utils/video.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -30,16 +31,6 @@ export const LEGACY_REDIRECTS = [
   { from: 'pics.html', to: '/about/', canonical: `${SITE_URL}/about/` },
   { from: 'tech-dancer/blog', to: 'https://boomtick.blog/blog', canonical: 'https://boomtick.blog/blog' },
 ];
-
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 function parseFrontmatter(content) {
   const match = content.match(/^---\r?\n([\s\S]+?)\r?\n---/);
@@ -70,13 +61,9 @@ function extractFirstMarkdownImage(content) {
 function getRouteMetadata(route, contentDir) {
   if (route === 'consulting') {
     return {
-      title: 'Robotics & AI Consulting | Ariel Anders, PhD',
-      description:
-        'Robotics consulting by Ariel Anders, PhD (MIT): navigation, localization, motion planning and technical diligence. Fixed-scope audits and advisory retainers.',
+      title: 'Ariel Anders Consulting',
+      description: CONSULTING_DESCRIPTION,
       canonical: `${SITE_URL}/consulting/`,
-      heading: 'Robotics consulting for teams shipping autonomous systems',
-      bodyText:
-        'Robotics consulting services: navigation & localization reviews, motion planning & decision-making, autonomy architecture & system design, technical diligence, AI-assisted engineering, and fractional robotics leadership. Fixed-scope technical audits and advisory retainers.',
       image: DEFAULT_IMAGE,
       type: 'service',
     };
@@ -305,13 +292,13 @@ function generateJsonLdForRoute(meta) {
         '@type': 'Person',
         '@id': `${SITE_URL}/about/#person`,
         name: AUTHOR_NAME,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
       },
       publisher: {
         '@type': 'Person',
         '@id': `${SITE_URL}/about/#person`,
         name: AUTHOR_NAME,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
       },
       keywords: meta.tags && meta.tags.length > 0
         ? meta.tags.join(', ')
@@ -403,26 +390,7 @@ function generateJsonLdForRoute(meta) {
   }
 
   if (meta.type === 'service') {
-    const serviceEntity = {
-      '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/consulting/#service`,
-      url: `${SITE_URL}/consulting/`,
-      name: 'Ariel Anders Consulting',
-      description: meta.description,
-      provider: {
-        '@id': `${SITE_URL}/about/#person`,
-      },
-      areaServed: [
-        {
-          '@type': 'AdministrativeArea',
-          name: 'San Francisco Bay Area',
-        },
-        {
-          '@type': 'Country',
-          name: 'United States',
-        },
-      ],
-    };
+    const { '@context': context, ...serviceEntity } = getConsultingSchema();
 
     const breadcrumbEntity = {
       '@type': 'BreadcrumbList',
@@ -433,7 +401,7 @@ function generateJsonLdForRoute(meta) {
     };
 
     return {
-      '@context': 'https://schema.org',
+      '@context': context,
       '@graph': [personEntity, serviceEntity, breadcrumbEntity],
     };
   }
@@ -444,7 +412,7 @@ function generateJsonLdForRoute(meta) {
   };
 }
 
-function customizeHtmlForRoute(baseHtml, meta, route, rendered) {
+function customizeHtmlForRoute(baseHtml, meta, rendered) {
   let customized = baseHtml;
 
   // 1. Strip ALL existing title, description, canonical, OG, and Twitter tags
@@ -454,35 +422,6 @@ function customizeHtmlForRoute(baseHtml, meta, route, rendered) {
   customized = customized.replace(/<meta\b[^>]*\bproperty="og:(?:title|description|url|site_name|type|image)"[^>]*\/?>/gi, '');
   customized = customized.replace(/<meta\b[^>]*\bname="twitter:(?:card|title|description|image)"[^>]*\/?>/gi, '');
 
-  const escapedTitle = escapeHtml(meta.title);
-  const escapedDesc = escapeHtml(meta.description);
-
-  // 2. Build explicit, clean head metadata block
-  const seoHeadTags = [
-    `    <title data-rh="true">${escapedTitle}</title>`,
-    `    <meta data-rh="true" name="description" content="${escapedDesc}" />`,
-    `    <link data-rh="true" rel="canonical" href="${meta.canonical}" />`,
-    `    <!-- Open Graph / Facebook -->`,
-    `    <meta data-rh="true" property="og:site_name" content="Ariel Anders Portfolio" />`,
-    `    <meta data-rh="true" property="og:title" content="${escapedTitle}" />`,
-    `    <meta data-rh="true" property="og:description" content="${escapedDesc}" />`,
-    `    <meta data-rh="true" property="og:type" content="${meta.ogType || (route && route.includes('/') ? 'article' : 'website')}" />`,
-    `    <meta data-rh="true" property="og:url" content="${meta.canonical}" />`,
-    `    <meta data-rh="true" property="og:image" content="${meta.image || DEFAULT_IMAGE}" />`,
-    `    <!-- Twitter Card -->`,
-    `    <meta data-rh="true" name="twitter:card" content="${meta.twitterCard || 'summary_large_image'}" />`,
-    `    <meta data-rh="true" name="twitter:title" content="${escapedTitle}" />`,
-    `    <meta data-rh="true" name="twitter:description" content="${escapedDesc}" />`,
-    `    <meta data-rh="true" name="twitter:image" content="${meta.image || DEFAULT_IMAGE}" />`,
-  ].join('\n');
-
-  // Insert custom head tags right after viewport meta tag or inside <head>
-  if (/<meta\s+name="viewport"[\s\S]*?\/?>/i.test(customized)) {
-    customized = customized.replace(/<meta\s+name="viewport"[\s\S]*?\/?>/i, (tag) => `${tag}\n${seoHeadTags}`);
-  } else {
-    customized = customized.replace('</head>', () => `${seoHeadTags}\n  </head>`);
-  }
-
   // Replace Default JSON-LD Schema Fallback
   const jsonLd = generateJsonLdForRoute(meta);
   if (jsonLd) {
@@ -491,8 +430,10 @@ function customizeHtmlForRoute(baseHtml, meta, route, rendered) {
   }
 
   const hoisted = /^(?:<title\b[^>]*>[^<]*<\/title>|<(?:meta|link)\b[^>]*>)*/i.exec(rendered)[0];
-  const preloads = [...hoisted.matchAll(/<link\b[^>]*\brel="preload"[^>]*>/gi)].map(([tag]) => tag);
-  customized = customized.replace('</head>', () => preloads.join('\n') + '\n</head>');
+  if (!hoisted.includes('<title') || !hoisted.includes('name="description"') || !hoisted.includes('rel="canonical"')) {
+    throw new Error(`Missing prerendered head metadata for ${meta.canonical}`);
+  }
+  customized = customized.replace('</head>', () => `${hoisted}\n</head>`);
   const body = rendered.slice(hoisted.length);
   customized = customized.replace('<div id="root"></div>', () => '<div id="root" data-prerendered>' + body + '</div>');
 
@@ -590,7 +531,7 @@ export async function generateSpaStubs() {
 
   // 0. Update root dist/index.html with root canonical tag
   const rootMeta = getRouteMetadata('', CONTENT_DIR);
-  const customizedRootHtml = customizeHtmlForRoute(indexHtmlContent, rootMeta, '', await renderPage(''));
+  const customizedRootHtml = customizeHtmlForRoute(indexHtmlContent, rootMeta, await renderPage(''));
   fs.writeFileSync(indexHtmlPath, customizedRootHtml, 'utf-8');
   console.log(`✅ Updated root dist/index.html with pre-rendered canonical ${rootMeta.canonical}`);
 
@@ -647,7 +588,7 @@ export async function generateSpaStubs() {
   let stubCount = 0;
   for (const route of uniqueRoutes) {
     const meta = getRouteMetadata(route, CONTENT_DIR);
-    const customizedContent = customizeHtmlForRoute(indexHtmlContent, meta, route, await renderPage(route));
+    const customizedContent = customizeHtmlForRoute(indexHtmlContent, meta, await renderPage(route));
 
     const routeDir = path.join(DIST_DIR, route);
     if (!fs.existsSync(routeDir)) {

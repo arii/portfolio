@@ -96,7 +96,7 @@ export const experienceData: ResumeExperience[] = [
     title: "Researcher",
     company: "Bionics Lab, UC Santa Cruz",
     period: "2010 – 2012",
-    link: "https://bionics.soe.ucsc.edu/",
+    link: "https://engineering.ucsc.edu/",
     description: "Advised by Jacob Rosen.",
     points: [
       "Research focus: CAD/CAM applications in dentistry and autonomous control with mechanical systems.",

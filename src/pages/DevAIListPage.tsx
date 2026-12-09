@@ -7,6 +7,7 @@ import ResearchCard from '@/components/ResearchCard';
 import ProductCard from '@/components/ProductCard';
 import { Layers } from 'lucide-react';
 import SEO from '@/components/SEO';
+import ConsultingCallout from '@/components/ConsultingCallout';
 import {
   getPersonAndProfileSchema,
   getServiceSchema,
@@ -180,6 +181,7 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
             {filteredPosts.map((post) => (<ResearchCard key={post.slug} post={post} onSelect={onNavigate} />))}
           </div>
         </section>
+        <ConsultingCallout />
       </div>
     </>
   );

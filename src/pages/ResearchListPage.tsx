@@ -4,6 +4,7 @@ import FlagshipCard from '@/components/FlagshipCard';
 import ToolCard from '@/components/ToolCard';
 import { Layers, Wrench } from 'lucide-react';
 import SEO from '@/components/SEO';
+import ConsultingCallout from '@/components/ConsultingCallout';
 import {
   getPersonAndProfileSchema,
   getServiceSchema,
@@ -83,6 +84,7 @@ const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
             {autonomousTools.map((tool) => (<ToolCard key={tool.id} tool={tool} onNavigate={onNavigate} />))}
           </div>
         </section>
+        <ConsultingCallout />
       </div>
     </>
   );

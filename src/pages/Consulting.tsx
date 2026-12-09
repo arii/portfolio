@@ -1,17 +1,15 @@
 import React from 'react';
 import {
   ArrowRight,
-  Bot,
   Briefcase,
   Calendar,
   CheckCircle2,
   Compass,
   Cpu,
+  FileText,
   FlaskConical,
   Mail,
-  Search,
   Users,
-  Workflow,
   type LucideIcon,
 } from 'lucide-react';
 import SEO from '@/components/SEO';
@@ -25,6 +23,7 @@ import {
 } from '@/utils/schema';
 import {
   CONSULTING_CREDENTIALS,
+  CONSULTING_DESCRIPTION,
   CONSULTING_FAQS,
   CONSULTING_INTRO,
   CONSULTING_SELECTED_WORK,
@@ -36,11 +35,9 @@ import {
 
 const SERVICE_ICONS: Record<ConsultingIconName, LucideIcon> = {
   compass: Compass,
-  bot: Bot,
-  workflow: Workflow,
-  search: Search,
   users: Users,
   cpu: Cpu,
+  writing: FileText,
 };
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ariel-anders/';
@@ -79,7 +76,7 @@ const ConsultingCtaGroup: React.FC<ConsultingCtaGroupProps> = ({
         </a>
       )}
       <a
-        href={`mailto:${AUTHOR_EMAIL}?subject=Robotics%20consulting%20inquiry`}
+        href={`mailto:${AUTHOR_EMAIL}?subject=Consulting%20inquiry`}
         className={
           SCHEDULING_URL
             ? 'inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-6 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[48px]'
@@ -115,8 +112,8 @@ const Consulting: React.FC = () => {
   return (
     <>
       <SEO
-        title="Robotics & AI Consulting"
-        description="Robotics consulting by Ariel Anders, PhD (MIT): navigation, localization, motion planning and technical diligence. Fixed-scope audits and advisory retainers."
+        title="Ariel Anders Consulting"
+        description={CONSULTING_DESCRIPTION}
         canonicalUrl="/consulting"
         jsonLd={consultingSchemas}
       />
@@ -128,7 +125,7 @@ const Consulting: React.FC = () => {
           Ariel Anders Consulting
         </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-text-main leading-tight text-balance">
-          Robotics consulting for teams shipping autonomous systems
+          Robotics, AI Implementation, Teaching &amp; Technical Writing
         </h1>
         <p className="text-text-body text-base sm:text-lg leading-relaxed max-w-3xl text-pretty">
           {CONSULTING_INTRO}
@@ -162,12 +159,8 @@ const Consulting: React.FC = () => {
           <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">
             What I help with
           </h2>
-          <p className="text-sm sm:text-base text-text-dim leading-relaxed max-w-3xl">
-            Six ways to use a decade of robotics, from MIT CSAIL research to
-            Waymo planning to production forklifts, without hiring one.
-          </p>
         </Stack>
-        <Grid cols={1} md={2} lg={3} gap={5}>
+        <Grid cols={1} md={2} gap={5}>
           {CONSULTING_SERVICES.map((service) => {
             const Icon = SERVICE_ICONS[service.iconName];
             return (
@@ -286,11 +279,10 @@ const Consulting: React.FC = () => {
         className="bg-surface/60 border border-line rounded-3xl sm:p-10 text-center space-y-4"
       >
         <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight text-balance">
-          Have a robot that works in the lab but not in the building?
+          What are you working on?
         </h2>
         <p className="text-sm sm:text-base text-text-body leading-relaxed max-w-2xl mx-auto text-pretty">
-          Tell me what it does, where it fails, and what you have tried. I will
-          tell you honestly whether I can help, and what it would take.
+          Tell me what you want to build, teach, or explain, and where you need help.
         </p>
         <ConsultingCtaGroup
           alignCenter
