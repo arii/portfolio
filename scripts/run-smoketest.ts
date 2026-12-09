@@ -7,6 +7,7 @@ import path from 'path';
 import fs from 'fs';
 import { parse } from 'yaml';
 import { getPrimarySection } from '../src/data/researchSections';
+import { checkFirstPaint } from './check-first-paint';
 
 type Preview = {
   child: ChildProcess;
@@ -90,7 +91,7 @@ async function checkPrerenderedSeo(page: Page) {
   for (const [route, title] of Object.entries(routeTitles)) {
     await page.goto(siteUrl(`${route}index.html`));
     assert.equal(await page.title(), title);
-    const schema = await page.locator('script[type="application/ld+json"]').textContent();
+    const schema = await page.locator('head script[type="application/ld+json"]').textContent();
     assert.equal(schema?.includes('"ProfilePage"'), route === '/about/');
   }
   await page.goto(siteUrl('/research/masters-thesis/index.html'));
@@ -116,7 +117,7 @@ async function checkPrerenderedSeo(page: Page) {
     assert.doesNotMatch(body, /__BUILD_ID__|ca-pub-2398582836159289/);
   }
   await page.goto(siteUrl('/research/duckietown/index.html'));
-  const videoSchema = await page.locator('script[type="application/ld+json"]').textContent();
+  const videoSchema = await page.locator('head script[type="application/ld+json"]').textContent();
   assert.match(videoSchema ?? '', /2016-04-20T00:00:00-04:00/);
   console.log('✅ Prerendered SEO, consulting content, sitemap, llms.txt and service worker checks passed.');
 }
@@ -178,6 +179,7 @@ async function main() {
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     await checkPrerenderedSeo(staticPage);
     await staticPage.close();
+    await checkFirstPaint(browser, siteUrl);
     const page = await browser.newPage();
 
     const consoleErrors: string[] = [];

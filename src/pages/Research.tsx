@@ -13,7 +13,7 @@ const Research: React.FC<ResearchProps> = () => {
 
   const handleNavigate = (targetSlug: string) => {
     const cleanSlug = targetSlug.replace(/^\/?(devai|research)\//, '').replace(/^\//, '').replace(/\/+$/, '');
-    navigate(`/research/${cleanSlug}`);
+    navigate(`/research/${cleanSlug}/`);
   };
 
   const handleBack = () => {

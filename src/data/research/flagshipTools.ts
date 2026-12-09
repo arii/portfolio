@@ -92,6 +92,23 @@ export const flagshipTools: ResearchTool[] = [
     imageAlt: 'Screenshot of the RepoAuditor workflow console displaying multi-repo pull request audit findings and issue prioritization'
   },
   {
+    id: 'backup',
+    title: 'BackUp',
+    description: 'A free browser-based posture coach that gives real-time, on-device feedback. Camera frames never leave the tab.',
+    shortDescription: 'Real-time, on-device posture coaching. Camera frames never leave your browser tab.',
+    category: 'DEVAI TOOLKIT',
+    status: 'Live',
+    tags: ['TypeScript', 'MediaPipe', 'On-device AI'],
+    externalUrl: 'https://arii.github.io/backup/app/',
+    externalLinkDisplayLabel: 'Open BackUp',
+    sourceUrl: 'https://github.com/arii/backup',
+    programmingLanguage: ['TypeScript'],
+    applicationCategory: 'HealthApplication',
+    isFlagship: true,
+    image: '/assets/research/backup-app.png',
+    imageAlt: 'BackUp desktop posture coach showing its live camera view and posture feedback'
+  },
+  {
     id: 'boomtick-blog',
     title: 'BoomTick.blog',
     subtitle: 'LIVE DEVELOPMENT ENVIRONMENT',

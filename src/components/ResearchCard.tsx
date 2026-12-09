@@ -11,7 +11,7 @@ export interface ResearchCardProps {
 
 const ResearchCard: React.FC<ResearchCardProps> = ({ post, onSelect, basePath }) => {
   const pathPrefix = basePath || `/${getPrimarySection(post)}`;
-  const targetPath = `${pathPrefix}/${post.slug}`;
+  const targetPath = `${pathPrefix}/${post.slug}/`;
 
   const handleClick = (e: React.MouseEvent) => {
     if (onSelect && !e.metaKey && !e.ctrlKey) {

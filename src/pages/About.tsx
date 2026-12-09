@@ -1,6 +1,4 @@
 import React from 'react';
-import roboticistPhoto from '@/assets/roboticist.jpg';
-import roboticistWebp from '@/assets/roboticist.webp';
 import { profileData } from '@/data/aboutData';
 import { CareerHighlightsSection, AtAGlanceSidebar } from '@/components/about/AboutSections';
 import { FAQSection } from '@/components/about/FAQSection';
@@ -73,8 +71,8 @@ const About: React.FC = () => {
           <div className="relative group mx-auto lg:mx-0 max-w-sm rounded-3xl overflow-hidden border border-line bg-surface transition-all duration-300">
             <div className="aspect-[4/3] sm:aspect-square max-h-72 sm:max-h-none w-full overflow-hidden">
               <SafeImage
-                src={roboticistPhoto}
-                webpSrc={roboticistWebp}
+                src="/assets/roboticist.jpg"
+                webpSrc="/assets/roboticist.webp"
                 alt="Ariel Anders, PhD - Roboticist and DevAI Engineer"
                 width={960}
                 height={949}

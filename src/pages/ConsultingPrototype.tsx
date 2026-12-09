@@ -2,8 +2,6 @@ import React from 'react';
 import { ArrowRight, Calendar, CheckCircle2, Mail } from 'lucide-react';
 import SEO from '@/components/SEO';
 import { Box, Stack, Grid } from '@/components/layout';
-import headshot from '@/assets/roboticist.jpg';
-import headshotWebp from '@/assets/roboticist.webp';
 import SafeImage from '@/components/ui/SafeImage';
 import { AUTHOR_EMAIL, getPersonAndProfileSchema } from '@/utils/schema';
 import {
@@ -124,8 +122,8 @@ const ConsultingPrototype: React.FC = () => {
         </Stack>
         <Box className="rounded-3xl overflow-hidden border border-line bg-surface/60">
           <SafeImage
-            src={headshot}
-            webpSrc={headshotWebp}
+            src="/assets/roboticist.jpg"
+            webpSrc="/assets/roboticist.webp"
             alt="Ariel Anders, PhD, roboticist"
             width={960}
             height={949}

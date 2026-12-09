@@ -56,11 +56,11 @@ function getBasePath(): string {
   return '/';
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   const base = getBasePath();
 
   return {
-    plugins: [
+    plugins: isSsrBuild ? [react()] : [
       react(),
       indexNowPlugin(),
       swBuildIdPlugin(),
@@ -92,7 +92,9 @@ export default defineConfig(() => {
                 !pathname.startsWith(`${baseWithSlash}assets/`) &&
                 !pathname.match(/\.(html|js|css|png|jpg|jpeg|webp|avif|svg|ico|woff2?|ttf|eot|map|json|txt|xml)$/)
               ) {
-                req.url = `${baseWithSlash}index.html${query}`;
+                const route = pathname.slice(baseWithSlash.length).replace(/\/$/, '');
+                const suffix = route ? route + '/index.html' : 'index.html';
+                req.url = baseWithSlash + (fs.existsSync(path.join('dist', suffix)) ? suffix : '404.html') + query;
               }
             } catch (error) {
               console.error('[spa-preview-fallback] Error processing URL fallback rewrite logic:', error);
@@ -109,7 +111,7 @@ export default defineConfig(() => {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
-    build: {
+    build: isSsrBuild ? { copyPublicDir: false, emptyOutDir: true } : {
       rollupOptions: {
         output: {
           entryFileNames: 'assets/[name]-[hash].js',

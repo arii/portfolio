@@ -67,7 +67,7 @@ const SafeImage: React.FC<SafeImageProps> = ({
       alt={alt}
       loading={loading}
       decoding={decoding}
-      className={`transition-opacity duration-300 ${isLoading ? 'opacity-0' : 'opacity-100'} ${className}`}
+      className={`relative ${className}`}
       onLoad={(e) => {
         setIsLoading(false);
         onLoad?.(e);
