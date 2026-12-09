@@ -66,6 +66,14 @@ jobs:
             rj/
             .nojekyll
 
+      - name: Publish legacy portfolio redirect
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: pages-redirect
+          clean: false
+          commit-message: "deploy: redirect the legacy portfolio entry"
+
       - name: Notify IndexNow Search Engines
         run: node scripts/ping-indexnow.js
         env:

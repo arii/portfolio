@@ -10,6 +10,8 @@ This repo (`arii/portfolio`) holds the source. The live site is served by GitHub
 
 On every push to `main`, `.github/workflows/deploy.yml` builds the app with `VITE_BASE_PATH=/` and pushes `dist/` to the `main` branch of `arii/arii.github.io` (with `clean: true`, so that repo is build output only; do not edit it by hand). Each pull request also gets a preview build from `.github/workflows/preview.yml`, deployed to the `gh-pages` branch under `preview/pr-<number>/` and linked in a PR comment. The preview is removed when the PR closes.
 
+The main deploy also publishes `pages-redirect/index.html` to the root of `gh-pages` without cleaning existing files, so the old `/portfolio/` entry forwards to the canonical site and preview URLs keep working.
+
 ## Requirements
 
 - Node 24.16.0 (see `.node-version` and `engines` in `package.json`)
