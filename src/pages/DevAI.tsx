@@ -13,7 +13,7 @@ const DevAI: React.FC<DevAIProps> = () => {
 
   const handleNavigate = (targetSlug: string) => {
     const cleanSlug = targetSlug.replace(/^\/?(devai|research)\//, '').replace(/^\//, '').replace(/\/+$/, '');
-    navigate(`/devai/${cleanSlug}`);
+    navigate(`/devai/${cleanSlug}/`);
   };
 
   const handleBack = () => {

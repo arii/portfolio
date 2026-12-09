@@ -129,7 +129,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
           </div>
         )}
 
-        {(isExpanded || !isCollapsible || typeof window === 'undefined' ? legacyExperiences : []).map((exp, idx) =>
+        {(isExpanded || !isCollapsible ? legacyExperiences : []).map((exp, idx) =>
           renderExperienceItem(exp, idx + 4, true)
         )}
       </div>

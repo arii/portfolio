@@ -21,6 +21,7 @@
 
 ## Agentic DevAI & Infrastructure
 
+- [BackUp](https://arii.github.io/backup/app/): Free, real-time on-device posture coaching. Camera frames never leave the browser tab. [Source](https://github.com/arii/backup).
 - [GitOps PR Reviewer](https://arii.github.io/devai/gitops-pr-reviewer/): Automated pull request reviews with Gemini and GitHub Actions.
 - [VersionTruth](https://arii.github.io/devai/versiontruth/): Automated dependency synchronization, lockfile validation, and security audit verification tool for Node and Python ecosystems.
 - [Deployment Impact Analyzer](https://arii.github.io/devai/deployment-impact-analyzer/): Multi-model DOM and visual diff engine for detecting layout regressions in pull requests before deployment.
