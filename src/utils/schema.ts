@@ -126,7 +126,7 @@ export function getOrganizationSchema() {
     description:
       'Professional AI software engineering, autonomous robotics architecture, and agentic multi-agent systems consulting.',
     founder: {
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
     },
     address: {
       '@type': 'PostalAddress',
@@ -169,7 +169,7 @@ export function getPersonAndProfileSchema(canonicalUrl: string = '/') {
 
   const personEntity = {
     '@type': 'Person',
-    '@id': `${SITE_URL}/about#person`,
+    '@id': `${SITE_URL}/about/#person`,
     url: `${SITE_URL}/about/`,
     name: AUTHOR_NAME,
     jobTitle: AUTHOR_JOB_TITLE,
@@ -216,14 +216,14 @@ export function getPersonAndProfileSchema(canonicalUrl: string = '/') {
 
   const serviceEntity = {
     '@type': 'Service',
-    '@id': `${SITE_URL}/about#consulting-service`,
-    url: `${SITE_URL}/about`,
+    '@id': `${SITE_URL}/about/#consulting-service`,
+    url: `${SITE_URL}/about/`,
     name: 'Robotics & Multi-Agent AI Consulting',
     serviceType: 'Technical & Engineering Consulting',
     description:
       'Advisory and architecture services bridging robotics, autonomous navigation, and agentic AI systems for software engineering teams.',
     provider: {
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
     },
     areaServed: [
       {
@@ -267,7 +267,7 @@ export function getPersonAndProfileSchema(canonicalUrl: string = '/') {
     url: fullUrl,
     name: 'Profile of ' + AUTHOR_NAME,
     mainEntity: {
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
     },
   };
 
@@ -276,7 +276,7 @@ export function getPersonAndProfileSchema(canonicalUrl: string = '/') {
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [personEntity, serviceEntity, profilePageEntity, organizationEntity, ...siteNavElements],
+    '@graph': [personEntity, serviceEntity, ...(normalized === '/about/' ? [profilePageEntity] : []), organizationEntity, ...siteNavElements],
   };
 }
 
@@ -291,7 +291,7 @@ export function getServiceSchema() {
     description:
       'Advisory and architecture services bridging robotics, autonomous navigation, and agentic AI systems for software engineering teams.',
     provider: {
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
     },
     areaServed: [
       {
@@ -334,17 +334,17 @@ export function getConsultingSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': `${SITE_URL}/consulting#service`,
+    '@id': `${SITE_URL}/consulting/#service`,
     name: 'Ariel Anders Consulting',
     alternateName: 'Ariel Anders AI & Robotics Consulting',
     url: `${SITE_URL}/consulting/`,
     description:
       'Robotics consulting by Ariel Anders, PhD (MIT): navigation and localization reviews, motion-planning architecture, and technical diligence for robotics teams. Fixed-scope audits and advisory retainers.',
     provider: {
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
     },
     founder: {
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
     },
     address: {
       '@type': 'PostalAddress',
@@ -452,7 +452,7 @@ export function getSoftwareSchema(options: SoftwareSchemaOptions) {
     applicationCategory: options.applicationCategory || 'DeveloperApplication',
     author: {
       '@type': 'Person',
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
       url: `${SITE_URL}/about/`,
     },
@@ -492,13 +492,13 @@ export function getTechArticleSchema(options: TechArticleSchemaOptions) {
     datePublished: options.datePublished || '2026-01-01',
     author: {
       '@type': 'Person',
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
       url: SITE_URL,
     },
     publisher: {
       '@type': 'Person',
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
       url: SITE_URL,
     },
@@ -540,7 +540,7 @@ export function getScholarlyArticleSchema(options: ScholarlyArticleSchemaOptions
     author: [
       {
         '@type': 'Person',
-        '@id': `${SITE_URL}/about#person`,
+        '@id': `${SITE_URL}/about/#person`,
         name: AUTHOR_NAME,
       },
     ],
@@ -707,17 +707,17 @@ export function getResumeCareerSchema() {
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    '@id': `${fullUrl}#resume-profile`,
+    '@type': 'WebPage',
+    '@id': `${fullUrl}#resume`,
     url: fullUrl,
     name: 'Career & Resume of ' + AUTHOR_NAME,
     mainEntity: {
       '@type': 'Person',
-      '@id': `${SITE_URL}/about#person`,
+      '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
       jobTitle: AUTHOR_JOB_TITLE,
       email: AUTHOR_EMAIL,
-      url: `${SITE_URL}/resume`,
+      url: `${SITE_URL}/resume/`,
       hasOccupation: occupation,
       hasCredential: [
         {

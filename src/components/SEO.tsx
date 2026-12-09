@@ -12,7 +12,7 @@ export interface SEOProps {
   noIndex?: boolean;
 }
 
-const DEFAULT_TITLE = 'AI & Robotics Engineering Portfolio | Ariel Anders, PhD';
+const DEFAULT_TITLE = 'Ariel Anders, PhD – Robotics & AI Engineer (MIT)';
 const DEFAULT_DESCRIPTION =
   'Explore AI consulting, robotics software engineering, and autonomous systems research by Ariel Anders, PhD (MIT). View open-source tools and deep dives.';
 const SITE_URL = 'https://arii.github.io';

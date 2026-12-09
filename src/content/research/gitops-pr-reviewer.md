@@ -1,10 +1,10 @@
 ---
-title: "Automating PR Reviews with Gemini & GitHub Actions"
+title: "Automated PR Reviews with Gemini"
 date: "2026-05-10"
 author: "Ariel Anders, PhD"
 category: "DevAI"
 tags: ["DevOps", "AI", "Gemini", "GitHub Actions", "MCP", "CLI", "Boomtick"]
-excerpt: "Inside the Boomtick DevAI ecosystem: a dual-layer architecture with boomtick-mcp for agentic tool calls, td-cli for deterministic fallbacks, and Gemini-powered PR review pipelines."
+excerpt: "Learn how to automate pull request reviews with Gemini and GitHub Actions, from analyzing changed files to posting review feedback on the PR."
 readTime: 12
 status: "published"
 ---
@@ -123,7 +123,7 @@ By using JSON Schema definitions for every exposed tool, `boomtick-mcp` prevents
 
 ## 3. Tier 2 Fallback: Terminal CLI (`td-cli`)
 
-While `boomtick-mcp` serves agentic clients, `td-cli` (maintained in the open-source [arii/tech-dancer](https://github.com/arii/tech-dancer/tree/main/dev-tools) repository) provides the underlying deterministic command-line execution engine. It ensures that developers and CI/CD scripts maintain identical execution capabilities independently of LLM availability.
+While `boomtick-mcp` serves agentic clients, `td-cli` (maintained in the open-source [arii/boomtick CLI](https://github.com/arii/boomtick/tree/main/cli) repository) provides the underlying deterministic command-line execution engine. It ensures that developers and CI/CD scripts maintain identical execution capabilities independently of LLM availability.
 
 ```bash
 # Running local environment verification and PR audit fallback

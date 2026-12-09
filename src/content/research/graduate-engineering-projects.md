@@ -8,7 +8,7 @@ tags:
   - Hardware Acceleration
   - MIT
 category: "Robotics & Hardware"
-summary: "A showcase of advanced graduate-level engineering systems developed at MIT. These projects span real-time computer vision control, ordinal machine learning ranking, and parameterized hardware accelerators built using Bluespec SystemVerilog."
+summary: "MIT graduate engineering projects in real-time vision control, ordinal machine-learning ranking and configurable Bluespec SystemVerilog hardware accelerators."
 ---
 
 ---

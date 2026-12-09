@@ -27,6 +27,7 @@ import {
   CONSULTING_CREDENTIALS,
   CONSULTING_FAQS,
   CONSULTING_INTRO,
+  CONSULTING_SELECTED_WORK,
   CONSULTING_SERVICES,
   ENGAGEMENT_FORMATS,
   SCHEDULING_URL,
@@ -43,34 +44,6 @@ const SERVICE_ICONS: Record<ConsultingIconName, LucideIcon> = {
 };
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ariel-anders/';
-
-// Case study copy mirrors the consulting prototype's selected work cards.
-const SELECTED_WORK = [
-  {
-    id: 'deployment-impact-analyzer',
-    title: 'Visual Impact / UX Audit',
-    description:
-      'Traces code changes through import graphs to execute targeted Playwright visual validation, catching layout shifts from AI-generated code and cutting screenshot volume by up to 90%.',
-    href: '/devai/deployment-impact-analyzer',
-    linkLabel: 'Read the case study',
-  },
-  {
-    id: 'sf-promises',
-    title: 'SF Promises',
-    description:
-      'Agentic verification pipeline that tracks San Francisco public promises against archived official sources: verbatim extraction, adversarial kept/broken advocates, and a deterministic code-only arbitrator with quarantine gating.',
-    href: '/devai/sf-promises',
-    linkLabel: 'Read the case study',
-  },
-  {
-    id: 'conformant-planning-manipulation',
-    title: 'Reliably Arranging Objects',
-    description:
-      'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions to increase assembly reliability from 1.9% to 80.7% on a PR2 robot.',
-    href: '/research/conformant-planning-manipulation',
-    linkLabel: 'Read the research',
-  },
-];
 
 interface ConsultingCtaGroupProps {
   alignCenter?: boolean;
@@ -143,7 +116,7 @@ const Consulting: React.FC = () => {
     <>
       <SEO
         title="Robotics & AI Consulting"
-        description="Robotics consultant Ariel Anders, PhD (MIT): navigation and localization reviews, motion-planning architecture, and technical diligence for robotics teams. Fixed-scope audits and advisory retainers."
+        description="Robotics consulting by Ariel Anders, PhD (MIT): navigation, localization, motion planning and technical diligence. Fixed-scope audits and advisory retainers."
         canonicalUrl="/consulting"
         jsonLd={consultingSchemas}
       />
@@ -262,7 +235,7 @@ const Consulting: React.FC = () => {
           Selected work
         </h2>
         <Grid cols={1} md={3} gap={5}>
-          {SELECTED_WORK.map((item) => (
+          {CONSULTING_SELECTED_WORK.map((item) => (
             <Box
               as="article"
               key={item.id}
@@ -291,7 +264,7 @@ const Consulting: React.FC = () => {
         </Stack>
         <p className="text-sm text-text-body leading-relaxed max-w-3xl">
           <a
-            href="https://arii.github.io/feels"
+            href="https://arii.github.io/feels/"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"

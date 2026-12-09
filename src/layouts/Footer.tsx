@@ -20,7 +20,7 @@ const Footer: React.FC<FooterProps> = ({ className = '' }) => {
             </p>
             <p className="text-xs text-text-body/90">
               <Link
-                to="/consulting"
+                to="/consulting/"
                 className="font-semibold text-text-body hover:text-accent transition-colors"
               >
                 Ariel Anders Consulting

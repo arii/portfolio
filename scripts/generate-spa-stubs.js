@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
 import { getPrimarySection } from '../src/data/researchSections.ts';
 
 import { resumeData } from '../src/data/resume/index.ts';
@@ -9,6 +10,9 @@ import { heroContent, PHILOSOPHY_TENETS, FEATURE_CALLOUTS } from '../src/data/ho
 import { NAV_ITEMS } from '../src/data/navigation.ts';
 import { DEVAI_FLAGSHIPS } from '../src/data/devai-projects.ts';
 import { RESEARCH_AUTONOMOUS, RESEARCH_THESIS } from '../src/data/research-papers.ts';
+import { getVideoObjectSchema } from '../src/utils/schema.ts';
+import { parseVideoUrl } from '../src/utils/video.ts';
+import { CONSULTING_INTRO, CONSULTING_CREDENTIALS, CONSULTING_SERVICES, ENGAGEMENT_FORMATS, CONSULTING_FAQS, CONSULTING_SELECTED_WORK, SCHEDULING_URL } from '../src/data/consulting.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,21 +52,25 @@ function escapeHtml(str) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function parseFrontmatter(content) {
   const match = content.match(/^---\r?\n([\s\S]+?)\r?\n---/);
   if (!match) return {};
-  const yamlStr = match[1];
-  const title = yamlStr.match(/title:\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-  const excerpt = yamlStr.match(/(?:excerpt|summary):\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-  const date = yamlStr.match(/date:\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-  const category = yamlStr.match(/category:\s*["']?([^"'\n]+)["']?/)?.[1] || 'DevAI';
-  const image = yamlStr.match(/image:\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-  const tagsStr = yamlStr.match(/tags:\s*\[(.*?)\]/)?.[1] || '';
-  const tags = tagsStr ? tagsStr.split(',').map((t) => t.trim().replace(/^["']|["']$/g, '')) : [];
-  return { title, excerpt, date, category, image, tags };
+  const data = parse(match[1]) ?? {};
+  return {
+    title: String(data.title || ''),
+    excerpt: String(data.excerpt || data.summary || data.snippet || ''),
+    date: String(data.date || ''),
+    videoUrl: String(data.videoUrl || ''),
+    videoUploadDate: String(data.videoUploadDate || ''),
+    category: String(data.category || 'DevAI'),
+    image: String(data.image || data.cover || ''),
+    author: String(data.author || AUTHOR_NAME),
+    tags: Array.isArray(data.tags) ? data.tags : [],
+  };
 }
 
 const isVideoUrl = (url) => /\.(mp4|webm)$/i.test(url);
@@ -383,19 +391,8 @@ function getArticleList(contentDir, targetCategory) {
     const slug = file.replace('.md', '');
     const fullPath = path.join(contentDir, file);
     const content = fs.readFileSync(fullPath, 'utf-8');
-    const match = content.match(/^---\r?\n([\s\S]+?)\r?\n---/);
-    if (!match) continue;
-
-    const yaml = match[1];
-    const title = yaml.match(/title:\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-    const excerpt = yaml.match(/(?:excerpt|summary):\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-    const date = yaml.match(/date:\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-    const category = yaml.match(/category:\s*["']?([^"'\n]+)["']?/)?.[1] || 'DevAI';
-    const tagsMatch = yaml.match(/tags:\s*\[(.*?)\]/)?.[1] || '';
-    const tags = tagsMatch
-      .split(',')
-      .map((t) => t.replace(/["']/g, '').trim())
-      .filter(Boolean);
+    const { title, excerpt, date, category, tags } = parseFrontmatter(content);
+    if (!title) continue;
     const isRobotics = getPrimarySection({ slug, category }) === 'research';
     const primarySection = isRobotics ? 'research' : 'devai';
 
@@ -513,19 +510,8 @@ function renderArticleHtml(slug, contentDir) {
   const match = rawContent.match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n([\s\S]*)$/);
   if (!match) return `<main style="max-width:1100px;margin:0 auto;padding:2rem 1rem;">${markdownToHtml(rawContent)}</main>`;
 
-  const yaml = match[1];
   const body = match[2];
-
-  const title = yaml.match(/title:\s*["']?([^"'\n]+)["']?/)?.[1] || 'Research & Engineering Deep-Dive';
-  const author = yaml.match(/author:\s*["']?([^"'\n]+)["']?/)?.[1] || 'Ariel Anders, PhD';
-  const date = yaml.match(/date:\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-  const category = yaml.match(/category:\s*["']?([^"'\n]+)["']?/)?.[1] || 'DevAI';
-  const excerpt = yaml.match(/(?:excerpt|summary):\s*["']?([^"'\n]+)["']?/)?.[1] || '';
-  const tagsMatch = yaml.match(/tags:\s*\[(.*?)\]/)?.[1] || '';
-  const tags = tagsMatch
-    .split(',')
-    .map((t) => t.replace(/["']/g, '').trim())
-    .filter(Boolean);
+  const { title, author, date, category, excerpt, tags } = parseFrontmatter(rawContent);
 
   let html = `<main style="max-width:1100px;margin:0 auto;padding:2rem 1rem;">`;
   html += `<header><h1>${escapeHtml(title)}</h1>`;
@@ -543,6 +529,32 @@ function renderArticleHtml(slug, contentDir) {
   return html;
 }
 
+function renderConsultingHtml(meta) {
+  const cards = (items) => items.map(({ title, description }) =>
+    `<article><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p></article>`).join('');
+  return `<main>
+    <header><p>Ariel Anders Consulting</p><h1>${escapeHtml(meta.heading)}</h1>
+      <p>${escapeHtml(CONSULTING_INTRO)}</p>
+      <a href="${SCHEDULING_URL}">Book a call</a>
+      <a href="mailto:anders.ariel@gmail.com?subject=Robotics%20consulting%20inquiry">Start with an email</a>
+      <a href="https://www.linkedin.com/in/ariel-anders/">Connect on LinkedIn</a>
+    </header>
+    <section aria-label="Credentials"><ul>${CONSULTING_CREDENTIALS.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>
+    <section><h2>What I help with</h2><p>Six ways to use a decade of robotics, from MIT CSAIL research to Waymo planning to production forklifts, without hiring one.</p>${cards(CONSULTING_SERVICES)}</section>
+    <section><h2>How engagements work</h2>${cards(ENGAGEMENT_FORMATS)}</section>
+    <section><h2>Selected work</h2>${CONSULTING_SELECTED_WORK.map(({ title, description, href, linkLabel }) =>
+      `<article><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p><a href="${escapeHtml(href)}">${escapeHtml(linkLabel)}</a></article>`).join('')}</section>
+    <section><h2>Recent Robotics Build</h2><p><a href="https://arii.github.io/feels/">Feels (arii.github.io/feels)</a>: Built a physical robotic arm proprioception and haptic classification pipeline (Viam, Python, MongoDB) that swirls containers and classifies contents from joint-torque signals.</p></section>
+    <section><h2>Frequently asked questions</h2>${CONSULTING_FAQS.map(({ question, answer }) =>
+      `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join('')}</section>
+    <section id="contact"><h2>Have a robot that works in the lab but not in the building?</h2>
+      <p>Tell me what it does, where it fails, and what you have tried. I will tell you honestly whether I can help, and what it would take.</p>
+      <a href="${SCHEDULING_URL}">Book a call</a>
+      <a href="mailto:anders.ariel@gmail.com?subject=Robotics%20consulting%20inquiry">Or send an email</a>
+    </section>
+  </main>`;
+}
+
 function getPrerenderedBody(route, meta, contentDir) {
   const safeRoute = route || '';
   if (!safeRoute) {
@@ -550,6 +562,9 @@ function getPrerenderedBody(route, meta, contentDir) {
   }
   if (safeRoute === 'resume') {
     return `<div id="root">${renderResumeHtml()}</div>`;
+  }
+  if (safeRoute === 'consulting') {
+    return `<div id="root">${renderConsultingHtml(meta)}</div>`;
   }
   if (safeRoute === 'about') {
     return `<div id="root">${renderAboutHtml()}</div>`;
@@ -576,7 +591,7 @@ function getRouteMetadata(route, contentDir) {
     return {
       title: 'Robotics & AI Consulting | Ariel Anders, PhD',
       description:
-        'Robotics consultant Ariel Anders, PhD (MIT): navigation and localization reviews, motion-planning architecture, and technical diligence for robotics teams. Fixed-scope audits and advisory retainers.',
+        'Robotics consulting by Ariel Anders, PhD (MIT): navigation, localization, motion planning and technical diligence. Fixed-scope audits and advisory retainers.',
       canonical: `${SITE_URL}/consulting/`,
       heading: 'Robotics consulting for teams shipping autonomous systems',
       bodyText:
@@ -588,7 +603,7 @@ function getRouteMetadata(route, contentDir) {
 
   if (route === 'about') {
     return {
-      title: 'About & Background | Ariel Anders, PhD',
+      title: 'About Ariel Anders, PhD – Roboticist, MIT CSAIL',
       description:
         'Learn about Ariel Anders, PhD (MIT CSAIL): roboticist, AI software engineer, research background, current availability, and personal projects.',
       canonical: `${SITE_URL}/about/`,
@@ -629,14 +644,14 @@ function getRouteMetadata(route, contentDir) {
 
   if (route === 'resume') {
     return {
-      title: 'Resume & Career Highlights | Ariel Anders, PhD',
+      title: 'Ariel Anders, PhD – Resume: Robotics & AI Engineer',
       description:
         'View the technical resume and experience of Ariel Anders, PhD (MIT CSAIL): expertise in robotics engineering, AI architecture, and software systems.',
       canonical: `${SITE_URL}/resume/`,
       heading: 'Resume & Career Highlights',
       bodyText: 'Roboticist and Senior Software Engineer with an MIT CSAIL PhD and track record across Waymo, Robust.AI, and Civ Robotics.',
       image: DEFAULT_IMAGE,
-      type: 'profile',
+      type: 'website',
     };
   }
 
@@ -645,7 +660,7 @@ function getRouteMetadata(route, contentDir) {
     const mdPath = path.join(contentDir, `${slug}.md`);
     if (fs.existsSync(mdPath)) {
       const content = fs.readFileSync(mdPath, 'utf-8');
-      const { title, excerpt, date, category, image: fmImage, tags } = parseFrontmatter(content);
+      const { title, excerpt, date, category, image: fmImage, tags, videoUrl, videoUploadDate } = parseFrontmatter(content);
       const cleanTitle = title ? `${title} | Ariel Anders, PhD` : 'AI & Robotics Engineering Portfolio | Ariel Anders, PhD';
       const cleanDesc = excerpt || 'Explore AI consulting, robotics software engineering, and autonomous systems research by Ariel Anders, PhD (MIT).';
 
@@ -682,6 +697,8 @@ function getRouteMetadata(route, contentDir) {
         tags,
         category,
         slug,
+        videoUrl,
+        videoUploadDate,
         type: isScholarly ? 'ScholarlyArticle' : 'TechArticle',
         ogType: 'article',
       };
@@ -695,7 +712,7 @@ function getRouteMetadata(route, contentDir) {
   const canonicalUrl = `${SITE_URL}${cleanRoutePath}`;
 
   return {
-    title: 'AI & Robotics Engineering Portfolio | Ariel Anders, PhD',
+    title: 'Ariel Anders, PhD – Robotics & AI Engineer (MIT)',
     description: 'Explore AI consulting, robotics software engineering, and autonomous systems research by Ariel Anders, PhD (MIT). View open-source tools and deep dives.',
     canonical: canonicalUrl,
     heading: 'AI & Robotics Engineering Portfolio',
@@ -708,7 +725,7 @@ function getRouteMetadata(route, contentDir) {
 function generateJsonLdForRoute(meta) {
   const personEntity = {
     '@type': 'Person',
-    '@id': `${SITE_URL}/about#person`,
+    '@id': `${SITE_URL}/about/#person`,
     url: `${SITE_URL}/about/`,
     name: AUTHOR_NAME,
     jobTitle: 'Robotics & AI Consulting Engineer',
@@ -747,7 +764,7 @@ function generateJsonLdForRoute(meta) {
       applicationCategory: tool.applicationCategory || 'DeveloperApplication',
       author: {
         '@type': 'Person',
-        '@id': `${SITE_URL}/about#person`,
+        '@id': `${SITE_URL}/about/#person`,
         name: AUTHOR_NAME,
         url: `${SITE_URL}/about/`,
       },
@@ -771,7 +788,7 @@ function generateJsonLdForRoute(meta) {
       applicationCategory: tool.applicationCategory || 'AutonomousSystems',
       author: {
         '@type': 'Person',
-        '@id': `${SITE_URL}/about#person`,
+        '@id': `${SITE_URL}/about/#person`,
         name: AUTHOR_NAME,
         url: `${SITE_URL}/about/`,
       },
@@ -805,13 +822,13 @@ function generateJsonLdForRoute(meta) {
       datePublished: meta.date,
       author: {
         '@type': 'Person',
-        '@id': `${SITE_URL}/about#person`,
+        '@id': `${SITE_URL}/about/#person`,
         name: AUTHOR_NAME,
         url: SITE_URL,
       },
       publisher: {
         '@type': 'Person',
-        '@id': `${SITE_URL}/about#person`,
+        '@id': `${SITE_URL}/about/#person`,
         name: AUTHOR_NAME,
         url: SITE_URL,
       },
@@ -824,7 +841,7 @@ function generateJsonLdForRoute(meta) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'DevAI & Software Systems', item: `${SITE_URL}/devai` },
+        { '@type': 'ListItem', position: 2, name: 'DevAI & Software Systems', item: `${SITE_URL}/devai/` },
         { '@type': 'ListItem', position: 3, name: meta.heading, item: meta.canonical },
       ],
     };
@@ -856,7 +873,7 @@ function generateJsonLdForRoute(meta) {
       author: [
         {
           '@type': 'Person',
-          '@id': `${SITE_URL}/about#person`,
+          '@id': `${SITE_URL}/about/#person`,
           name: AUTHOR_NAME,
         },
       ],
@@ -867,14 +884,23 @@ function generateJsonLdForRoute(meta) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Robotics Research', item: `${SITE_URL}/research` },
+        { '@type': 'ListItem', position: 2, name: 'Robotics Research', item: `${SITE_URL}/research/` },
         { '@type': 'ListItem', position: 3, name: meta.heading, item: meta.canonical },
       ],
     };
 
+    const video = meta.videoUrl && parseVideoUrl(meta.videoUrl);
+    const videoEntities = video ? [getVideoObjectSchema({
+      name: `${meta.heading} - Demonstration Video`,
+      description: meta.description,
+      contentUrl: meta.videoUrl,
+      embedUrl: video.embedUrl || meta.videoUrl,
+      thumbnailUrl: video.thumbnailUrl || meta.image,
+      uploadDate: meta.videoUploadDate || meta.date,
+    })] : [];
     return {
       '@context': 'https://schema.org',
-      '@graph': [articleEntity, breadcrumbEntity, personEntity],
+      '@graph': [articleEntity, breadcrumbEntity, personEntity, ...videoEntities],
     };
   }
 
@@ -885,7 +911,7 @@ function generateJsonLdForRoute(meta) {
       url: meta.canonical,
       name: meta.title,
       mainEntity: {
-        '@id': `${SITE_URL}/about#person`,
+        '@id': `${SITE_URL}/about/#person`,
       },
     };
 
@@ -898,12 +924,12 @@ function generateJsonLdForRoute(meta) {
   if (meta.type === 'service') {
     const serviceEntity = {
       '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/consulting#service`,
+      '@id': `${SITE_URL}/consulting/#service`,
       url: `${SITE_URL}/consulting/`,
       name: 'Ariel Anders Consulting',
       description: meta.description,
       provider: {
-        '@id': `${SITE_URL}/about#person`,
+        '@id': `${SITE_URL}/about/#person`,
       },
       areaServed: [
         {
@@ -947,12 +973,12 @@ function customizeHtmlForRoute(baseHtml, meta, route = '', contentDir) {
   customized = customized.replace(/<meta\b[^>]*\bproperty="og:(?:title|description|url|site_name|type|image)"[^>]*\/?>/gi, '');
   customized = customized.replace(/<meta\b[^>]*\bname="twitter:(?:card|title|description|image)"[^>]*\/?>/gi, '');
 
-  const escapedTitle = meta.title.replace(/"/g, '&quot;');
-  const escapedDesc = meta.description.replace(/"/g, '&quot;');
+  const escapedTitle = escapeHtml(meta.title);
+  const escapedDesc = escapeHtml(meta.description);
 
   // 2. Build explicit, clean head metadata block
   const seoHeadTags = [
-    `    <title data-rh="true">${meta.title}</title>`,
+    `    <title data-rh="true">${escapedTitle}</title>`,
     `    <meta data-rh="true" name="description" content="${escapedDesc}" />`,
     `    <link data-rh="true" rel="canonical" href="${meta.canonical}" />`,
     `    <!-- Open Graph / Facebook -->`,
@@ -971,23 +997,71 @@ function customizeHtmlForRoute(baseHtml, meta, route = '', contentDir) {
 
   // Insert custom head tags right after viewport meta tag or inside <head>
   if (/<meta\s+name="viewport"[\s\S]*?\/?>/i.test(customized)) {
-    customized = customized.replace(/(<meta\s+name="viewport"[\s\S]*?\/?>)/i, `$1\n${seoHeadTags}`);
+    customized = customized.replace(/<meta\s+name="viewport"[\s\S]*?\/?>/i, (tag) => `${tag}\n${seoHeadTags}`);
   } else {
-    customized = customized.replace('</head>', `${seoHeadTags}\n  </head>`);
+    customized = customized.replace('</head>', () => `${seoHeadTags}\n  </head>`);
   }
 
   // Replace Default JSON-LD Schema Fallback
   const jsonLd = generateJsonLdForRoute(meta);
   if (jsonLd) {
     const jsonLdScript = `<script data-rh="true" type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2)}\n    </script>`;
-    customized = customized.replace(/<script\s+(?:data-rh="true"\s+)?type="application\/ld\+json">[\s\S]*?<\/script>/, jsonLdScript);
+    customized = customized.replace(/<script\s+(?:data-rh="true"\s+)?type="application\/ld\+json">[\s\S]*?<\/script>/, () => jsonLdScript);
   }
 
   // Inject Pre-rendered Semantic HTML into root for non-JS crawlers
   const prerenderedBody = getPrerenderedBody(route, meta, contentDir);
-  customized = customized.replace(/<div id="root">[\s\S]*?<\/div>/, prerenderedBody);
+  customized = customized.replace(/<div id="root">[\s\S]*?<\/div>/, () => prerenderedBody);
 
+  const internalUrls = [...customized.matchAll(/\bhref="([^"]+)"/gi)].map((match) => match[1]);
+  function collectSchemaUrls(value) {
+    if (!value || typeof value !== 'object') return;
+    for (const entry of Object.values(value)) {
+      if (typeof entry === 'string' && /^(?:\/|https?:\/\/)/.test(entry)) internalUrls.push(entry);
+      else collectSchemaUrls(entry);
+    }
+  }
+  collectSchemaUrls(jsonLd);
+  assertTrailingSlashes(internalUrls, meta.canonical);
   return customized;
+}
+
+function assertTrailingSlashes(urls, source) {
+  for (const url of urls) {
+    if (!/^(?:\/|https?:\/\/)/.test(url)) continue;
+    const { origin, pathname } = new URL(url, SITE_URL);
+    if (origin === SITE_URL && !pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname)) {
+      throw new Error(`Missing trailing slash in ${source}: ${url}`);
+    }
+  }
+}
+
+function checkSourceLinks(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      checkSourceLinks(file);
+    } else if (/\.tsx?$/.test(file)) {
+      const text = fs.readFileSync(file, 'utf8');
+      const urls = [...text.matchAll(/\b(?:href|to)\s*[:=]\s*\{?["']([^"'\r\n]+)["']/g)].map((match) => match[1]);
+      assertTrailingSlashes(urls, file);
+    }
+  }
+}
+
+function checkPublishedIndexes(routes) {
+  const canonicals = new Set(routes.map((route) => `${SITE_URL}/${route ? route + '/' : ''}`));
+  const sitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+  const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+  if (listed.size !== canonicals.size || [...canonicals].some((url) => !listed.has(url))) {
+    throw new Error('Sitemap and indexable SPA routes disagree');
+  }
+  for (const file of ['llms.txt', 'llms-full.txt']) {
+    const text = fs.readFileSync(path.join(DIST_DIR, file), 'utf8');
+    for (const [, url] of text.matchAll(/\]\((https:\/\/arii\.github\.io\/(?:research|devai|about|consulting|resume)[^\s)#]*)\)/g)) {
+      if (!canonicals.has(url)) throw new Error(`Noncanonical or missing route in ${file}: ${url}`);
+    }
+  }
 }
 
 function generateRedirectStub(baseHtml, targetPath, canonicalUrl) {
@@ -1020,6 +1094,7 @@ function generateRedirectStub(baseHtml, targetPath, canonicalUrl) {
 }
 
 export function generateSpaStubs() {
+  checkSourceLinks(path.resolve(__dirname, '../src'));
   const indexHtmlPath = path.join(DIST_DIR, 'index.html');
   if (!fs.existsSync(indexHtmlPath)) {
     console.error(`❌ Error: dist/index.html not found at ${indexHtmlPath}. Run vite build first.`);
@@ -1081,6 +1156,7 @@ export function generateSpaStubs() {
 
   // Deduplicate canonical routes
   const uniqueRoutes = Array.from(new Set(canonicalRoutes));
+  checkPublishedIndexes(['', ...uniqueRoutes]);
 
   // 4. Create physical directory index.html stubs (enforces GitHub Pages trailing-slash directory redirects)
   let stubCount = 0;
@@ -1150,4 +1226,3 @@ export function generateSpaStubs() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   generateSpaStubs();
 }
-

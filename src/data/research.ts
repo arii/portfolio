@@ -29,6 +29,7 @@ const RESEARCH_POSTS: ResearchPost[] = Object.entries(modules).map(([path, fileM
     slug,
     title: String(data.title || 'Untitled'),
     date: String(data.date || ''),
+    videoUploadDate: data.videoUploadDate ? String(data.videoUploadDate) : undefined,
     readingTime: data.readTime ? `${data.readTime} min read` : '5 min read',
     tags: Array.isArray(data.tags) ? data.tags : [],
     summary: String(data.excerpt || data.summary || data.snippet || ''),

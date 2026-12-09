@@ -1,11 +1,11 @@
 ---
 type: study
-title: "VersionTruth: Fix Version Hallucinations in CI"
+title: "VersionTruth: Verify Versions in CI"
 date: "2026-07-10"
 author: "Ariel Anders, PhD"
 category: "DevAI"
 tags: ["automation", "ci", "dependencies", "ai", "NandaHack", "Agent Skill"]
-excerpt: "A step-by-step technical guide and reference report on building and deploying VersionTruth: a real-time ground-truth registry lookup API and agent skill for hallucination mitigation."
+excerpt: "Build and deploy VersionTruth, a live registry lookup API and agent skill that prevents AI tools from inventing dependency versions."
 readTime: 10
 status: "published"
 ---

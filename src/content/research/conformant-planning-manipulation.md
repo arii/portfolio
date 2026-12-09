@@ -1,5 +1,5 @@
 ---
-title: "Reliably Arranging Objects: Conformant Planning"
+title: "Conformant Robot Planning"
 date: "2021-05-20"
 readTime: 12
 tags:
@@ -9,7 +9,7 @@ tags:
   - Belief State
   - ROS
 category: "Robotics & Autonomy"
-summary: "My MIT CSAIL PhD dissertation on conformant planning for robot manipulation under uncertainty, featuring fixture-augmented optimization, belief-state transition search, and empirical action noise characterization."
+summary: "MIT CSAIL dissertation on robot manipulation under uncertainty, using fixture-augmented optimization, belief-state search and measured action noise."
 ---
 
 ## Overview

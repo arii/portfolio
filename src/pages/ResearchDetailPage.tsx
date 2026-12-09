@@ -388,7 +388,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
         contentUrl: rawUrl,
         embedUrl: parsed.embedUrl || rawUrl,
         thumbnailUrl: parsed.thumbnailUrl || ogImage,
-        uploadDate: post.date,
+        uploadDate: post.videoUploadDate || post.date,
       })
     );
   } else {

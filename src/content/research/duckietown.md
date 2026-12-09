@@ -12,6 +12,7 @@ tags:
 category: "Robotics & Autonomy"
 summary: "An open-source, low-cost robotics education and research platform for autonomous driving, multi-agent fleet coordination, and lane tracking for rubber ducks."
 videoUrl: "https://www.youtube.com/watch?v=rPpewHIF2KU"
+videoUploadDate: "2016-04-20T00:00:00-04:00"
 ---
 
 ![Inaugural MIT 2.166 Duckietown Class](/assets/research/duckietown.webp)
@@ -23,7 +24,7 @@ videoUrl: "https://www.youtube.com/watch?v=rPpewHIF2KU"
 I was a member of the inaugural MIT 2.166 class taking Duckietown as a student as part of my major requirements for my doctorate degree. Working directly on the platform in its founding year, I helped develop and test fundamental autonomous driving pipelines—including visual lane detection, state estimation, and multi-robot fleet coordination under real-world sensing constraints. This pedagogical framework has grown from our initial MIT classroom cohorts into an international benchmark for robotics education and research competitions (such as the AI Driving Olympics).
 
 For more background on the class and its history:
-- [MIT News: Self-driving cars, meet rubber duckies](https://news.mit.edu/2016/duckietown-self-driving-car-class-0420)
+- [MIT News: Self-driving cars, meet rubber duckies](https://news.mit.edu/2016/self-driving-cars-meet-rubber-duckies-0420)
 - [A Brief History of Duckietown](https://www.duckietown.org/about/history)
 
 ## System Architecture & Technical Components
