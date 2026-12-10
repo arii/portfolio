@@ -10,7 +10,7 @@ tags:
   - Manipulation Under Uncertainty
   - MIT CSAIL
 category: "Robotics & AI"
-summary: "My Master's thesis on learning robust whole-arm and bimanual grasping policies to cradle and secure bulky, unmodeled objects under physical and pose uncertainty."
+summary: "My Master's thesis on learning robust whole-arm and bimanual grasping policies to cradle and secure bulky unmodeled objects under physical and pose uncertainty."
 pdfUrl: "https://dspace.mit.edu/bitstreams/dec014ca-67b1-412c-8b80-952b4b350eca/download"
 ---
 

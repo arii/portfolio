@@ -29,6 +29,7 @@ export const LEGACY_REDIRECTS = [
   { from: 'projects.html', to: '/research/', canonical: `${SITE_URL}/research/` },
   { from: 'old_sites/2015/projects.html', to: '/research/', canonical: `${SITE_URL}/research/` },
   { from: 'pics.html', to: '/about/', canonical: `${SITE_URL}/about/` },
+  { from: 'tech-dancer', to: 'https://boomtick.blog/', canonical: 'https://boomtick.blog/' },
   { from: 'tech-dancer/blog', to: 'https://boomtick.blog/blog', canonical: 'https://boomtick.blog/blog' },
 ];
 
@@ -545,7 +546,7 @@ export async function generateSpaStubs() {
 
   let html404Content = indexHtmlContent;
   if (html404Content.includes('<head>')) {
-    html404Content = html404Content.replace('<head>', `<head>\n    ${spa404Script}`);
+    html404Content = html404Content.replace('<head>', `<head>\n    <meta data-rh="true" name="robots" content="noindex" />\n    ${spa404Script}`);
   } else {
     html404Content = spa404Script + html404Content;
   }

@@ -29,5 +29,6 @@ const app = (
 if (root.hasAttribute('data-prerendered')) {
   hydrateRoot(root, app);
 } else {
+  document.head.querySelectorAll('[data-rh="true"]').forEach((tag) => tag.remove());
   createRoot(root).render(app);
 }

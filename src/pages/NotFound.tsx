@@ -7,7 +7,7 @@ const NotFound: React.FC = () => (
     <SEO
       title="Page not found"
       description="This page doesn't exist or has moved."
-      canonicalUrl="/"
+      canonicalUrl={false}
       noIndex
     />
     <p className="text-sm font-semibold uppercase tracking-widest">404</p>
