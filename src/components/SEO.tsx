@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 export interface SEOProps {
   title?: string;
   description?: string;
-  canonicalUrl?: string;
+  canonicalUrl?: string | false;
   ogType?: 'website' | 'article';
   ogImage?: string;
   twitterCard?: 'summary' | 'summary_large_image';
@@ -41,7 +41,7 @@ const SEO: React.FC<SEOProps> = ({
   if (!normalizedPath.endsWith('/') && !/\.[a-z0-9]+$/i.test(normalizedPath)) {
     normalizedPath = `${normalizedPath}/`;
   }
-  const fullUrl = `${SITE_URL}${normalizedPath}`;
+  const fullUrl = canonicalUrl === false ? undefined : `${SITE_URL}${normalizedPath}`;
 
   const image = ogImage.startsWith('http')
     ? ogImage
@@ -56,7 +56,7 @@ const SEO: React.FC<SEOProps> = ({
       {/* Primary HTML Meta Tags */}
       <title data-rh="true">{fullTitle}</title>
       <meta data-rh="true" name="description" content={description} />
-      <link data-rh="true" rel="canonical" href={fullUrl} />
+      {fullUrl && <link data-rh="true" rel="canonical" href={fullUrl} />}
       {noIndex && <meta data-rh="true" name="robots" content="noindex" />}
 
       {/* Open Graph / Facebook Meta Tags */}
@@ -64,7 +64,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta data-rh="true" property="og:title" content={fullTitle} />
       <meta data-rh="true" property="og:description" content={description} />
       <meta data-rh="true" property="og:type" content={ogType} />
-      <meta data-rh="true" property="og:url" content={fullUrl} />
+      {fullUrl && <meta data-rh="true" property="og:url" content={fullUrl} />}
       <meta data-rh="true" property="og:image" content={image} />
 
       {/* Twitter Card Meta Tags */}

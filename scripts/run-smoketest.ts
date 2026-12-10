@@ -97,9 +97,16 @@ async function checkPrerenderedSeo(page: Page) {
   await page.goto(siteUrl('/research/masters-thesis/index.html'));
   const description = await page.locator('meta[name="description"]').getAttribute('content');
   assert.match(description ?? '', /^My Master's thesis .*pose uncertainty\.$/);
+  assert.ok(description && description.length <= 160, 'Thesis description exceeds 160 characters');
   for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
     assert.equal(await page.locator(selector).getAttribute('content'), description);
   }
+  await page.goto(siteUrl('/404.html'));
+  assert.equal(await page.locator('head meta[name="robots"]').getAttribute('content'), 'noindex');
+  assert.equal(await page.locator('head link[rel="canonical"]').count(), 0);
+  const redirect = await page.request.get(siteUrl('/tech-dancer/index.html'));
+  assert.match(await redirect.text(), /http-equiv="refresh" content="0; url=https:\/\/boomtick\.blog\//);
+  await redirect.dispose();
   await page.goto(siteUrl('/consulting/index.html'));
   for (const heading of ['What I help with', 'How engagements work', 'Selected work', 'Frequently asked questions']) {
     assert.equal(await page.getByRole('heading', { name: heading }).count(), 1);
@@ -232,6 +239,12 @@ async function main() {
     await staticPage.close();
     await checkFirstPaint(browser, siteUrl);
     const page = await browser.newPage();
+    await page.goto(siteUrl('/missing-seo-check/'));
+    await page.getByRole('heading', { name: 'Page not found' }).waitFor();
+    assert.equal(await page.locator('head title').count(), 1);
+    assert.equal(await page.locator('head meta[name="description"]').count(), 1);
+    assert.equal(await page.locator('head meta[name="robots"]').getAttribute('content'), 'noindex');
+    assert.equal(await page.locator('head link[rel="canonical"]').count(), 0);
     await checkResumeLinks(page);
 
     const consoleErrors: string[] = [];
