@@ -195,6 +195,26 @@ async function autoscroll(page: any) {
   });
 }
 
+async function checkLegacyEntry(browser: Browser) {
+  const site = 'https://arii.github.io';
+  const page = await browser.newPage();
+  try {
+    await page.route(`${site}/**`, route => {
+      if (new URL(route.request().url()).pathname === '/portfolio/') {
+        return route.fulfill({ path: 'pages-redirect/index.html', contentType: 'text/html' });
+      }
+      return route.fulfill({ contentType: 'text/html', body: '<title>Canonical portfolio</title>' });
+    });
+    for (const [bookmark, destination] of [['', '/'], ['#/devai', '/devai/'], ['#/devai/', '/devai/']]) {
+      await page.goto(`${site}/portfolio/${bookmark}`);
+      await page.waitForURL(`${site}${destination}`);
+    }
+    console.log('Legacy Pages entry and DevAI bookmarks redirect to the canonical site.');
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   console.log('🚀 Starting Smoke Test with Autoscroll...');
   const server = startPreview(process.cwd(), PORT);
@@ -206,6 +226,7 @@ async function main() {
     console.log(`✅ Server is ready at ${BASE_URL}`);
 
     browser = await chromium.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+    await checkLegacyEntry(browser);
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     await checkPrerenderedSeo(staticPage);
     await staticPage.close();
