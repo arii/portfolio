@@ -1,44 +1,55 @@
 ---
 type: study
-title: "SF Promises: Public Commitments"
+title: "SF Promises: Sourced Verdicts on San Francisco's Public Commitments"
 date: "2026-11-13"
 author: "Ariel Anders"
 category: "Agentic AI & Verification"
 tags: ["DevAI", "Agentic AI", "Verification", "SQLite", "Archil"]
-summary: "Tracks San Francisco public promises using archived sources and competing advocates. A deterministic arbitrator matched every verdict in a hand-labeled set."
-readTime: 7
+summary: "I built an agentic pipeline that tracks San Francisco public promises against archived official sources using verbatim extraction, adversarial advocates, and a deterministic arbitrator, achieving 100% agreement on a hand-labeled gold set."
+readTime: 8
 status: "published"
 ---
 
 Public promises are made to vanish. A commitment spoken at a press conference, posted to a campaign page, or printed in a press release rarely has an owner, a deadline, or follow-up, and by the time anyone checks, the original page is often gone. I built **SF Promises** to fix that: an agentic pipeline that finds the official record of what San Francisco's leaders and institutions promised, archives it locally, and re-checks each commitment against later official evidence to produce a verifiable verdict.
 
-My core design constraint was simple: every claim ships with a checkable source.
+My core design constraint was simple: a search snippet is never evidence. Every claim ships with a verbatim quote, an allowlisted URL, a saved file, and a matching hash.
 
 ---
 
 ## Winner: "Best Use Of Keenable" at the Archil Hackathon
 
-![SF Promises demo: outcome distribution of 54 verified promises across kept, in progress, broken, and undecided](/assets/research/sf-promises/verdict-board.webp)
+![SF Promises demo: outcome distribution of 86 verified promises across kept, in progress, broken, undecided, and later closed or reversed](/assets/research/sf-promises/verdict-board.webp)
 
-I built SF Promises in one night during the **Archil "Agents need solid ground" Hackathon** on November 10, 2026. Out of 33 projects from 46 builders, it won **"Best Use Of Keenable"** (1 of 5 honors awarded) for temporal source retrieval and deterministic verification.
+I built SF Promises in one night during the **Archil "Agents need solid ground" Hackathon** on November 10, 2026. Out of 33 projects from 46 builders, it won **"Best Use Of Keenable"** (1 of 5 honors awarded). The judges pointed to how it uses Keenable's publication-date filters: researching a 2024 commitment searches documents published around that window, keeping discovery temporally grounded instead of leaning on retrospective summaries.
 
 ---
 
-## The Pipeline: Four Stages to a Sourced Verdict
+## The Pipeline: Five Steps to a Sourced Verdict
 
 I designed the pipeline around one rule: **every claim traces to a saved source**. Each verdict requires a verbatim quote, an allowlisted domain, a saved file, and a matching SHA-256 hash:
 
-### 1. Fetch and archive official sources
-The pipeline fetches the official source (city publications, agency releases, or official accounts) and **saves a local copy**, so all downstream reasoning runs against immutable records.
+### 1. Fetch and archive the official source
+The pipeline fetches the official source and **saves the raw file alongside its SHA-256 hash**, so all downstream reasoning runs against immutable records instead of the live web.
 
-### 2. Extract promise text from saved files only
-The extractor pulls promise text **verbatim from saved files**, anchored entirely in the archived documents. Each candidate then passes three gates: it is **real, measurable, and about San Francisco**.
+### 2. Extract promise text from saved bytes only
+The extractor pulls promise text **strictly from the saved bytes, never from the live web**. Each candidate then passes three gates: the commitment is **real, measurable, and tied to San Francisco**.
 
 ### 3. Two advocates argue from separate sources
-I split evaluation between a **kept-advocate** and a **broken-advocate**, forcing each to argue its case from **isolated source sets**. Their evidence stays isolated, so a single misleading document reaches at most one side.
+I run **two separate advocate agents on distinct source sets**: one arguing the promise was kept, the other arguing it was broken. Their evidence stays isolated, so a single misleading document reaches at most one side.
 
 ### 4. A deterministic, code-only arbitrator decides
-A **code-only arbitrator** evaluates the arguments against strict rules (deadlines checked first) and picks the final verdict. Models stop at extraction and advocacy; the verdict logic is pure code. Candidates that fail deterministic checks go straight to a **quarantine registry**, which caught **13 items** before they could reach the public tables.
+A **deterministic arbitrator written in plain code (not an LLM)** assigns the verdict. It ranks evidence by source type, in descending order of weight: primary official records (votes, ordinances, budget lines, contract milestones, regulator orders, formal filings), then direct operational proof (facility openings, official counts), then independent news reports, then press releases or announcements. If both advocates present strong primary evidence, the arbitrator **flags the promise for human review** instead of forcing a verdict. Because the scoring logic is plain code, anyone can inspect why a verdict was assigned. Candidates that fail deterministic checks go straight to a **quarantine registry**, which caught **13 items** before they could reach the public tables.
+
+### 5. Re-check kept promises on a schedule
+Kept promises are automatically **queued for re-checks every 90 days**, since a commitment that was met can later be reversed or reopened.
+
+---
+
+## Discovery Without Hindsight Bias
+
+To avoid confirmation bias before reading the evidence, discovery queries **strip out outcome words** like "failed," "delayed," or "kept." Origin sources must be published **within 30 days of the promise**, deadlines must sit **at least 60 days out**, and undated sources stay blocked. Search results are treated as leads, not proof: a source only counts once the full page is downloaded, its URL passes the allowlist, its SHA-256 hash is logged, and a verbatim quote matches the saved bytes. A model claiming a source supports a verdict does not count.
+
+Rate limits and errors are handled conservatively: transient errors retry up to three times, while payment errors or exhausted retries mark the run as **blocked** rather than returning empty results, preventing a failed fetch from looking like "no evidence."
 
 ---
 
@@ -46,24 +57,25 @@ A **code-only arbitrator** evaluates the arguments against strict rules (deadlin
 
 Across the current dataset, the pipeline produced:
 
-- **54 tracked promises** across City Hall, SFO Airport, regional transit, sports, and tech:
+- **86 published promises** across City Hall, SFO Airport, regional transit, sports, and tech:
   - **25 kept**
-  - **10 in progress**
-  - **17 broken**
-  - **2 undecided**
+  - **36 in progress**
+  - **18 broken**
+  - **6 undecided**
+  - **1 later closed or reversed** (met, then reopened)
 - **13 quarantined items** caught by deterministic checks before reaching the public tables
 - **100% agreement** against a **25-promise hand-labeled gold set**
 - **0.0% false-accept rate** across **50 automated adversarial mutations**: mutated quotes and doctored claims were rejected before publication
 
-For example: Mayor Daniel Lurie's promise to open a **24/7 crisis stabilization center at 822 Geary Street** resolved as **kept** after the facility opened on April 28, 2025. Conversely, the pledge to add **1,500 shelter beds in six months** resolved as **broken**. Every verdict links directly to its archived source so you can verify the trail yourself.
+For example: Mayor Daniel Lurie's promise to open a **24/7 crisis stabilization center at 822 Geary Street** resolved as **kept** after the facility opened on April 28, 2025, and admitted 344 clients in its first 90 days, backed by four supporting sources and zero counter-sources. Conversely, the pledge to add **1,500 shelter beds in six months** resolved as **broken**. Every verdict links directly to its archived source so you can verify the trail yourself.
 
 ---
 
 ## Stack
 
-- **[Archil](https://archil.com)** sandboxes and shared disks host the working SQLite database and archived sources
+- **[Archil](https://archil.com)** shared disk at `/mnt/archil` (free storage tier) holds the working SQLite database (`promises.db`), the saved source files, and a staging directory. One working copy means nothing gets copied to machine-local storage, and any machine with credentials can mount the disk and inspect the exact promises and bytes another agent wrote. Because SQLite allows only one writer at a time, only the verdict step writes, and only one run executes at a time: the active writer acquires an Archil lock (checkout) on the workspace and database before committing, then releases it (checkin) when finished. All other machines mount the disk read-only. The public Hugging Face dataset is a published snapshot rather than the working store, and a backup script copies the workspace aside and verifies the restore.
 - **Native SQLite** for the promise, verdict, and verification records
-- **Keenable** for search and fetch of official sources
+- **Keenable** Python SDK for candidate-source search (with publication-date bounds) and full-page fetch
 - **Nebius and Meta models** handle extraction and advocacy; the verdict logic is pure code
 
 ---

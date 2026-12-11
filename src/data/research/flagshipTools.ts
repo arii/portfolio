@@ -31,7 +31,7 @@ export const flagshipTools: ResearchTool[] = [
     tags: ['DevAI', 'Agentic AI', 'Verification', 'SQLite', 'Archil'],
     canonicalPath: '/devai/sf-promises/',
     image: '/assets/research/sf-promises/verdict-board.webp',
-    imageAlt: 'SF Promises demo verdict board showing the outcome distribution of 54 tracked promises across kept, in progress, broken, and undecided',
+    imageAlt: 'SF Promises demo verdict board showing the outcome distribution of 86 verified promises across kept, in progress, broken, undecided, and later closed or reversed',
     externalUrl: 'https://arii.github.io/sf-promises/',
     externalLinkDisplayLabel: 'Open SF Promises Demo',
     sourceUrl: 'https://github.com/arii/sf-promises',
