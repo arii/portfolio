@@ -97,7 +97,7 @@ async function checkPrerenderedSeo(page: Page) {
   await page.goto(siteUrl('/research/masters-thesis/index.html'));
   const description = await page.locator('meta[name="description"]').getAttribute('content');
   assert.match(description ?? '', /^My Master's thesis .*pose uncertainty\.$/);
-  assert.ok(description && description.length <= 160, 'Thesis description exceeds 160 characters');
+  assert.ok(description && description.length <= 150, 'Thesis description exceeds 150 characters');
   for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
     assert.equal(await page.locator(selector).getAttribute('content'), description);
   }
