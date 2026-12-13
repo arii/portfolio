@@ -7,6 +7,7 @@ import path from 'path';
 import fs from 'fs';
 import { parse } from 'yaml';
 import { getPrimarySection } from '../src/data/researchSections';
+import projectSites from '../src/data/project-sites.json';
 import { checkFirstPaint } from './check-first-paint';
 
 type Preview = {
@@ -74,7 +75,7 @@ export function canonicalArticleUrl(file: string): string {
   const slug = path.basename(file, '.md');
   const frontmatter = /^---\r?\n([\s\S]+?)\r?\n---/.exec(fs.readFileSync(file, 'utf8'))?.[1];
   const data = frontmatter ? parse(frontmatter) : {};
-  return `/${getPrimarySection({ slug, category: String(data?.category ?? '') })}/${slug}`;
+  return `/${getPrimarySection({ slug, category: String(data?.category ?? '') })}/${slug}/`;
 }
 
 const PORT = 4175;
@@ -337,7 +338,7 @@ async function main() {
     // Start with the home page and core pages
     const visited = new Set<string>();
     const queue: string[] = [
-      '/', '/devai', '/research', '/resume', '/about', '/consulting'
+      '/', '/devai/', '/research/', '/resume/', '/about/', '/consulting/'
     ].map(siteUrl);
 
     // Find all markdown content files to queue individual detail pages
@@ -441,6 +442,7 @@ async function main() {
       }, BASE_URL);
 
       for (const link of internalLinks) {
+        if (Object.hasOwn(projectSites, new URL(link).pathname)) continue;
         if (!visited.has(link) && !queue.includes(link)) {
           if (new URL(link).pathname.startsWith(BASE_PATH) && !link.includes('/assets/') && !/\.[a-z0-9]+$/i.test(new URL(link).pathname)) {
             queue.push(link);
