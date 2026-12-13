@@ -1,7 +1,9 @@
+import projectSites from '@/data/project-sites.json';
 import { NAV_ITEMS } from '@/data/navigation';
 import { CONSULTING_DESCRIPTION, CONSULTING_SERVICES } from '@/data/consulting';
 
 export const SITE_URL = 'https://arii.github.io';
+const PERSON_URL = `${SITE_URL}/about/`;
 const AUTHOR_NAME = 'Ariel Anders, PhD';
 const AUTHOR_JOB_TITLE = 'Robotics & AI Consulting Engineer';
 const AUTHOR_ALUMNI = 'Massachusetts Institute of Technology (MIT)';
@@ -15,6 +17,11 @@ const AUTHOR_SAME_AS = [
   'https://scholar.google.com/citations?user=NM6SfiEAAAAJ&hl=en',
   'https://boomtick.blog',
 ];
+
+const PROJECT_WEBSITES = Object.keys(projectSites).map((path) => ({
+  '@type': 'WebSite',
+  url: SITE_URL + path,
+}));
 
 const AUTHOR_KNOWS_ABOUT = [
   'Artificial Intelligence',
@@ -99,58 +106,7 @@ function normalizeUrlPath(pathStr: string): string {
   return normalized;
 }
 
-// fallow-ignore-next-line unused-export -- consumed internally by getPersonAndProfileSchema
-export function getOrganizationSchema() {
-  return {
-    '@type': ['ProfessionalService', 'Organization'],
-    '@id': `${SITE_URL}/#organization`,
-    name: 'Ariel Anders AI & Robotics Consulting',
-    alternateName: 'Ariel Anders Consulting',
-    url: `${SITE_URL}/about/`,
-    logo: {
-      '@type': 'ImageObject',
-      '@id': `${SITE_URL}/favicon.svg#logo`,
-      url: `${SITE_URL}/favicon.svg`,
-      width: 512,
-      height: 512,
-      caption: 'Ariel Anders Engineering Logo',
-    },
-    image: {
-      '@type': 'ImageObject',
-      '@id': `${AUTHOR_IMAGE}#image`,
-      url: AUTHOR_IMAGE,
-      caption: 'Ariel Anders, PhD - AI & Robotics Consulting Engineer',
-      width: 1200,
-      height: 1200,
-      license: DEFAULT_LICENSE,
-    },
-    description:
-      'Professional AI software engineering, autonomous robotics architecture, and agentic multi-agent systems consulting.',
-    founder: {
-      '@id': `${SITE_URL}/about/#person`,
-    },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'San Francisco',
-      addressRegion: 'CA',
-      addressCountry: 'US',
-    },
-    areaServed: [
-      {
-        '@type': 'AdministrativeArea',
-        name: 'San Francisco Bay Area',
-      },
-      {
-        '@type': 'Country',
-        name: 'United States',
-      },
-    ],
-    sameAs: AUTHOR_SAME_AS,
-  };
-}
-
-// fallow-ignore-next-line unused-export -- consumed internally by getPersonAndProfileSchema
-export function getSiteNavigationSchema() {
+function getSiteNavigationSchema() {
   return NAV_ITEMS.map((item, index) => {
     const normPath = normalizeUrlPath(item.path);
     const itemUrl = normPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${normPath}`;
@@ -171,7 +127,7 @@ export function getPersonAndProfileSchema(canonicalUrl: string = '/') {
   const personEntity = {
     '@type': 'Person',
     '@id': `${SITE_URL}/about/#person`,
-    url: `${SITE_URL}/about/`,
+    url: PERSON_URL,
     name: AUTHOR_NAME,
     jobTitle: AUTHOR_JOB_TITLE,
     email: AUTHOR_EMAIL,
@@ -211,55 +167,9 @@ export function getPersonAndProfileSchema(canonicalUrl: string = '/') {
         },
       },
     ],
+    subjectOf: PROJECT_WEBSITES,
     knowsAbout: AUTHOR_KNOWS_ABOUT,
     sameAs: AUTHOR_SAME_AS,
-  };
-
-  const serviceEntity = {
-    '@type': 'Service',
-    '@id': `${SITE_URL}/about/#consulting-service`,
-    url: `${SITE_URL}/about/`,
-    name: 'Robotics & Multi-Agent AI Consulting',
-    serviceType: 'Technical & Engineering Consulting',
-    description:
-      'Advisory and architecture services bridging robotics, autonomous navigation, and agentic AI systems for software engineering teams.',
-    provider: {
-      '@id': `${SITE_URL}/about/#person`,
-    },
-    areaServed: [
-      {
-        '@type': 'AdministrativeArea',
-        name: 'San Francisco Bay Area',
-      },
-      {
-        '@type': 'Country',
-        name: 'United States',
-      },
-    ],
-    audience: {
-      '@type': 'Audience',
-      audienceType: 'Tech Startups, Engineering Leaders, Robotics Ventures',
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Consulting Services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          'itemOffered': {
-            '@type': 'Service',
-            name: 'Autonomous Navigation & Motion Planning Architecture',
-          },
-        },
-        {
-          '@type': 'Offer',
-          'itemOffered': {
-            '@type': 'Service',
-            name: 'Multi-Agent AI Workflows & Developer Infrastructure',
-          },
-        },
-      ],
-    },
   };
 
   const profilePageEntity = {
@@ -272,77 +182,21 @@ export function getPersonAndProfileSchema(canonicalUrl: string = '/') {
     },
   };
 
-  const organizationEntity = getOrganizationSchema();
   const siteNavElements = getSiteNavigationSchema();
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [personEntity, serviceEntity, ...(normalized === '/about/' ? [profilePageEntity] : []), organizationEntity, ...siteNavElements],
+    '@graph': [personEntity, getConsultingSchema(), ...(normalized === '/about/' ? [profilePageEntity] : []), ...siteNavElements],
   };
 }
 
-export function getServiceSchema() {
+function getConsultingSchema() {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `${SITE_URL}/about/#consulting-service`,
-    url: `${SITE_URL}/about/`,
-    name: 'Robotics & Multi-Agent AI Consulting',
-    serviceType: 'Technical & Engineering Consulting',
-    description:
-      'Advisory and architecture services bridging robotics, autonomous navigation, and agentic AI systems for software engineering teams.',
-    provider: {
-      '@id': `${SITE_URL}/about/#person`,
-    },
-    areaServed: [
-      {
-        '@type': 'AdministrativeArea',
-        name: 'San Francisco Bay Area',
-      },
-      {
-        '@type': 'Country',
-        name: 'United States',
-      },
-    ],
-    audience: {
-      '@type': 'Audience',
-      audienceType: 'Tech Startups, Engineering Leaders, Robotics Ventures',
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Consulting Services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          'itemOffered': {
-            '@type': 'Service',
-            name: 'Autonomous Navigation & Motion Planning Architecture',
-          },
-        },
-        {
-          '@type': 'Offer',
-          'itemOffered': {
-            '@type': 'Service',
-            name: 'Multi-Agent AI Workflows & Developer Infrastructure',
-          },
-        },
-      ],
-    },
-  };
-}
-
-export function getConsultingSchema() {
-  return {
-    '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': `${SITE_URL}/consulting/#service`,
     name: 'Ariel Anders Consulting',
-    alternateName: 'Ariel Anders AI & Robotics Consulting',
     url: `${SITE_URL}/consulting/`,
     description: CONSULTING_DESCRIPTION,
-    provider: {
-      '@id': `${SITE_URL}/about/#person`,
-    },
     founder: {
       '@id': `${SITE_URL}/about/#person`,
     },
@@ -362,10 +216,6 @@ export function getConsultingSchema() {
         name: 'United States',
       },
     ],
-    audience: {
-      '@type': 'Audience',
-      audienceType: 'Robotics startups, engineering leaders, and investors evaluating autonomy',
-    },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Consulting Services',
@@ -402,7 +252,7 @@ export function getSoftwareSchema(options: SoftwareSchemaOptions) {
       '@type': 'Person',
       '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
-      url: `${SITE_URL}/about/`,
+      url: PERSON_URL,
     },
   };
 }
@@ -442,13 +292,13 @@ export function getTechArticleSchema(options: TechArticleSchemaOptions) {
       '@type': 'Person',
       '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
-      url: `${SITE_URL}/`,
+      url: PERSON_URL,
     },
     publisher: {
       '@type': 'Person',
       '@id': `${SITE_URL}/about/#person`,
       name: AUTHOR_NAME,
-      url: `${SITE_URL}/`,
+      url: PERSON_URL,
     },
     keywords: options.keywords
       ? options.keywords.join(', ')
@@ -582,9 +432,9 @@ export function getResumeCareerSchema() {
 
   const workExperiences = [
     {
-      '@type': 'WorkExperience',
-      title: 'Principal Roboticist & AI Architect',
-      organization: {
+      '@type': 'OrganizationRole',
+      roleName: 'Principal Roboticist & AI Architect',
+      worksFor: {
         '@type': 'Organization',
         name: 'Ariel Anders Consulting',
         url: `${SITE_URL}/consulting/`,
@@ -593,9 +443,9 @@ export function getResumeCareerSchema() {
       description: 'Provide technical advisory, autonomy architecture audits (ROS 2 navigation, localization, motion planning), and agentic CI/CD infrastructure for teams shipping autonomous systems.',
     },
     {
-      '@type': 'WorkExperience',
-      title: 'Senior Algorithms Engineer',
-      organization: {
+      '@type': 'OrganizationRole',
+      roleName: 'Senior Algorithms Engineer',
+      worksFor: {
         '@type': 'Organization',
         name: 'Civ Robotics',
         url: 'https://www.civrobotics.com/',
@@ -605,9 +455,9 @@ export function getResumeCareerSchema() {
       description: 'Developed navigation and localization software for autonomous forklifts using C++, Python, and ROS 2, including IMU drivers, GPS filtering, and tilt-compensation for pose estimation.',
     },
     {
-      '@type': 'WorkExperience',
-      title: 'Selected Robotics & AI Engineering Projects',
-      organization: {
+      '@type': 'OrganizationRole',
+      roleName: 'Selected Robotics & AI Engineering Projects',
+      worksFor: {
         '@type': 'Organization',
         name: 'Independent Projects',
         url: 'https://github.com/arii/hrm',
@@ -616,9 +466,9 @@ export function getResumeCareerSchema() {
       description: 'Independent robotics prototyping, agentic CI/CD infrastructure, and RAG-grounded developer workflows.',
     },
     {
-      '@type': 'WorkExperience',
-      title: 'Senior Software Engineer',
-      organization: {
+      '@type': 'OrganizationRole',
+      roleName: 'Senior Software Engineer',
+      worksFor: {
         '@type': 'Organization',
         name: 'Waymo',
         url: 'https://waymo.com/',
@@ -628,9 +478,9 @@ export function getResumeCareerSchema() {
       description: 'Roboticist in the Planning team, developing onboard motion planning and decision-making software for safe self-driving technology.',
     },
     {
-      '@type': 'WorkExperience',
-      title: 'Senior Roboticist & Tech Lead',
-      organization: {
+      '@type': 'OrganizationRole',
+      roleName: 'Senior Roboticist & Tech Lead',
+      worksFor: {
         '@type': 'Organization',
         name: 'Robust.AI',
         url: 'https://www.robust.ai/',
@@ -640,9 +490,9 @@ export function getResumeCareerSchema() {
       description: 'First roboticist hire for building industrial-grade cognitive engines and social navigation architectures.',
     },
     {
-      '@type': 'WorkExperience',
-      title: 'Researcher',
-      organization: {
+      '@type': 'OrganizationRole',
+      roleName: 'Researcher',
+      worksFor: {
         '@type': 'EducationalOrganization',
         name: 'Learning and Intelligent Systems, CSAIL MIT',
         url: 'https://www.csail.mit.edu/',
@@ -665,7 +515,7 @@ export function getResumeCareerSchema() {
       name: AUTHOR_NAME,
       jobTitle: AUTHOR_JOB_TITLE,
       email: AUTHOR_EMAIL,
-      url: `${SITE_URL}/resume/`,
+      url: PERSON_URL,
       hasOccupation: occupation,
       hasCredential: [
         {
@@ -689,12 +539,16 @@ export function getResumeCareerSchema() {
           },
         },
       ],
+      subjectOf: PROJECT_WEBSITES,
       knowsAbout: AUTHOR_KNOWS_ABOUT,
       sameAs: AUTHOR_SAME_AS,
-      worksFor: workExperiences.map((exp) => exp.organization),
+      worksFor: workExperiences,
     },
-    hasPart: workExperiences,
   };
+}
+
+export function getPageBreadcrumbSchema(name: string, path: string) {
+  return getBreadcrumbSchema([{ name: 'Home', path: '/' }, { name, path }]);
 }
 
 export function getBreadcrumbSchema(items: BreadcrumbItem[]) {
@@ -720,7 +574,7 @@ export function getFAQSchema(faqs: FAQItem[], idPath: string = '/about') {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    '@id': `${SITE_URL}${idPath}#faq`,
+    '@id': `${SITE_URL}${normalizeUrlPath(idPath)}#faq`,
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,

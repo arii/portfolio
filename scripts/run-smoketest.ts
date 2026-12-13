@@ -91,9 +91,81 @@ async function checkPrerenderedSeo(page: Page) {
   for (const [route, title] of Object.entries(routeTitles)) {
     await page.goto(siteUrl(`${route}index.html`));
     assert.equal(await page.title(), title);
-    const schema = await page.locator('head script[type="application/ld+json"]').textContent();
+    const schema = await page.locator('script[type="application/ld+json"]').textContent();
     assert.equal(schema?.includes('"ProfilePage"'), route === '/about/');
   }
+  const projectPaths = [
+    '/backup/', '/hrm/', '/boop/', '/SAD/', '/hrm-project-management/',
+    '/sf-promises/', '/feels/', '/caffeinated/', '/backup/app/',
+  ];
+  const mainRoutes = ['/', '/about/', '/resume/', '/devai/', '/research/', '/consulting/'];
+  for (const route of [...mainRoutes, '/devai/sf-promises/', '/devai/deployment-impact-analyzer/',
+    '/research/boop-light-detector/', '/devai/hrm-architecture/']) {
+    await page.goto(siteUrl(route), { waitUntil: 'domcontentloaded' });
+    assert.equal(await page.getByRole('banner').getByRole('link', {
+      name: 'Ariel Anders — Roboticist & Robotics Consultant', exact: true,
+    }).count(), 1, route);
+
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    assert.equal(scripts.length, 1, route);
+    const nodes: unknown = JSON.parse(scripts[0]);
+    const entities: Record<string, unknown>[] = [];
+    function visit(value: unknown) {
+      if (Array.isArray(value)) return value.forEach(visit);
+      if (!value || typeof value !== 'object') return;
+      const entity = value as Record<string, unknown>;
+      entities.push(entity);
+      Object.values(entity).forEach(visit);
+    }
+    visit(nodes);
+    const services = entities.filter((entity) => entity['@type'] === 'ProfessionalService');
+    assert.equal(services.length, 1, route);
+    const [service] = services;
+    assert.equal(service.name, 'Ariel Anders Consulting');
+    assert.equal(service.url, 'https://arii.github.io/consulting/');
+    for (const person of entities.filter((entity) => entity['@type'] === 'Person' && 'url' in entity)) {
+      assert.equal(person.url, 'https://arii.github.io/about/');
+    }
+    const person = entities.find((entity) => entity['@type'] === 'Person' && entity.subjectOf);
+    assert.deepEqual(person?.subjectOf, projectPaths.map((path) => ({
+      '@type': 'WebSite', url: 'https://arii.github.io' + path,
+    })));
+    if (mainRoutes.includes(route) && route !== '/') {
+      const breadcrumb = entities.find((entity) => entity['@type'] === 'BreadcrumbList');
+      assert.equal((breadcrumb?.itemListElement as { item: string }[])?.at(-1)?.item, 'https://arii.github.io' + route);
+    }
+
+    if (route === '/consulting/') assert.equal(await page.title(), 'Robotics Consultant — Ariel Anders Consulting');
+    if (route === '/devai/sf-promises/') {
+      assert.ok((await page.title()).length <= 60);
+      const description = await page.locator('meta[name="description"]').getAttribute('content');
+      assert.ok(description && description.length <= 160);
+    }
+    if (route === '/devai/deployment-impact-analyzer/') {
+      const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+      assert.match(image ?? '', /\.webp$/);
+      assert.ok((await page.request.get(siteUrl(new URL(image!).pathname))).ok());
+    }
+    const destinations: Record<string, string> = {
+      '/': 'https://cal.com/ariel-anders/20min',
+      '/about/': '/consulting/',
+      '/resume/': '/consulting/',
+      '/research/boop-light-detector/': '/boop/',
+      '/devai/hrm-architecture/': '/hrm-project-management/',
+    };
+    const destination = destinations[route];
+    if (destination) assert.ok(await page.locator(`main a[href="${destination}"]`).count(), route);
+  }
+
+  const sitemap = await (await page.request.get(siteUrl('/sitemap.xml'))).text();
+  for (const path of projectPaths) {
+    const entry = sitemap.split('<url>').find((part) => part.includes(`<loc>https://arii.github.io${path}</loc>`));
+    assert.match(entry ?? '', /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  }
+  for (const path of ['/cone_detector/', '/nri/', '/previous_workouts/', '/Workout/', '/rj/', '/githubpage/', '/green_net/']) {
+    assert.ok(!sitemap.includes(`<loc>https://arii.github.io${path}</loc>`), path);
+  }
+
   await page.goto(siteUrl('/research/masters-thesis/index.html'));
   const description = await page.locator('meta[name="description"]').getAttribute('content');
   assert.match(description ?? '', /^My Master's thesis .*pose uncertainty\.$/);
@@ -127,7 +199,7 @@ async function checkPrerenderedSeo(page: Page) {
     assert.doesNotMatch(body, /__BUILD_ID__|ca-pub-2398582836159289/);
   }
   await page.goto(siteUrl('/research/duckietown/index.html'));
-  const videoSchema = await page.locator('head script[type="application/ld+json"]').textContent();
+  const videoSchema = await page.locator('script[type="application/ld+json"]').textContent();
   assert.match(videoSchema ?? '', /2016-04-20T00:00:00-04:00/);
   console.log('✅ Prerendered SEO, consulting content, sitemap, llms.txt and service worker checks passed.');
 }

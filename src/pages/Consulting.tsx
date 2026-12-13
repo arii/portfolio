@@ -17,7 +17,7 @@ import { FAQSection } from '@/components/about/FAQSection';
 import { Box, Stack, Grid } from '@/components/layout';
 import {
   AUTHOR_EMAIL,
-  getConsultingSchema,
+  getPageBreadcrumbSchema,
   getFAQSchema,
   getPersonAndProfileSchema,
 } from '@/utils/schema';
@@ -105,14 +105,14 @@ const ConsultingCtaGroup: React.FC<ConsultingCtaGroupProps> = ({
 const Consulting: React.FC = () => {
   const consultingSchemas = [
     getPersonAndProfileSchema('/consulting'),
-    getConsultingSchema(),
+    getPageBreadcrumbSchema('Consulting', '/consulting/'),
     getFAQSchema(CONSULTING_FAQS, '/consulting'),
   ];
 
   return (
     <>
       <SEO
-        title="Ariel Anders Consulting"
+        title="Robotics Consultant — Ariel Anders Consulting"
         description={CONSULTING_DESCRIPTION}
         canonicalUrl="/consulting"
         jsonLd={consultingSchemas}

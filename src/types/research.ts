@@ -2,6 +2,7 @@ export interface ResearchPost {
   slug: string;
   title: string;
   date: string;
+  videoUrl?: string;
   videoUploadDate?: string;
   readingTime: string;
   tags: string[];

@@ -1,11 +1,11 @@
 ---
 type: study
-title: "SF Promises: Sourced Verdicts on San Francisco's Public Commitments"
+title: "SF Promises: Tracking Public Commitments"
 date: "2026-11-13"
 author: "Ariel Anders"
 category: "Agentic AI & Verification"
 tags: ["DevAI", "Agentic AI", "Verification", "SQLite", "Archil"]
-summary: "I built an agentic pipeline that tracks San Francisco public promises against archived official sources using verbatim extraction, adversarial advocates, and a deterministic arbitrator, achieving 100% agreement on a hand-labeled gold set."
+summary: "An agentic pipeline checks San Francisco public promises against archived official sources, using adversarial advocates and deterministic arbitration."
 readTime: 8
 status: "published"
 ---

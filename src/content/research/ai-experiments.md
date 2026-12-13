@@ -28,7 +28,7 @@ A collection of custom dev tools, background ETL pipelines, and automated UI tes
 
 ![WCS Telemetry Scraper execution console and schema validation interface](/assets/research/ai-experiments/wcs-scraper.webp)
 
-Tracking regional West Coast Swing event schedules and dancer registries from the [World Swing Dance Council](https://worldwestcoastswingcouncil.com/events/) manually was a headache. Registration links broke often, and dates fell out of sync.
+Tracking regional West Coast Swing event schedules and dancer registries from the [World Swing Dance Council](https://worldsdc.com/events/) manually was a headache. Registration links broke often, and dates fell out of sync.
 
 To fix this, I wrote a lightweight scraper using `BeautifulSoup` and `Pydantic`. It ensures HTML table parsing resilience by searching across structural variations (such as both `tr.event-row` and `div.event-item` containers). It also handles missing registry links by creating fallback temporary hashes (`tmp_{hash(name)}`) so every valid event survives ingestion.
 

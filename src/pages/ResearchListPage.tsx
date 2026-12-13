@@ -7,7 +7,7 @@ import SEO from '@/components/SEO';
 import ConsultingCallout from '@/components/ConsultingCallout';
 import {
   getPersonAndProfileSchema,
-  getServiceSchema,
+  getPageBreadcrumbSchema,
   getSoftwareSchema,
   getCollectionPageSchema,
 } from '@/utils/schema';
@@ -47,7 +47,7 @@ const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
       items: collectionItems,
     });
 
-    return [getPersonAndProfileSchema('/research'), getServiceSchema(), collectionSchema, ...softwareSchemas];
+    return [getPersonAndProfileSchema('/research'), getPageBreadcrumbSchema('Research', '/research/'), collectionSchema, ...softwareSchemas];
   }, [thesisTools, autonomousTools]);
 
   return (
