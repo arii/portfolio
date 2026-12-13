@@ -7,11 +7,12 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Bot, Briefcase, Cpu, Compass, Server, Cloud, Laptop } from 'lucide-react';
+import { SCHEDULING_URL } from '@/data/consulting';
 import { heroContent, PHILOSOPHY_TENETS, FEATURE_CALLOUTS } from '@/data/home';
 import { FEATURED_CARDS } from '@/config/content';
 import HeroPathCard from '@/components/ui/HeroPathCard';
 import SEO from '@/components/SEO';
-import { getPersonAndProfileSchema, getServiceSchema } from '@/utils/schema';
+import { getPersonAndProfileSchema } from '@/utils/schema';
 
 interface HomeProps {
   onNavigate?: (tab: string) => void;
@@ -45,7 +46,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
     }
   };
 
-  const homeSchemas = [getPersonAndProfileSchema('/'), getServiceSchema()];
+  const homeSchemas = getPersonAndProfileSchema('/');
 
   return (
     <>
@@ -77,7 +78,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           </div>
 
           {/* CTA Buttons - High Contrast Solid buttons with dark text to fix accessibility */}
-          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto lg:w-56 shrink-0 pt-2 lg:pt-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-col gap-3 w-full sm:w-auto lg:w-56 shrink-0 pt-2 lg:pt-0">
             <Link
               to="/consulting/"
               onClick={(e) => {
@@ -92,6 +93,13 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
               <span>Explore Consulting</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+
+            <a
+              href={SCHEDULING_URL}
+              className="inline-flex items-center justify-center rounded-md border border-border px-5 py-2.5 text-sm font-bold text-text-body hover:bg-surface-elevated min-h-[44px]"
+            >
+              Book a call
+            </a>
 
             <Link
               to="/devai/"

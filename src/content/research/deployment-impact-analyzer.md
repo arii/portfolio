@@ -6,6 +6,7 @@ author: "Ariel Anders, PhD"
 category: "DevAI"
 tags: ["Playwright", "CI/CD", "UX Audit", "Dependency Graph", "Automation"]
 excerpt: "How I built a semantic visual impact analysis pipeline using dependency-cruiser, Playwright screenshot diffing, and automated severity scoring."
+image: "/assets/research/ai-experiments/ux-auditor.webp"
 readTime: 12
 status: "published"
 ---

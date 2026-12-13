@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { getPrimarySection } from '../src/data/researchSections.ts';
+import projectSites from '../src/data/project-sites.json' with { type: 'json' };
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -86,6 +87,10 @@ export function generateSitemap() {
       lastmod,
       images,
     });
+  }
+
+  for (const [route, lastmod] of Object.entries(projectSites)) {
+    entries.push({ url: SITE_URL + route, lastmod, images: [] });
   }
 
   // Articles from src/content/research/

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { resumeData } from '@/data/resume';
 import { ResumeHeader } from '@/components/resume/ResumeHeader';
 import { ExperienceSection } from '@/components/resume/ExperienceSection';
@@ -12,7 +12,7 @@ import { PublicationsSection } from '@/components/resume/PublicationsSection';
 import SEO from '@/components/SEO';
 import {
   getPersonAndProfileSchema,
-  getServiceSchema,
+  getPageBreadcrumbSchema,
   getResumeCareerSchema,
 } from '@/utils/schema';
 
@@ -48,7 +48,7 @@ const Resume: React.FC<ResumeProps> = ({ version = 'v2.1' }) => {
 
   const resumeSchemas = [
     getPersonAndProfileSchema('/resume'),
-    getServiceSchema(),
+    getPageBreadcrumbSchema('Resume', '/resume/'),
     getResumeCareerSchema(),
   ];
 
@@ -67,6 +67,7 @@ const Resume: React.FC<ResumeProps> = ({ version = 'v2.1' }) => {
           onLayoutModeChange={setLayoutMode}
         />
 
+        <p className="print:hidden"><Link to="/consulting/" className="text-accent underline">Explore robotics consulting</Link></p>
       {layoutMode === 'full' ? (
         <div className="space-y-12 print:space-y-6">
           {/* Full-width Experience Section */}

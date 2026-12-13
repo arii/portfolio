@@ -48,7 +48,7 @@ const SEO: React.FC<SEOProps> = ({
     : `${SITE_URL}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
 
   const jsonLdContent = jsonLd
-    ? JSON.stringify(Array.isArray(jsonLd) ? jsonLd : jsonLd)
+    ? JSON.stringify(jsonLd).replace(/</g, '\\u003c')
     : null;
 
   return (

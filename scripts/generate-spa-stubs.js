@@ -3,12 +3,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { getPrimarySection } from '../src/data/researchSections.ts';
-
-import { DEVAI_FLAGSHIPS } from '../src/data/devai-projects.ts';
-import { CONSULTING_DESCRIPTION } from '../src/data/consulting.ts';
-import { RESEARCH_AUTONOMOUS, RESEARCH_THESIS } from '../src/data/research-papers.ts';
-import { getConsultingSchema, getVideoObjectSchema } from '../src/utils/schema.ts';
-import { parseVideoUrl } from '../src/utils/video.ts';
+import projectSites from '../src/data/project-sites.json' with { type: 'json' };
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,13 +12,6 @@ const DIST_DIR = path.resolve(__dirname, '../dist');
 const CONTENT_DIR = path.resolve(__dirname, '../src/content/research');
 
 const SITE_URL = 'https://arii.github.io';
-const AUTHOR_NAME = 'Ariel Anders, PhD';
-const DEFAULT_IMAGE = `${SITE_URL}/assets/roboticist.jpg`;
-const DEVAI_DEFAULT_IMAGE = `${SITE_URL}/assets/research/boomtick-devai-tools/boomtick-arch.webp`;
-
-const RESEARCH_DEFAULT_IMAGE = `${SITE_URL}/assets/research/bwsi-racecar/racecar_main.webp`;
-const DEFAULT_LICENSE = 'https://creativecommons.org/licenses/by-nc-nd/4.0/';
-
 export const LEGACY_REDIRECTS = [
   { from: 'phd', to: '/research/conformant-planning-manipulation/', canonical: `${SITE_URL}/research/conformant-planning-manipulation/` },
   { from: 'projects.html', to: '/research/', canonical: `${SITE_URL}/research/` },
@@ -33,387 +21,7 @@ export const LEGACY_REDIRECTS = [
   { from: 'tech-dancer/blog', to: 'https://boomtick.blog/blog', canonical: 'https://boomtick.blog/blog' },
 ];
 
-function parseFrontmatter(content) {
-  const match = content.match(/^---\r?\n([\s\S]+?)\r?\n---/);
-  if (!match) return {};
-  const data = parse(match[1]) ?? {};
-  return {
-    title: String(data.title || ''),
-    excerpt: String(data.excerpt || data.summary || data.snippet || ''),
-    date: String(data.date || ''),
-    videoUrl: String(data.videoUrl || ''),
-    videoUploadDate: String(data.videoUploadDate || ''),
-    category: String(data.category || 'DevAI'),
-    image: String(data.image || data.cover || ''),
-    author: String(data.author || AUTHOR_NAME),
-    tags: Array.isArray(data.tags) ? data.tags : [],
-  };
-}
-
-const isVideoUrl = (url) => /\.(mp4|webm)$/i.test(url);
-
-function extractFirstMarkdownImage(content) {
-  const url = [...content.matchAll(/!\[.*?\]\((.*?)\)/g)]
-    .map((m) => m[1].split('#')[0].trim())
-    .find((u) => u && !isVideoUrl(u));
-  return url || null;
-}
-
-function getRouteMetadata(route, contentDir) {
-  if (route === 'consulting') {
-    return {
-      title: 'Ariel Anders Consulting',
-      description: CONSULTING_DESCRIPTION,
-      canonical: `${SITE_URL}/consulting/`,
-      image: DEFAULT_IMAGE,
-      type: 'service',
-    };
-  }
-
-  if (route === 'about') {
-    return {
-      title: 'About Ariel Anders, PhD – Roboticist, MIT CSAIL',
-      description:
-        'Learn about Ariel Anders, PhD (MIT CSAIL): roboticist, AI software engineer, research background, current availability, and personal projects.',
-      canonical: `${SITE_URL}/about/`,
-      heading: 'About Ariel',
-      bodyText: 'Robotics background, research history, and personal interests. MIT EECS PhD 2019 · SM 2014.',
-      image: DEFAULT_IMAGE,
-      type: 'profile',
-    };
-  }
-
-  if (route === 'devai') {
-    return {
-      title: 'DevAI & Agentic Automation | Ariel Anders, PhD',
-      description:
-        'Explore agentic DevAI tools, multi-agent CI/CD workflows, and developer automation software engineered by Ariel Anders, PhD (MIT CSAIL).',
-      canonical: `${SITE_URL}/devai/`,
-      heading: 'DevAI & Software Systems',
-      bodyText: 'System architectures, agentic CI/CD pipelines, autonomous developer tooling, and shipped production applications.',
-      image: DEVAI_DEFAULT_IMAGE,
-      type: 'collection',
-      ogType: 'website',
-    };
-  }
-
-  if (route === 'research') {
-    return {
-      title: 'Robotics & Autonomous Research | Ariel Anders, PhD',
-      description:
-        'Discover robotics software research in conformant planning, belief-state manipulation, and autonomous systems by Ariel Anders, PhD (MIT CSAIL).',
-      canonical: `${SITE_URL}/research/`,
-      heading: 'Robotics & Algorithmic Research',
-      bodyText: 'Planning under uncertainty, conformant belief-state manipulation, multi-robot coordination, and hardware automation systems.',
-      image: RESEARCH_DEFAULT_IMAGE,
-      type: 'collection',
-      ogType: 'website',
-    };
-  }
-
-  if (route === 'resume') {
-    return {
-      title: 'Ariel Anders, PhD – Resume: Robotics & AI Engineer',
-      description:
-        'View the technical resume and experience of Ariel Anders, PhD (MIT CSAIL): expertise in robotics engineering, AI architecture, and software systems.',
-      canonical: `${SITE_URL}/resume/`,
-      heading: 'Resume & Career Highlights',
-      bodyText: 'Roboticist and Senior Software Engineer with an MIT CSAIL PhD and track record across Waymo, Robust.AI, and Civ Robotics.',
-      image: DEFAULT_IMAGE,
-      type: 'website',
-    };
-  }
-
-  if (route.startsWith('devai/') || route.startsWith('research/')) {
-    const slug = route.split('/')[1];
-    const mdPath = path.join(contentDir, `${slug}.md`);
-    if (fs.existsSync(mdPath)) {
-      const content = fs.readFileSync(mdPath, 'utf-8');
-      const { title, excerpt, date, category, image: fmImage, tags, videoUrl, videoUploadDate } = parseFrontmatter(content);
-      const cleanTitle = title ? `${title} | Ariel Anders, PhD` : 'AI & Robotics Engineering Portfolio | Ariel Anders, PhD';
-      const cleanDesc = excerpt || 'Explore AI consulting, robotics software engineering, and autonomous systems research by Ariel Anders, PhD (MIT).';
-
-      const firstMdImg = extractFirstMarkdownImage(content);
-      const section = route.split('/')[0];
-      const defaultSectionImage = section === 'research' ? RESEARCH_DEFAULT_IMAGE : DEVAI_DEFAULT_IMAGE;
-
-      const matchingTool = [...DEVAI_FLAGSHIPS, ...RESEARCH_THESIS, ...RESEARCH_AUTONOMOUS].find(
-        (t) => t.id === slug || (t.canonicalPath && t.canonicalPath.endsWith(`/${slug}/`))
-      );
-      const toolImage = matchingTool?.image
-        ? (matchingTool.image.startsWith('http') ? matchingTool.image : `${SITE_URL}${matchingTool.image.startsWith('/') ? '' : '/'}${matchingTool.image}`)
-        : null;
-
-      const rawImage = fmImage || firstMdImg;
-      const fullImageUrl = rawImage
-        ? (rawImage.startsWith('http') ? rawImage : `${SITE_URL}${rawImage.startsWith('/') ? '' : '/'}${rawImage}`)
-        : (toolImage || defaultSectionImage);
-
-      const isScholarly =
-        category.toLowerCase().includes('robotics') ||
-        slug.includes('thesis') ||
-        slug.includes('planning') ||
-        slug.includes('report');
-
-      return {
-        title: cleanTitle,
-        description: cleanDesc,
-        canonical: `${SITE_URL}/${route}/`,
-        heading: title || 'Research & Engineering Deep-Dive',
-        bodyText: excerpt || '',
-        image: fullImageUrl,
-        date: date || '2025-01-01',
-        tags,
-        category,
-        slug,
-        videoUrl,
-        videoUploadDate,
-        type: isScholarly ? 'ScholarlyArticle' : 'TechArticle',
-        ogType: 'article',
-      };
-    }
-  }
-
-  let cleanRoutePath = route ? (route.startsWith('/') ? route : `/${route}`) : '/';
-  if (cleanRoutePath !== '/' && !cleanRoutePath.endsWith('/') && !/\.[a-z0-9]+$/i.test(cleanRoutePath)) {
-    cleanRoutePath = `${cleanRoutePath}/`;
-  }
-  const canonicalUrl = `${SITE_URL}${cleanRoutePath}`;
-
-  return {
-    title: 'Ariel Anders, PhD – Robotics & AI Engineer (MIT)',
-    description: 'Explore AI consulting, robotics software engineering, and autonomous systems research by Ariel Anders, PhD (MIT). View open-source tools and deep dives.',
-    canonical: canonicalUrl,
-    heading: 'AI & Robotics Engineering Portfolio',
-    bodyText: '',
-    image: DEFAULT_IMAGE,
-    type: 'website',
-  };
-}
-
-function generateJsonLdForRoute(meta) {
-  const personEntity = {
-    '@type': 'Person',
-    '@id': `${SITE_URL}/about/#person`,
-    url: `${SITE_URL}/about/`,
-    name: AUTHOR_NAME,
-    jobTitle: 'Robotics & AI Consulting Engineer',
-    email: 'anders.ariel@gmail.com',
-    image: DEFAULT_IMAGE,
-    alumniOf: {
-      '@type': 'EducationalOrganization',
-      name: 'Massachusetts Institute of Technology (MIT)',
-      url: 'https://www.mit.edu',
-    },
-    knowsAbout: [
-      'Artificial Intelligence',
-      'Robotics Software Engineering',
-      'Autonomous Systems',
-      'Agentic Workflows',
-      'Motion Planning',
-      'Computer Vision',
-    ],
-    sameAs: [
-      'https://www.linkedin.com/in/ariel-anders/',
-      'https://github.com/arii',
-      'https://scholar.google.com/citations?user=NM6SfiEAAAAJ&hl=en',
-      'https://boomtick.blog',
-    ],
-  };
-
-  if (meta.canonical === `${SITE_URL}/devai/`) {
-    const softwareEntities = DEVAI_FLAGSHIPS.map((tool) => ({
-      '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
-      '@id': `${tool.canonicalPath ? `${SITE_URL}${tool.canonicalPath}` : `${SITE_URL}/devai/`}#software-${tool.id}`,
-      name: tool.title,
-      description: tool.description,
-      url: tool.canonicalPath ? `${SITE_URL}${tool.canonicalPath}` : tool.externalUrl || `${SITE_URL}/devai/`,
-      codeRepository: tool.sourceUrl || 'https://github.com/arii/portfolio',
-      programmingLanguage: tool.programmingLanguage || tool.tags,
-      applicationCategory: tool.applicationCategory || 'DeveloperApplication',
-      author: {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/about/#person`,
-        name: AUTHOR_NAME,
-        url: `${SITE_URL}/about/`,
-      },
-    }));
-
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [personEntity, ...softwareEntities],
-    };
-  }
-
-  if (meta.canonical === `${SITE_URL}/research/`) {
-    const softwareEntities = [...RESEARCH_THESIS, ...RESEARCH_AUTONOMOUS].map((tool) => ({
-      '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
-      '@id': `${tool.canonicalPath ? `${SITE_URL}${tool.canonicalPath}` : `${SITE_URL}/research/`}#software-${tool.id}`,
-      name: tool.title,
-      description: tool.description,
-      url: tool.canonicalPath ? `${SITE_URL}${tool.canonicalPath}` : `${SITE_URL}/research/`,
-      codeRepository: tool.sourceUrl || 'https://github.com/arii/portfolio',
-      programmingLanguage: tool.programmingLanguage || tool.tags,
-      applicationCategory: tool.applicationCategory || 'AutonomousSystems',
-      author: {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/about/#person`,
-        name: AUTHOR_NAME,
-        url: `${SITE_URL}/about/`,
-      },
-    }));
-
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [personEntity, ...softwareEntities],
-    };
-  }
-
-  if (meta.type === 'TechArticle') {
-    const articleEntity = {
-      '@type': 'TechArticle',
-      '@id': `${meta.canonical}#article`,
-      headline: meta.heading,
-      description: meta.description,
-      url: meta.canonical,
-      image: {
-        '@type': 'ImageObject',
-        '@id': `${meta.image}#image`,
-        url: meta.image,
-        caption: meta.heading,
-        width: 1200,
-        height: 630,
-        license: DEFAULT_LICENSE,
-      },
-      mainEntityOfPage: meta.canonical,
-      proficiencyLevel: 'Expert',
-      articleSection: meta.category || 'Robotics & AI',
-      datePublished: meta.date,
-      author: {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/about/#person`,
-        name: AUTHOR_NAME,
-        url: `${SITE_URL}/`,
-      },
-      publisher: {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/about/#person`,
-        name: AUTHOR_NAME,
-        url: `${SITE_URL}/`,
-      },
-      keywords: meta.tags && meta.tags.length > 0
-        ? meta.tags.join(', ')
-        : 'Artificial Intelligence, Robotics Software Engineering, Autonomous Systems, Agentic Workflows',
-    };
-
-    const breadcrumbEntity = {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'DevAI & Software Systems', item: `${SITE_URL}/devai/` },
-        { '@type': 'ListItem', position: 3, name: meta.heading, item: meta.canonical },
-      ],
-    };
-
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [articleEntity, breadcrumbEntity, personEntity],
-    };
-  }
-
-  if (meta.type === 'ScholarlyArticle') {
-    const articleEntity = {
-      '@type': 'ScholarlyArticle',
-      '@id': `${meta.canonical}#article`,
-      name: meta.heading,
-      headline: meta.heading,
-      url: meta.canonical,
-      image: {
-        '@type': 'ImageObject',
-        '@id': `${meta.image}#image`,
-        url: meta.image,
-        caption: meta.heading,
-        width: 1200,
-        height: 630,
-        license: DEFAULT_LICENSE,
-      },
-      abstract: meta.description,
-      datePublished: meta.date,
-      author: [
-        {
-          '@type': 'Person',
-          '@id': `${SITE_URL}/about/#person`,
-          name: AUTHOR_NAME,
-        },
-      ],
-      sameAs: 'https://scholar.google.com/citations?user=NM6SfiEAAAAJ&hl=en',
-    };
-
-    const breadcrumbEntity = {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Robotics Research', item: `${SITE_URL}/research/` },
-        { '@type': 'ListItem', position: 3, name: meta.heading, item: meta.canonical },
-      ],
-    };
-
-    const video = meta.videoUrl && parseVideoUrl(meta.videoUrl);
-    const videoEntities = video ? [getVideoObjectSchema({
-      name: `${meta.heading} - Demonstration Video`,
-      description: meta.description,
-      contentUrl: meta.videoUrl,
-      embedUrl: video.embedUrl || meta.videoUrl,
-      thumbnailUrl: video.thumbnailUrl || meta.image,
-      uploadDate: meta.videoUploadDate || meta.date,
-    })] : [];
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [articleEntity, breadcrumbEntity, personEntity, ...videoEntities],
-    };
-  }
-
-  if (meta.type === 'profile') {
-    const profilePageEntity = {
-      '@type': 'ProfilePage',
-      '@id': `${meta.canonical}#profilepage`,
-      url: meta.canonical,
-      name: meta.title,
-      mainEntity: {
-        '@id': `${SITE_URL}/about/#person`,
-      },
-    };
-
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [personEntity, profilePageEntity],
-    };
-  }
-
-  if (meta.type === 'service') {
-    const { '@context': context, ...serviceEntity } = getConsultingSchema();
-
-    const breadcrumbEntity = {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Consulting', item: `${SITE_URL}/consulting/` },
-      ],
-    };
-
-    return {
-      '@context': context,
-      '@graph': [personEntity, serviceEntity, breadcrumbEntity],
-    };
-  }
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [personEntity],
-  };
-}
-
-function customizeHtmlForRoute(baseHtml, meta, rendered) {
+function customizeHtmlForRoute(baseHtml, canonical, rendered) {
   let customized = baseHtml;
 
   // 1. Strip ALL existing title, description, canonical, OG, and Twitter tags
@@ -423,16 +31,12 @@ function customizeHtmlForRoute(baseHtml, meta, rendered) {
   customized = customized.replace(/<meta\b[^>]*\bproperty="og:(?:title|description|url|site_name|type|image)"[^>]*\/?>/gi, '');
   customized = customized.replace(/<meta\b[^>]*\bname="twitter:(?:card|title|description|image)"[^>]*\/?>/gi, '');
 
-  // Replace Default JSON-LD Schema Fallback
-  const jsonLd = generateJsonLdForRoute(meta);
-  if (jsonLd) {
-    const jsonLdScript = `<script data-rh="true" type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2)}\n    </script>`;
-    customized = customized.replace(/<script\s+(?:data-rh="true"\s+)?type="application\/ld\+json">[\s\S]*?<\/script>/, () => jsonLdScript);
-  }
-
-  const hoisted = /^(?:<title\b[^>]*>[^<]*<\/title>|<(?:meta|link)\b[^>]*>)*/i.exec(rendered)[0];
+  const metadataTag = /<title\b[^>]*>[^<]*<\/title>|<(?:meta|link)\b[^>]*>/iy;
+  let metadataEnd = 0;
+  while (metadataTag.test(rendered)) metadataEnd = metadataTag.lastIndex;
+  const hoisted = rendered.slice(0, metadataEnd);
   if (!hoisted.includes('<title') || !hoisted.includes('name="description"') || !hoisted.includes('rel="canonical"')) {
-    throw new Error(`Missing prerendered head metadata for ${meta.canonical}`);
+    throw new Error(`Missing prerendered head metadata for ${canonical}`);
   }
   customized = customized.replace('</head>', () => `${hoisted}\n</head>`);
   const body = rendered.slice(hoisted.length);
@@ -446,8 +50,9 @@ function customizeHtmlForRoute(baseHtml, meta, rendered) {
       else collectSchemaUrls(entry);
     }
   }
-  collectSchemaUrls(jsonLd);
-  assertTrailingSlashes(internalUrls, meta.canonical);
+  const schemas = customized.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g);
+  for (const [, schema] of schemas) collectSchemaUrls(JSON.parse(schema));
+  assertTrailingSlashes(internalUrls, canonical);
   return customized;
 }
 
@@ -478,8 +83,9 @@ function checkPublishedIndexes(routes) {
   const canonicals = new Set(routes.map((route) => `${SITE_URL}/${route ? route + '/' : ''}`));
   const sitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
   const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
-  if (listed.size !== canonicals.size || [...canonicals].some((url) => !listed.has(url))) {
-    throw new Error('Sitemap and indexable SPA routes disagree');
+  const expected = new Set([...canonicals, ...Object.keys(projectSites).map((route) => SITE_URL + route)]);
+  if (listed.size !== expected.size || [...expected].some((url) => !listed.has(url))) {
+    throw new Error('Sitemap and indexable portfolio/project routes disagree');
   }
   for (const file of ['llms.txt', 'llms-full.txt']) {
     const text = fs.readFileSync(path.join(DIST_DIR, file), 'utf8');
@@ -531,10 +137,10 @@ export async function generateSpaStubs() {
   const indexHtmlContent = fs.readFileSync(indexHtmlPath, 'utf-8');
 
   // 0. Update root dist/index.html with root canonical tag
-  const rootMeta = getRouteMetadata('', CONTENT_DIR);
-  const customizedRootHtml = customizeHtmlForRoute(indexHtmlContent, rootMeta, await renderPage(''));
+  const rootCanonical = SITE_URL + '/';
+  const customizedRootHtml = customizeHtmlForRoute(indexHtmlContent, rootCanonical, await renderPage(''));
   fs.writeFileSync(indexHtmlPath, customizedRootHtml, 'utf-8');
-  console.log(`✅ Updated root dist/index.html with pre-rendered canonical ${rootMeta.canonical}`);
+  console.log(`✅ Updated root dist/index.html with pre-rendered canonical ${rootCanonical}`);
 
   // 1. Generate dist/404.html for GitHub Pages fallback with sessionStorage redirect script
   const spa404Script = `<script>
@@ -568,7 +174,8 @@ export async function generateSpaStubs() {
       const slug = file.replace('.md', '');
       const filePath = path.join(CONTENT_DIR, file);
       const content = fs.readFileSync(filePath, 'utf-8');
-      const { category = 'DevAI' } = parseFrontmatter(content);
+      const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(content)?.[1];
+      const { category = 'DevAI' } = frontmatter ? (parse(frontmatter) ?? {}) : {};
       const isRobotics = getPrimarySection({ slug, category }) === 'research';
       const primarySection = isRobotics ? 'research' : 'devai';
 
@@ -588,8 +195,7 @@ export async function generateSpaStubs() {
   // 4. Create physical directory index.html stubs (enforces GitHub Pages trailing-slash directory redirects)
   let stubCount = 0;
   for (const route of uniqueRoutes) {
-    const meta = getRouteMetadata(route, CONTENT_DIR);
-    const customizedContent = customizeHtmlForRoute(indexHtmlContent, meta, await renderPage(route));
+    const customizedContent = customizeHtmlForRoute(indexHtmlContent, `${SITE_URL}/${route}/`, await renderPage(route));
 
     const routeDir = path.join(DIST_DIR, route);
     if (!fs.existsSync(routeDir)) {

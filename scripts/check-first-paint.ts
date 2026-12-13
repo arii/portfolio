@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import type { Browser, Page } from '@playwright/test';
+import projectSites from '../src/data/project-sites.json';
 
 const metadataSelectors = ['title', 'meta[name="description"]', 'link[rel="canonical"]'];
 const viewportFitRoutes = new Set([
@@ -81,7 +82,9 @@ function assertPersonUrls(value: unknown, route: string) {
 
 export async function checkFirstPaint(browser: Browser, siteUrl: (route: string) => string) {
   const sitemap = await fs.readFile('dist/sitemap.xml', 'utf8');
-  const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((match) => new URL(match[1]).pathname)
+    .filter((route) => !Object.hasOwn(projectSites, route));
   assert.ok(routes.length >= 25, 'Missing routes from the built sitemap');
   const screenshotDir = process.env.PRERENDER_SCREENSHOTS;
   if (screenshotDir) await fs.mkdir(screenshotDir, { recursive: true });

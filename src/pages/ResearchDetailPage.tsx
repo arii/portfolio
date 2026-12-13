@@ -15,6 +15,7 @@ import {
   SITE_URL,
   DEFAULT_LICENSE,
   getTechArticleSchema,
+  getPersonAndProfileSchema,
   getScholarlyArticleSchema,
   getSoftwareSchema,
   getBreadcrumbSchema,
@@ -379,8 +380,8 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
   ]);
 
   const videoSchemas: any[] = [];
-  if (matchingTool?.videoUrl) {
-    const rawUrl = matchingTool.videoUrl;
+  const rawUrl = post.videoUrl || matchingTool?.videoUrl;
+  if (rawUrl) {
     const parsed = parseVideoUrl(rawUrl);
     videoSchemas.push(
       getVideoObjectSchema({
@@ -406,7 +407,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
               contentUrl: link,
               embedUrl: parsed.embedUrl,
               thumbnailUrl: parsed.thumbnailUrl || ogImage,
-              uploadDate: post.date,
+              uploadDate: post.videoUploadDate || post.date,
             })
           );
         }
@@ -479,6 +480,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
   const graphSchema = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...getPersonAndProfileSchema(`/${primarySection}/${post.slug}/`)['@graph'],
       articleSchema,
       breadcrumbSchema,
       ...softwareSchemas,

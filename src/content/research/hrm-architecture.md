@@ -125,3 +125,5 @@ flowchart TD
     class DASH,STRAVA output;
     class REPO,GA,PW devai;
 ```
+
+[Visit the HRM Project Management site](/hrm-project-management/).

@@ -28,15 +28,8 @@ const Navigation: React.FC = () => {
     <>
       <header className="sticky top-0 z-40 w-full border-b border-line bg-bg">
         <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center space-x-3 group shrink-0">
-            <div className="flex flex-col justify-center">
-              <span className="text-sm sm:text-base font-bold tracking-tight text-foreground whitespace-nowrap">
-                {heroContent.brandTitle}
-              </span>
-              <span className="hidden xl:block text-xs text-muted-foreground whitespace-nowrap">
-                {heroContent.brandRole}
-              </span>
-            </div>
+          <Link to="/" className="min-w-0 pr-2 text-sm xl:text-base font-bold tracking-tight leading-tight text-foreground">
+            {heroContent.brandTitle}
           </Link>
 
           {/* Desktop Navigation */}
@@ -72,7 +65,7 @@ const Navigation: React.FC = () => {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex h-11 w-11 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-foreground md:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-foreground md:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
           >
@@ -96,7 +89,7 @@ const Navigation: React.FC = () => {
                 <span className="text-sm font-bold text-text-main">Navigation</span>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="flex h-11 w-11 items-center justify-center rounded-md border border-line text-text-body hover:text-text-main"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-line text-text-body hover:text-text-main"
                   aria-label="Close menu"
                 >
                   <X className="h-5 w-5" />

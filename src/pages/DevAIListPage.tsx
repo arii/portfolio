@@ -10,7 +10,7 @@ import SEO from '@/components/SEO';
 import ConsultingCallout from '@/components/ConsultingCallout';
 import {
   getPersonAndProfileSchema,
-  getServiceSchema,
+  getPageBreadcrumbSchema,
   getSoftwareSchema,
   getCollectionPageSchema,
 } from '@/utils/schema';
@@ -96,7 +96,7 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
       items: collectionItems,
     });
 
-    return [getPersonAndProfileSchema('/devai'), getServiceSchema(), collectionSchema, ...softwareSchemas];
+    return [getPersonAndProfileSchema('/devai'), getPageBreadcrumbSchema('DevAI', '/devai/'), collectionSchema, ...softwareSchemas];
   }, [flagshipTools, filteredPosts]);
 
   return (
