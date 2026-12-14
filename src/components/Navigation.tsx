@@ -28,8 +28,15 @@ const Navigation: React.FC = () => {
     <>
       <header className="sticky top-0 z-40 w-full border-b border-line bg-bg">
         <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="min-w-0 pr-2 text-sm xl:text-base font-bold tracking-tight leading-tight text-foreground">
-            {heroContent.brandTitle}
+          <Link to="/" className="flex items-center space-x-3 group shrink-0">
+            <div className="flex flex-col justify-center">
+              <span className="text-sm sm:text-base font-bold tracking-tight text-foreground whitespace-nowrap">
+                {heroContent.brandTitle}
+              </span>
+              <span className="hidden xl:block text-xs text-muted-foreground whitespace-nowrap">
+                {heroContent.brandRole}
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}

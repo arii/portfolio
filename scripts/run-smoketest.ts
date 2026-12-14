@@ -104,8 +104,19 @@ async function checkPrerenderedSeo(page: Page) {
     '/research/boop-light-detector/', '/devai/hrm-architecture/']) {
     await page.goto(siteUrl(route), { waitUntil: 'domcontentloaded' });
     assert.equal(await page.getByRole('banner').getByRole('link', {
-      name: 'Ariel Anders — Roboticist & Robotics Consultant', exact: true,
+      name: /^Ariel Anders Portfolio(?: Roboticist & Senior Software Engineer)?$/,
     }).count(), 1, route);
+    const main = page.getByRole('main');
+    if (route === '/') {
+      assert.equal(await main.getByText('Roboticist & Senior Software Engineer', { exact: true }).count(), 1);
+      assert.equal(await main.getByText(/I’ve worked in robotics since 2010/).count(), 1);
+      assert.equal(await main.locator('a[href="https://cal.com/ariel-anders/20min"]').count(), 0);
+      assert.equal(await main.getByRole('link', { name: 'Book a call', exact: true }).count(), 0);
+    }
+    if (route === '/about/') {
+      assert.equal(await main.getByRole('link', { name: 'Explore robotics consulting', exact: true }).count(), 0);
+      assert.equal(await main.locator('a[href="/consulting/"]').count(), 0);
+    }
 
     const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
     assert.equal(scripts.length, 1, route);
@@ -148,8 +159,6 @@ async function checkPrerenderedSeo(page: Page) {
       assert.ok((await page.request.get(siteUrl(new URL(image!).pathname))).ok());
     }
     const destinations: Record<string, string> = {
-      '/': 'https://cal.com/ariel-anders/20min',
-      '/about/': '/consulting/',
       '/resume/': '/consulting/',
       '/research/boop-light-detector/': '/boop/',
       '/devai/hrm-architecture/': '/hrm-project-management/',
