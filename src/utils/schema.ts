@@ -542,7 +542,7 @@ export function getResumeCareerSchema() {
       subjectOf: PROJECT_WEBSITES,
       knowsAbout: AUTHOR_KNOWS_ABOUT,
       sameAs: AUTHOR_SAME_AS,
-      worksFor: workExperiences,
+      worksFor: workExperiences.map((exp) => exp.worksFor),
     },
   };
 }
