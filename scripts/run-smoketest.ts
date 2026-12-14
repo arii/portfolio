@@ -100,7 +100,7 @@ async function checkPrerenderedSeo(page: Page) {
     '/sf-promises/', '/caffeinated/', '/backup/app/',
   ];
   const mainRoutes = ['/', '/about/', '/resume/', '/devai/', '/research/', '/consulting/'];
-  for (const route of [...mainRoutes, '/devai/sf-promises/', '/devai/deployment-impact-analyzer/',
+  for (const route of [...mainRoutes, '/devai/sf-promises/', '/devai/backup/', '/devai/deployment-impact-analyzer/',
     '/research/boop-light-detector/', '/devai/hrm-architecture/']) {
     await page.goto(siteUrl(route), { waitUntil: 'domcontentloaded' });
     assert.equal(await page.getByRole('banner').getByRole('link', {
@@ -168,6 +168,13 @@ async function checkPrerenderedSeo(page: Page) {
       assert.ok((await page.title()).length <= 60);
       const description = await page.locator('meta[name="description"]').getAttribute('content');
       assert.ok(description && description.length <= 160);
+    }
+    if (route === '/devai/backup/') {
+      assert.equal(await main.getByRole('heading', { level: 1, name: /BackUp: Posture to Die For/ }).count(), 1);
+      assert.equal(await main.locator('iframe[src="https://www.youtube.com/embed/wo64y94Xm9k"]').count(), 1);
+      assert.ok(await main.locator('a[href="https://arii.github.io/backup/app/"]').count() >= 1);
+      assert.ok(await main.locator('a[href="https://github.com/arii/backup"]').count() >= 1);
+      assert.ok(await main.locator('a[href="https://devpost.com/software/backup-posture-to-die-for"]').count() >= 1);
     }
     if (route === '/devai/deployment-impact-analyzer/') {
       const image = await page.locator('meta[property="og:image"]').getAttribute('content');
