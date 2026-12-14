@@ -108,13 +108,16 @@ async function checkPrerenderedSeo(page: Page) {
     }).count(), 1, route);
     const main = page.getByRole('main');
     if (route === '/') {
-      assert.equal(await main.getByText('Roboticist & Senior Software Engineer', { exact: true }).count(), 1);
-      assert.equal(await main.getByText(/I’ve worked in robotics since 2010/).count(), 1);
+      assert.equal(await main.getByText('Ariel Anders Consulting', { exact: true }).count(), 1);
+      assert.equal(await main.getByText('I help teams build robotics systems, implement AI, teach technical topics, and explain complex engineering in writing.', { exact: true }).count(), 1);
+      assert.equal(await main.getByText(/have worked in robotics since 2010/).count(), 1);
       assert.equal(await main.locator('a[href="https://cal.com/ariel-anders/20min"]').count(), 0);
       assert.equal(await main.getByRole('link', { name: 'Book a call', exact: true }).count(), 0);
     }
-    if (route === '/about/') {
+    if (route === '/about/' || route === '/resume/') {
       assert.equal(await main.getByRole('link', { name: 'Explore robotics consulting', exact: true }).count(), 0);
+    }
+    if (route === '/about/') {
       assert.equal(await main.locator('a[href="/consulting/"]').count(), 0);
     }
 
@@ -159,7 +162,6 @@ async function checkPrerenderedSeo(page: Page) {
       assert.ok((await page.request.get(siteUrl(new URL(image!).pathname))).ok());
     }
     const destinations: Record<string, string> = {
-      '/resume/': '/consulting/',
       '/research/boop-light-detector/': '/boop/',
       '/devai/hrm-architecture/': '/hrm-project-management/',
     };

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { resumeData } from '@/data/resume';
 import { ResumeHeader } from '@/components/resume/ResumeHeader';
 import { ExperienceSection } from '@/components/resume/ExperienceSection';
@@ -67,7 +67,6 @@ const Resume: React.FC<ResumeProps> = ({ version = 'v2.1' }) => {
           onLayoutModeChange={setLayoutMode}
         />
 
-        <p className="print:hidden"><Link to="/consulting/" className="text-accent underline">Explore robotics consulting</Link></p>
       {layoutMode === 'full' ? (
         <div className="space-y-12 print:space-y-6">
           {/* Full-width Experience Section */}

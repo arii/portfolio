@@ -72,7 +72,7 @@ const Navigation: React.FC = () => {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-foreground md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-foreground md:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
           >
@@ -96,7 +96,7 @@ const Navigation: React.FC = () => {
                 <span className="text-sm font-bold text-text-main">Navigation</span>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-line text-text-body hover:text-text-main"
+                  className="flex h-11 w-11 items-center justify-center rounded-md border border-line text-text-body hover:text-text-main"
                   aria-label="Close menu"
                 >
                   <X className="h-5 w-5" />
