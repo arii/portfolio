@@ -21,7 +21,7 @@ const ResearchCard: React.FC<ResearchCardProps> = ({ post, onSelect, basePath })
   };
 
   return (
-    <article className="relative group flex flex-col justify-between rounded-xl border border-border bg-card hover:bg-muted/50 p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md overflow-hidden text-foreground">
+    <article className="editorial-panel relative group flex flex-col justify-between p-6 transition-colors hover:border-primary/50 overflow-hidden text-foreground">
       <div className="flex-grow flex flex-col justify-between">
         <div>
           {post.tags.length > 0 && (

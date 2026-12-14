@@ -121,7 +121,7 @@ const Consulting: React.FC = () => {
 
       {/* Hero */}
       <Box as="header" className="space-y-5 border-b border-line/20 pb-6 sm:pb-8">
-        <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-accent">
+        <p className="editorial-label">
           Ariel Anders Consulting
         </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-text-main leading-tight text-balance">
@@ -137,13 +137,7 @@ const Consulting: React.FC = () => {
       <Box as="section" aria-label="Credentials">
         <Grid as="ul" cols={1} sm={2} lg={4} gap={3}>
           {CONSULTING_CREDENTIALS.map((credential) => (
-            <Box
-              as="li"
-              key={credential}
-              px={4}
-              py={3}
-              className="rounded-xl border border-line/60 bg-surface/40"
-            >
+            <Box as="li" key={credential}>
               <Stack direction="row" align="center" className="gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
                 <span className="text-sm font-semibold text-text-main">{credential}</span>
@@ -168,7 +162,7 @@ const Consulting: React.FC = () => {
                 as="article"
                 key={service.id}
                 p={6}
-                className="bg-surface/60 border border-line rounded-2xl space-y-3 hover:border-accent/40 transition-colors"
+                className="editorial-panel space-y-3 hover:border-accent/40 transition-colors"
               >
                 <Stack direction="row" align="center" className="gap-3">
                   <Stack
@@ -202,7 +196,7 @@ const Consulting: React.FC = () => {
               as="article"
               key={format.id}
               p={6}
-              className="bg-surface-alt/40 border border-line/60 rounded-2xl space-y-3"
+              className="editorial-panel space-y-3"
             >
               <Stack
                 align="center"
@@ -233,7 +227,7 @@ const Consulting: React.FC = () => {
               as="article"
               key={item.id}
               p={6}
-              className="bg-surface/60 border border-line rounded-2xl space-y-3 hover:border-accent/40 transition-colors"
+              className="editorial-panel space-y-3 hover:border-accent/40 transition-colors"
             >
               <h3 className="text-base sm:text-lg font-bold text-text-main text-balance">{item.title}</h3>
               <p className="text-sm text-text-body leading-relaxed text-pretty">{item.description}</p>
@@ -276,7 +270,7 @@ const Consulting: React.FC = () => {
         as="section"
         id="contact"
         p={6}
-        className="bg-surface/60 border border-line rounded-3xl sm:p-10 text-center space-y-4"
+        className="editorial-panel sm:p-10 text-center space-y-4"
       >
         <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight text-balance">
           What are you working on?

@@ -56,7 +56,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       />
       <div className="space-y-6 sm:space-y-8">
       {/* Restructured to Balanced Vertical Layout with Optimized Spacing */}
-      <section className="bg-surface/60 border border-line rounded-2xl p-5 sm:p-8 shadow-xl backdrop-blur-sm space-y-5 sm:space-y-6">
+      <section className="editorial-panel p-5 sm:p-8 space-y-5 sm:space-y-6">
         {/* Top block: Bio and CTAs */}
         <div className="flex flex-col lg:flex-row lg:justify-between gap-5 sm:gap-6 lg:gap-8 pb-5 sm:pb-6 border-b border-line/80">
           <div className="space-y-3 flex-1">
@@ -126,10 +126,10 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         </div>
 
         {/* Bottom block: Engineering Philosophy Horizontal Text Blocks (Diminished card style to avoid confusion) */}
-        <div className="space-y-3 bg-surface-alt/40 p-4 rounded-xl border border-line/60">
+        <div className="editorial-panel space-y-3 p-4">
           <div className="flex items-center gap-2 pb-1">
             <Cpu className="w-5 h-5 text-accent" />
-            <h2 className="text-sm font-semibold text-accent">Engineering Philosophy</h2>
+            <h2 className="text-sm font-semibold text-text-main">Engineering Philosophy</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -152,7 +152,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       </section>
 
       {/* Bottom Feature Callouts Row - Quieter Flat Panel and Shrunken Padding */}
-      <section className="bg-surface/40 border border-line rounded-xl p-5 sm:p-6">
+      <section className="editorial-panel p-5 sm:p-6">
         <h2 className="sr-only">Core Capabilities</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {FEATURE_CALLOUTS.map((feature) => (

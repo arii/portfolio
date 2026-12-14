@@ -21,7 +21,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
 
   return (
     <article
-      className={`p-4 bg-surface/50 border border-line rounded-2xl transition-all space-y-2 relative group ${
+      className={`editorial-panel p-4 transition-all space-y-2 relative group${
         isClickable ? 'hover:border-accent cursor-pointer' : ''
       }`}
     >
@@ -37,7 +37,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
         </div>
       )}
       <div className="space-y-1">
-        <span className="pointer-events-none text-[11px] font-semibold text-accent block">
+        <span className="pointer-events-none editorial-label block">
           {tool.category}
         </span>
         <h3 className="font-bold text-text-main text-sm font-display group-hover:text-accent transition-colors text-balance">
@@ -73,7 +73,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
       </div>
 
       {tool.metrics && (
-        <div className="pointer-events-none text-[11px] font-semibold text-accent z-10 relative">
+        <div className="pointer-events-none editorial-label z-10 relative">
           {tool.metrics}
         </div>
       )}
@@ -89,17 +89,17 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
       {hasMediaActions && (
         <div className="pointer-events-none flex flex-wrap gap-1.5 pt-1 z-10 relative">
           {tool.pdfUrl && (
-            <a href={tool.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF Report for ${tool.title}`} className="pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs bg-accent/10 text-accent border border-accent/20 px-2 py-0.5 rounded font-medium">
+            <a href={tool.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF Report for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs font-medium">
               <FileText className="h-3 w-3" /> PDF Report
             </a>
           )}
           {tool.videoUrl && (
-            <a href={tool.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Video Demo for ${tool.title}`} className="pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs bg-accent/10 text-accent border border-accent/20 px-2 py-0.5 rounded font-medium">
+            <a href={tool.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Video Demo for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs font-medium">
               <Video className="h-3 w-3" /> Video Demo
             </a>
           )}
           {tool.playlistUrl && (
-            <a href={tool.playlistUrl} target="_blank" rel="noopener noreferrer" aria-label={`Playlist for ${tool.title}`} className="pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs bg-accent/10 text-accent border border-accent/20 px-2 py-0.5 rounded font-medium">
+            <a href={tool.playlistUrl} target="_blank" rel="noopener noreferrer" aria-label={`Playlist for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs font-medium">
               <ListVideo className="h-3 w-3" /> Playlist
             </a>
           )}
@@ -113,7 +113,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="pointer-events-auto inline-flex items-center gap-1 text-[10px] bg-accent/10 text-accent border border-accent/20 px-2 py-0.5 rounded font-medium hover:bg-accent/20 transition-colors cursor-pointer"
+              className="editorial-link pointer-events-auto inline-flex items-center gap-1 text-[10px] font-medium transition-colors cursor-pointer"
             >
               {link.type === 'video' ? <Video className="h-3 w-3" /> : link.type === 'pdf' ? <FileText className="h-3 w-3" /> : <ExternalLink className="h-3 w-3" />} {link.label}
             </a>

@@ -49,10 +49,10 @@ const Navigation: React.FC = () => {
                   key={link.name}
                   to={link.path}
                   aria-current={active ? currentState(link.path) : undefined}
-                  className={`flex items-center space-x-1.5 lg:space-x-2 rounded-md px-2.5 lg:px-3.5 xl:px-4 py-2 text-xs lg:text-sm font-medium transition-colors min-h-[44px] ${
+                  className={`flex items-center space-x-1.5 lg:space-x-2 px-2.5 lg:px-3.5 xl:px-4 py-2 text-xs lg:text-sm font-medium transition-colors min-h-[44px] ${
                     active
-                      ? 'bg-secondary text-foreground'
-                      : 'text-text-dim hover:bg-muted hover:text-foreground'
+                      ? 'text-text-main underline underline-offset-4'
+                      : 'text-text-dim hover:text-text-main'
                   }`}
                 >
                   {Icon && <Icon className="h-4 w-4 shrink-0" />}
@@ -113,10 +113,10 @@ const Navigation: React.FC = () => {
                       to={link.path}
                       aria-current={active ? currentState(link.path) : undefined}
                       onClick={() => setIsOpen(false)}
-                      className={`flex items-center space-x-3 rounded-lg px-4 py-3 text-base font-semibold min-h-[44px] transition-colors ${
+                      className={`flex items-center space-x-3 px-4 py-3 text-base font-semibold min-h-[44px] transition-colors ${
                         active
-                          ? 'bg-accent/15 text-accent border border-accent/30'
-                          : 'text-text-body hover:bg-surface hover:text-text-main'
+                          ? 'text-text-main underline underline-offset-4'
+                          : 'text-text-body hover:text-text-main'
                       }`}
                     >
                       {Icon && <Icon className="h-5 w-5" />}

@@ -96,7 +96,7 @@ const ConsultingPrototype: React.FC = () => {
       {/* Hero */}
       <Grid cols={1} lg={2} gap={8} className="items-center">
         <Stack direction="col" className="space-y-5">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-accent">
+          <p className="editorial-label">
             Ariel Anders Consulting
           </p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-text-main leading-tight text-balance">
@@ -113,14 +113,14 @@ const ConsultingPrototype: React.FC = () => {
             {CONSULTING_CREDENTIALS.map((credential) => (
               <li
                 key={credential}
-                className="rounded-full border border-line/60 bg-surface/40 px-3 py-1 text-xs font-semibold text-text-main"
+                className="editorial-label"
               >
                 {credential}
               </li>
             ))}
           </ul>
         </Stack>
-        <Box className="rounded-3xl overflow-hidden border border-line bg-surface/60">
+        <Box className="editorial-panel overflow-hidden">
           <SafeImage
             src="/assets/roboticist.jpg"
             webpSrc="/assets/roboticist.webp"
@@ -145,7 +145,7 @@ const ConsultingPrototype: React.FC = () => {
               as="article"
               key={service.id}
               p={6}
-              className="bg-surface/60 border border-line rounded-2xl space-y-3"
+              className="editorial-panel space-y-3"
             >
               <h3 className="text-base sm:text-lg font-bold text-text-main text-balance">{service.title}</h3>
               <p className="text-sm text-text-body leading-relaxed text-pretty">{service.description}</p>
@@ -165,7 +165,7 @@ const ConsultingPrototype: React.FC = () => {
               as="article"
               key={item.id}
               p={6}
-              className="bg-surface/60 border border-line rounded-2xl space-y-3 hover:border-accent/40 transition-colors"
+              className="editorial-panel space-y-3 hover:border-accent/40 transition-colors"
             >
               <h3 className="text-base sm:text-lg font-bold text-text-main text-balance">{item.title}</h3>
               <p className="text-sm text-text-body leading-relaxed text-pretty">{item.description}</p>
@@ -192,7 +192,7 @@ const ConsultingPrototype: React.FC = () => {
               as="li"
               key={step.title}
               p={6}
-              className="bg-surface-alt/40 border border-line/60 rounded-2xl space-y-3"
+              className="editorial-panel space-y-3"
             >
               <Stack
                 align="center"
@@ -214,7 +214,7 @@ const ConsultingPrototype: React.FC = () => {
         id="contact"
         aria-labelledby="contact-heading"
         p={6}
-        className="bg-surface/60 border border-line rounded-3xl sm:p-10 space-y-6"
+        className="editorial-panel sm:p-10 space-y-6"
       >
         <Stack direction="col" className="space-y-3">
           <h2 id="contact-heading" className="text-xl sm:text-2xl font-bold text-text-main tracking-tight text-balance">

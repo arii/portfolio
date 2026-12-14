@@ -17,7 +17,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
   };
 
   return (
-    <Box className="bg-surface rounded-3xl border border-line" p={6}>
+    <Box className="editorial-panel" p={6}>
       <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30 mb-6">
         Frequently Asked Questions
       </h2>
@@ -30,7 +30,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
           return (
             <Box
               key={index}
-              className="bg-surface-alt/40 border border-line/60 rounded-2xl hover:border-accent/40 transition-all overflow-hidden"
+              className="editorial-panel hover:border-accent/40 transition-all overflow-hidden"
             >
               <button
                 type="button"

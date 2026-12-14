@@ -329,7 +329,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
         <p className="mt-2 text-text-dim">The requested research paper could not be found.</p>
         <button
           onClick={onBack}
-          className="mt-6 inline-flex items-center space-x-2 rounded-xl bg-accent-sky hover:bg-accent-sky/90 text-bg px-4 py-2 text-sm font-semibold transition-colors min-h-[44px]"
+          className="editorial-link mt-6 inline-flex items-center space-x-2 text-sm font-semibold transition-colors min-h-[44px]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Research</span>
@@ -535,7 +535,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-accent/15 border border-accent/30 text-accent hover:bg-accent/25 px-4 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <Download className="h-4 w-4 text-accent" />
                 <span>Download PDF Report</span>
@@ -546,7 +546,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-surface border border-line text-text-dim hover:bg-surface-alt hover:text-text-main px-4 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <Video className="h-4 w-4 text-accent" />
                 <span>Watch Video Demo</span>
@@ -557,7 +557,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.playlistUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-surface border border-line text-text-dim hover:bg-surface-alt hover:text-text-main px-4 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <Play className="h-4 w-4 text-accent" />
                 <span>Watch Playlist</span>
@@ -568,7 +568,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-surface border border-line text-text-dim hover:bg-surface-alt hover:text-text-main px-4 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <GithubIcon className="h-4 w-4" />
                 <span>Source Repository</span>
@@ -579,7 +579,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-surface border border-line text-text-dim hover:bg-surface-alt hover:text-text-main px-4 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <ExternalLink className="h-4 w-4 text-accent" />
                 <span>{matchingTool.externalLinkDisplayLabel || 'External Link'}</span>
@@ -724,7 +724,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 bg-accent/15 border border-accent/30 text-accent hover:bg-accent/25 px-4 py-2 rounded-xl text-sm font-semibold transition-colors min-h-[44px] mt-2"
+                    className="editorial-link inline-flex items-center space-x-2 text-sm font-semibold transition-colors min-h-[44px] mt-2"
                     {...props}
                   >
                     {children}
