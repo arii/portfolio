@@ -114,7 +114,8 @@ async function checkPrerenderedSeo(page: Page) {
       const footer = page.getByRole('contentinfo');
       assert.equal(await footer.getByText('“Try to be a rainbow in someone’s cloud.” – Maya Angelou', { exact: true }).count(), 1);
       assert.equal(await footer.locator('a[href^="mailto:"], a[href="/consulting/"]').count(), 0);
-      assert.doesNotMatch(await footer.innerText(), /©|robotics & AI consulting/);
+      assert.equal(await footer.getByText(/^© \d{4} Ariel Anders, PhD$/).count(), 1);
+      assert.doesNotMatch(await footer.innerText(), /robotics & AI consulting/);
       for (const name of ['LinkedIn Profile', 'GitHub Profile', 'BoomTick Blog Profile']) {
         assert.equal(await footer.getByRole('link', { name }).count(), 1);
       }
