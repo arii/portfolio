@@ -111,6 +111,14 @@ async function checkPrerenderedSeo(page: Page) {
       assert.equal(await main.getByText('Ariel Anders Consulting', { exact: true }).count(), 1);
       assert.equal(await main.getByText('I help teams build robotics systems, implement AI, teach technical topics, and explain complex engineering in writing.', { exact: true }).count(), 1);
       assert.equal(await main.getByText(/have worked in robotics since 2010/).count(), 1);
+      const footer = page.getByRole('contentinfo');
+      assert.equal(await footer.getByText('“Try to be a rainbow in someone’s cloud.” – Maya Angelou', { exact: true }).count(), 1);
+      assert.equal(await footer.locator('a[href^="mailto:"], a[href="/consulting/"]').count(), 0);
+      assert.equal(await footer.getByText(/^© \d{4} Ariel Anders, PhD$/).count(), 1);
+      assert.doesNotMatch(await footer.innerText(), /robotics & AI consulting/);
+      for (const name of ['LinkedIn Profile', 'GitHub Profile', 'BoomTick Blog Profile']) {
+        assert.equal(await footer.getByRole('link', { name }).count(), 1);
+      }
       assert.equal(await main.locator('a[href="https://cal.com/ariel-anders/20min"]').count(), 0);
       assert.equal(await main.getByRole('link', { name: 'Book a call', exact: true }).count(), 0);
     }
