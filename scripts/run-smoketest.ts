@@ -97,7 +97,7 @@ async function checkPrerenderedSeo(page: Page) {
   }
   const projectPaths = [
     '/backup/', '/hrm/', '/boop/', '/SAD/', '/hrm-project-management/',
-    '/sf-promises/', '/feels/', '/caffeinated/', '/backup/app/',
+    '/sf-promises/', '/caffeinated/', '/backup/app/',
   ];
   const mainRoutes = ['/', '/about/', '/resume/', '/devai/', '/research/', '/consulting/'];
   for (const route of [...mainRoutes, '/devai/sf-promises/', '/devai/deployment-impact-analyzer/',
@@ -163,7 +163,7 @@ async function checkPrerenderedSeo(page: Page) {
     const entry = sitemap.split('<url>').find((part) => part.includes(`<loc>https://arii.github.io${path}</loc>`));
     assert.match(entry ?? '', /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   }
-  for (const path of ['/cone_detector/', '/nri/', '/previous_workouts/', '/Workout/', '/rj/', '/githubpage/', '/green_net/']) {
+  for (const path of ['/cone_detector/', '/nri/', '/previous_workouts/', '/Workout/', '/rj/', '/githubpage/', '/green_net/', '/feels/']) {
     assert.ok(!sitemap.includes(`<loc>https://arii.github.io${path}</loc>`), path);
   }
 
