@@ -31,13 +31,13 @@ export interface HeroContent {
 }
 
 export const heroContent: HeroContent = {
-  brandTitle: 'Ariel Anders — Roboticist & Robotics Consultant',
+  brandTitle: 'Ariel Anders Portfolio',
   brandRole: 'Roboticist & Senior Software Engineer',
   name: 'Ariel Anders, PhD',
-  title: 'Ariel Anders Consulting',
+  title: 'Roboticist & Senior Software Engineer',
   bioParagraphs: [
-    'I help teams build robotics systems, implement AI, teach technical topics, and explain complex engineering in writing.',
-    'Based in San Francisco, I have an MIT PhD and about 14 years of ROS and robotics experience, including work at Robust.AI and Waymo.',
+    'I’ve worked in robotics since 2010. I build reliable software for robotics and autonomous systems, from motion planning and localization to production infrastructure and AI-assisted development.',
+    'Available for senior/staff engineering leadership, technical audits, and advisory for teams shipping autonomous systems.',
   ],
 };
 

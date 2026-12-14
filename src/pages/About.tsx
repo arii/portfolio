@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { profileData } from '@/data/aboutData';
 import { CareerHighlightsSection, AtAGlanceSidebar } from '@/components/about/AboutSections';
 import { FAQSection } from '@/components/about/FAQSection';
@@ -30,7 +29,6 @@ const About: React.FC = () => {
         <p className="text-text-dim text-sm sm:text-base leading-relaxed">
           Robotics background, research history, and personal interests.
         </p>
-        <p className="print:hidden"><Link to="/consulting/" className="text-accent underline">Explore robotics consulting</Link></p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
