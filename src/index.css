@@ -43,3 +43,17 @@ body {
     text-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
   }
 }
+
+@layer components {
+  .editorial-panel {
+    @apply rounded-md border border-line bg-surface;
+  }
+
+  .editorial-label {
+    @apply text-xs font-semibold text-text-dim;
+  }
+
+  .editorial-link {
+    @apply text-text-main underline underline-offset-4;
+  }
+}

@@ -138,7 +138,7 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
             {DEVAI_SMALLER_TOOLS.map((tool) => (
               <article
                 key={tool.id}
-                className={`relative rounded-2xl border border-line bg-surface p-5 sm:p-6${
+                className={`editorial-panel relative p-5 sm:p-6${
                   tool.href ? ' group transition-all hover:border-accent hover:shadow-glow' : ''
                 }`}
               >

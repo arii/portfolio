@@ -122,6 +122,11 @@ async function checkPrerenderedSeo(page: Page) {
       assert.equal(await main.locator('a[href="https://cal.com/ariel-anders/20min"]').count(), 0);
       assert.equal(await main.getByRole('link', { name: 'Book a call', exact: true }).count(), 0);
     }
+    if (route === '/consulting/') {
+      const label = main.locator('.editorial-label');
+      assert.ok(await label.count() >= 1, route);
+      assert.equal(await label.first().evaluate(el => getComputedStyle(el).textTransform), 'none');
+    }
     if (route === '/about/' || route === '/resume/') {
       assert.equal(await main.getByRole('link', { name: 'Explore robotics consulting', exact: true }).count(), 0);
     }

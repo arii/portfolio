@@ -33,7 +33,7 @@ const About: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <section className="lg:col-span-8 space-y-8 sm:space-y-10">
-          <div className="space-y-6 bg-surface p-6 sm:p-8 rounded-3xl border border-line">
+          <div className="editorial-panel space-y-6 p-6 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30">
               Biography
             </h2>
@@ -68,7 +68,7 @@ const About: React.FC = () => {
         </section>
 
         <aside className="lg:col-span-4 space-y-6 sm:space-y-8">
-          <div className="relative group mx-auto lg:mx-0 max-w-sm rounded-3xl overflow-hidden border border-line bg-surface transition-all duration-300">
+          <div className="editorial-panel relative group mx-auto lg:mx-0 max-w-sm overflow-hidden transition-all duration-300">
             <div className="aspect-[4/3] sm:aspect-square max-h-72 sm:max-h-none w-full overflow-hidden">
               <SafeImage
                 src="/assets/roboticist.jpg"
@@ -86,7 +86,7 @@ const About: React.FC = () => {
 
           <AtAGlanceSidebar details={profileData.details} />
 
-          <div className="border border-line bg-surface p-6 rounded-3xl space-y-4">
+          <div className="editorial-panel p-6 space-y-4">
             <h3 className="text-sm font-semibold text-text-main flex items-center space-x-1.5 font-sans">
               <span>Connect</span>
             </h3>
@@ -99,7 +99,7 @@ const About: React.FC = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center space-x-3 text-text-dim hover:text-text-main border border-line bg-surface-alt hover:bg-line p-3.5 rounded-2xl transition-all min-h-[44px]"
+                    className="editorial-link flex items-center space-x-3 transition-all min-h-[44px]"
                   >
                     <Icon className="h-4 w-4 text-accent shrink-0" />
                     <span className="text-sm font-bold">{social.label}</span>

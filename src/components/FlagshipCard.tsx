@@ -42,7 +42,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
 
   return (
     <article
-      className="relative group rounded-3xl border border-line bg-surface p-0 flex flex-col justify-between overflow-hidden transition-all hover:border-accent hover:shadow-glow focus-within:ring-2 focus-within:ring-accent"
+      className="editorial-panel relative group p-0 flex flex-col justify-between overflow-hidden transition-all hover:border-accent hover:shadow-glow focus-within:ring-2 focus-within:ring-accent"
     >
       {tool.customPreview ? (
         <div className="p-6 bg-bg border-b border-line aspect-[16/10] max-h-48 sm:max-h-64 flex flex-col justify-center space-y-2">
@@ -83,7 +83,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
       <div className="p-5 sm:p-6 flex-grow flex flex-col justify-between space-y-4">
         <div className="space-y-2.5">
           <div>
-            <span className="text-xs text-accent font-semibold block font-sans">{tool.category}</span>
+            <span className="editorial-label block">{tool.category}</span>
             <h3 className="text-xl font-bold text-text-main mt-1 font-display group-hover:text-accent transition-colors text-balance">
               {preferDeepDive ? (
                 <a
@@ -161,7 +161,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                     onNavigate(targetSlug);
                   }
                 }}
-                className="inline-flex items-center space-x-1.5 bg-accent/10 border border-accent/20 px-3.5 py-2 rounded-xl text-xs font-semibold text-accent hover:bg-accent/20 transition-colors min-h-[44px] cursor-pointer no-underline"
+                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px] cursor-pointer"
               >
                 <span>Deep-Dive</span><ArrowRight className="h-3.5 w-3.5" />
               </a>
@@ -173,7 +173,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Watch Video for ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center space-x-1.5 bg-surface border border-line px-3.5 py-2 rounded-xl text-xs font-semibold text-text-dim hover:bg-surface-alt hover:text-text-main transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <Video className="h-3.5 w-3.5 text-accent" /><span>Watch Video</span>
               </a>
@@ -185,11 +185,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`${tool.externalLinkDisplayLabel || 'Open Link'}: ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className={`inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[44px] ${
-                  tool.canonicalPath
-                    ? 'bg-surface border border-line text-text-dim hover:bg-surface-alt hover:text-text-main'
-                    : 'bg-accent/10 border border-accent/20 text-accent hover:bg-accent/20'
-                }`}
+                className="inline-flex items-center space-x-1.5 editorial-link text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <span>{tool.externalLinkDisplayLabel || 'Open Link'}</span><ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -201,7 +197,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Watch Playlist for ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center space-x-1.5 bg-surface border border-line px-3.5 py-2 rounded-xl text-xs font-semibold text-text-dim hover:bg-surface-alt hover:text-text-main transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <Play className="h-3.5 w-3.5 text-accent" />
                 <span>Watch Playlist</span>
@@ -214,7 +210,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Source Repo for ${tool.title} on GitHub`}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center space-x-1.5 bg-surface border border-line px-3.5 py-2 rounded-xl text-xs font-semibold text-text-dim hover:bg-surface-alt hover:text-text-main transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <span>Source Repo</span><GithubIcon className="h-3.5 w-3.5" />
               </a>

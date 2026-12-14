@@ -39,7 +39,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
 
   return (
     <article
-      className="relative group rounded-3xl border border-line bg-surface p-0 flex flex-col overflow-hidden transition-all hover:border-accent hover:shadow-glow focus-within:ring-2 focus-within:ring-accent"
+      className="editorial-panel relative group p-0 flex flex-col overflow-hidden transition-all hover:border-accent hover:shadow-glow focus-within:ring-2 focus-within:ring-accent"
     >
       {imageSrc && (
         <div className="pointer-events-none relative block w-full aspect-[16/10] overflow-hidden bg-bg border-b border-line">
@@ -84,7 +84,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
               e.stopPropagation();
               handleInternalClick(e);
             }}
-            className="relative z-20 mt-auto inline-flex items-center space-x-1.5 self-start bg-accent/10 border border-accent/20 px-3.5 py-2 rounded-xl text-xs font-semibold text-accent hover:bg-accent/20 transition-colors min-h-[44px] cursor-pointer no-underline"
+            className="editorial-link relative z-20 mt-auto inline-flex items-center space-x-1.5 self-start text-xs font-semibold transition-colors min-h-[44px] cursor-pointer"
           >
             <span>Read the Deep-Dive</span><ArrowRight className="h-3.5 w-3.5" />
           </a>
@@ -97,7 +97,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`${tool.externalLinkDisplayLabel || 'Historical Demo'}: ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center space-x-1.5 bg-accent/10 border border-accent/20 px-3.5 py-2 rounded-xl text-xs font-semibold text-accent hover:bg-accent/20 transition-colors min-h-[44px] no-underline"
+                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px]"
               >
                 <span>{tool.externalLinkDisplayLabel || 'Historical Demo'}</span><ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -109,7 +109,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Source Repo for ${tool.title} on GitHub`}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center space-x-1.5 bg-surface border border-line px-3.5 py-2 rounded-xl text-xs font-semibold text-text-dim hover:bg-surface-alt hover:text-text-main transition-colors min-h-[44px] no-underline"
+                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px] "
               >
                 <span>Source Repo</span><GithubIcon className="h-3.5 w-3.5" />
               </a>
