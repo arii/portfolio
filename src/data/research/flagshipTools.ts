@@ -99,6 +99,8 @@ export const flagshipTools: ResearchTool[] = [
     category: 'DEVAI TOOLKIT',
     status: 'Live',
     tags: ['TypeScript', 'MediaPipe', 'On-device AI'],
+    canonicalPath: '/devai/backup/',
+    videoUrl: 'https://youtu.be/wo64y94Xm9k',
     externalUrl: 'https://arii.github.io/backup/app/',
     externalLinkDisplayLabel: 'Open BackUp',
     sourceUrl: 'https://github.com/arii/backup',

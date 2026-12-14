@@ -49,7 +49,7 @@ async function assertBackup(page: Page) {
   const card = grid.locator('article').filter({ hasText: 'BackUp' });
   assert.equal(await card.count(), 1);
   assert.equal(await card.getByRole('link', { name: 'Open the live BackUp page' }).getAttribute('href'), 'https://arii.github.io/backup/app/');
-  assert.equal(await card.getByRole('link', { name: 'Source Repo for BackUp on GitHub' }).getAttribute('href'), 'https://github.com/arii/backup');
+  assert.equal(await card.getByRole('link', { name: 'Read the Deep-Dive' }).getAttribute('href'), '/devai/backup/');
   assert.equal(await page.locator('#smaller-tools').getByText('BackUp', { exact: true }).count(), 0);
   const image = card.getByRole('img', { name: /BackUp desktop posture coach/ });
   await image.scrollIntoViewIfNeeded();
