@@ -108,8 +108,9 @@ async function checkPrerenderedSeo(page: Page) {
     }).count(), 1, route);
     const main = page.getByRole('main');
     if (route === '/') {
-      assert.equal(await main.getByText('Ariel Anders Consulting', { exact: true }).count(), 1);
-      assert.equal(await main.getByText('I help teams build robotics systems, implement AI, teach technical topics, and explain complex engineering in writing.', { exact: true }).count(), 1);
+      assert.equal(await main.getByText('Roboticist & Senior Software Engineer', { exact: true }).count(), 1);
+      assert.equal(await main.getByText('I build reliable software for robotics and autonomous systems, from motion planning and localization to production infrastructure and AI-assisted development.', { exact: true }).count(), 1);
+      assert.equal(await main.getByText('Available for senior/staff engineering leadership, technical audits, and advisory for teams shipping autonomous systems.', { exact: true }).count(), 1);
       assert.equal(await main.getByText(/have worked in robotics since 2010/).count(), 1);
       const footer = page.getByRole('contentinfo');
       assert.equal(await footer.getByText('“Try to be a rainbow in someone’s cloud.” – Maya Angelou', { exact: true }).count(), 1);
