@@ -117,7 +117,7 @@ export const CONSULTING_FAQS: ConsultingFaq[] = [
   {
     question: 'What kinds of robotics work do you take on?',
     answer:
-      'Navigation, localization, motion planning, and decision-making for mobile robots and autonomous vehicles, plus AI-assisted engineering infrastructure (agentic CI/CD, automated code review) for robotics teams. If your robot works in the lab but not in the building, that is my specialty.',
+      'Navigation, localization, motion planning, and decision-making for mobile robots and autonomous vehicles, plus AI-assisted engineering infrastructure (agentic CI/CD, automated code review) for robotics teams.',
   },
   {
     question: 'How much does a robotics consultant cost?',
