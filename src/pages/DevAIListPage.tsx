@@ -64,7 +64,10 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
   }, [posts]);
 
   const devAiSchemas = useMemo(() => {
-    const softwareSchemas = flagshipTools.map((tool) =>
+    // Theses are claimed by /research schemas (RESEARCH_THESIS); /devai must
+    // not emit a second Software entity for the same work (#526 D3).
+    const devAiTools = flagshipTools.filter((t) => t.id !== 'phd-thesis' && t.id !== 'masters-thesis');
+    const softwareSchemas = devAiTools.map((tool) =>
       getSoftwareSchema({
         name: tool.title,
         description: tool.description,
