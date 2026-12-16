@@ -32,42 +32,10 @@ const About: React.FC = () => {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        <section className="lg:col-span-8 space-y-8 sm:space-y-10">
-          <div className="editorial-panel space-y-6 p-6 sm:p-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30">
-              Biography
-            </h2>
-            <div className="space-y-4 text-text-body leading-relaxed text-sm sm:text-base">
-              {profileData.bio.slice(0, -1).map((para, index) => (
-                <p key={index}>{para}</p>
-              ))}
-            </div>
-
-            <div className="mt-6 p-5 rounded-xl bg-surface-alt/50 border border-border/50">
-              <h3 className="text-sm font-semibold text-text-main mb-3">🎨 Beyond the Code</h3>
-              <div className="text-sm text-text-body leading-relaxed">
-                {profileData.bio[profileData.bio.length - 1]}
-              </div>
-            </div>
-          </div>
-
-          <div className="border border-accent/20 bg-accent/5 rounded-3xl p-6 sm:p-8 space-y-3">
-            <span className="text-sm font-semibold text-text-main flex items-center space-x-1.5">
-              <span className="h-2 w-2 rounded-md bg-accent"></span>
-              <span>Current Availability</span>
-            </span>
-            <p className="text-sm text-text-body leading-relaxed">
-              {profileData.availability}
-            </p>
-          </div>
-
-          <CareerHighlightsSection highlights={profileData.highlights} />
-
-          {/* FAQ Section for Rich Search Snippets */}
-          <FAQSection faqs={profileData.faqs} />
-        </section>
-
-        <aside className="lg:col-span-4 space-y-6 sm:space-y-8">
+        {/* Sidebar first in DOM so mobile reads photo, At a Glance and
+            Connect directly below the header; explicit lg placement keeps
+            the desktop two-column layout unchanged. */}
+        <aside className="lg:col-span-4 lg:col-start-9 lg:row-start-1 space-y-6 sm:space-y-8">
           <div className="editorial-panel relative group mx-auto lg:mx-0 max-w-sm overflow-hidden transition-all duration-300">
             <div className="aspect-[4/3] sm:aspect-square max-h-72 sm:max-h-none w-full overflow-hidden">
               <SafeImage
@@ -109,6 +77,41 @@ const About: React.FC = () => {
             </div>
           </div>
         </aside>
+
+        <section className="lg:col-span-8 lg:col-start-1 lg:row-start-1 space-y-8 sm:space-y-10">
+          <div className="editorial-panel space-y-6 p-6 sm:p-8">
+            <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30">
+              Biography
+            </h2>
+            <div className="space-y-4 text-text-body leading-relaxed text-sm sm:text-base">
+              {profileData.bio.slice(0, -1).map((para, index) => (
+                <p key={index}>{para}</p>
+              ))}
+            </div>
+
+            <div className="mt-6 p-5 rounded-xl bg-surface-alt/50 border border-border/50">
+              <h3 className="text-sm font-semibold text-text-main mb-3">🎨 Beyond the Code</h3>
+              <div className="text-sm text-text-body leading-relaxed">
+                {profileData.bio[profileData.bio.length - 1]}
+              </div>
+            </div>
+          </div>
+
+          <div className="border border-accent/20 bg-accent/5 rounded-3xl p-6 sm:p-8 space-y-3">
+            <span className="text-sm font-semibold text-text-main flex items-center space-x-1.5">
+              <span className="h-2 w-2 rounded-md bg-accent"></span>
+              <span>Current Availability</span>
+            </span>
+            <p className="text-sm text-text-body leading-relaxed">
+              {profileData.availability}
+            </p>
+          </div>
+
+          <CareerHighlightsSection highlights={profileData.highlights} />
+
+          {/* FAQ Section for Rich Search Snippets */}
+          <FAQSection faqs={profileData.faqs} />
+        </section>
       </div>
       </div>
     </>
