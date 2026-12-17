@@ -125,7 +125,7 @@ const Consulting: React.FC = () => {
           Ariel Anders Consulting
         </p>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-text-main leading-tight text-balance">
-          Robotics, AI Implementation, Teaching &amp; Technical Writing
+          Robotics autonomy audits and advisory
         </h1>
         <p className="text-text-body text-base sm:text-lg leading-relaxed max-w-3xl text-pretty">
           {CONSULTING_INTRO}
