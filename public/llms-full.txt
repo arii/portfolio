@@ -8,7 +8,7 @@
 
 # Ariel Anders, PhD — AI & Robotics Engineering Portfolio
 
-> Ariel Anders, PhD (MIT CSAIL) is a Senior Roboticist, AI Consulting Engineer, and Senior Software Engineer based in San Francisco, CA, specializing in Agentic DevAI infrastructure, stateful LLM orchestration, ROS 2, conformant belief-state robot manipulation, and autonomous systems.
+> Ariel Anders, PhD (MIT CSAIL) is a Roboticist & AI Engineer based in San Francisco, CA, specializing in Agentic DevAI infrastructure, stateful LLM orchestration, ROS 2, conformant belief-state robot manipulation, and autonomous systems.
 
 ## Core Pages
 
