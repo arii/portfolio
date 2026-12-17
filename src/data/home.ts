@@ -32,9 +32,9 @@ export interface HeroContent {
 
 export const heroContent: HeroContent = {
   brandTitle: 'Ariel Anders Portfolio',
-  brandRole: 'Roboticist & Senior Software Engineer',
+  brandRole: 'Roboticist & AI Engineer',
   name: 'Ariel Anders, PhD',
-  title: 'Roboticist & Senior Software Engineer',
+  title: 'Roboticist & AI Engineer',
   bioParagraphs: [
     'I build reliable software for robotics and autonomous systems, from motion planning and localization to production infrastructure and AI-assisted development.',
     'Available for senior/staff engineering leadership, technical audits, and advisory for teams shipping autonomous systems.',

@@ -408,7 +408,7 @@ export function getResumeCareerSchema() {
   const occupation = {
     '@type': 'Occupation',
     '@id': `${fullUrl}#occupation`,
-    name: 'Senior Software Engineer & Roboticist',
+    name: 'Roboticist & AI Engineer',
     occupationLocation: {
       '@type': 'City',
       name: 'San Francisco',
@@ -433,7 +433,7 @@ export function getResumeCareerSchema() {
   const workExperiences = [
     {
       '@type': 'OrganizationRole',
-      roleName: 'Principal Roboticist & AI Architect',
+      roleName: 'Roboticist & AI Engineer',
       worksFor: {
         '@type': 'Organization',
         name: 'Ariel Anders Consulting',

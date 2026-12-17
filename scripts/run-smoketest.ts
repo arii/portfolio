@@ -104,11 +104,11 @@ async function checkPrerenderedSeo(page: Page) {
     '/research/boop-light-detector/', '/devai/hrm-architecture/']) {
     await page.goto(siteUrl(route), { waitUntil: 'domcontentloaded' });
     assert.equal(await page.getByRole('banner').getByRole('link', {
-      name: /^Ariel Anders Portfolio(?: Roboticist & Senior Software Engineer)?$/,
+      name: /^Ariel Anders Portfolio(?: Roboticist & AI Engineer)?$/,
     }).count(), 1, route);
     const main = page.getByRole('main');
     if (route === '/') {
-      assert.equal(await main.getByText('Roboticist & Senior Software Engineer', { exact: true }).count(), 1);
+      assert.equal(await main.getByText('Roboticist & AI Engineer', { exact: true }).count(), 1);
       assert.equal(await main.getByText('I build reliable software for robotics and autonomous systems, from motion planning and localization to production infrastructure and AI-assisted development.', { exact: true }).count(), 1);
       assert.equal(await main.getByText('Available for senior/staff engineering leadership, technical audits, and advisory for teams shipping autonomous systems.', { exact: true }).count(), 1);
       assert.equal(await main.getByText(/have worked in robotics since 2010/).count(), 1);
