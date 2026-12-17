@@ -22,7 +22,7 @@ export const ResumeHeader: React.FC<ResumeHeaderProps> = ({
             <span className="hidden print:inline text-black">Ariel Anders, PhD</span>
           </h1>
           <p className="text-text-dim text-sm sm:text-base leading-relaxed print:text-black">
-            Roboticist &amp; Senior Software Engineer &middot; Professional experience, technical skills, and education.
+            Roboticist &amp; AI Engineer &middot; Professional experience, technical skills, and education.
           </p>
         </Stack>
 
