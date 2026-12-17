@@ -29,10 +29,10 @@ export interface ProfileData {
 
 export const profileData: ProfileData = {
   name: "Ariel Anders, PhD",
-  role: "Roboticist & Senior Software Engineer",
+  role: "Roboticist & AI Engineer",
   bio: [
     React.createElement('span', null,
-      "I am an MIT CSAIL roboticist ",
+      "I'm a roboticist trained at MIT CSAIL (PhD 2019) ",
       React.createElement('strong', { className: 'font-bold text-text-main' }, "building reliable autonomous systems"),
       ". My research: learning physics-based models for planning under uncertainty. I bring deep experience across research and industry, from ",
       React.createElement('strong', { className: 'font-bold text-text-main' }, "robot manipulation to social navigation"),
