@@ -2,7 +2,7 @@ import { ResumeExperience } from './types';
 
 export const experienceData: ResumeExperience[] = [
   {
-    title: "Principal Roboticist & AI Architect",
+    title: "Roboticist & AI Engineer",
     company: "Ariel Anders Consulting",
     period: "Present",
     link: "https://arii.github.io/consulting/",
