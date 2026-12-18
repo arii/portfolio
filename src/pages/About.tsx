@@ -32,10 +32,10 @@ const About: React.FC = () => {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        {/* Sidebar first in DOM so mobile reads photo, At a Glance and
-            Connect directly below the header; explicit lg placement keeps
+        {/* Bio section first on mobile via order, ahead of the sidebar;
+            explicit lg placement keeps
             the desktop two-column layout unchanged. */}
-        <aside className="lg:col-span-4 lg:col-start-9 lg:row-start-1 space-y-6 sm:space-y-8">
+        <aside className="order-2 lg:order-none lg:col-span-4 lg:col-start-9 lg:row-start-1 space-y-6 sm:space-y-8">
           <div className="editorial-panel relative group mx-auto lg:mx-0 max-w-sm overflow-hidden transition-all duration-300">
             <div className="aspect-[4/3] sm:aspect-square max-h-72 sm:max-h-none w-full overflow-hidden">
               <SafeImage
@@ -78,7 +78,7 @@ const About: React.FC = () => {
           </div>
         </aside>
 
-        <section className="lg:col-span-8 lg:col-start-1 lg:row-start-1 space-y-8 sm:space-y-10">
+        <section className="order-1 lg:order-none lg:col-span-8 lg:col-start-1 lg:row-start-1 space-y-8 sm:space-y-10">
           <div className="editorial-panel space-y-6 p-6 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30">
               Biography

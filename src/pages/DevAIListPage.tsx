@@ -160,6 +160,7 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
                   )}
                   :
                 </h3>
+                <p className="mt-1 text-sm text-text-dim">{tool.status}</p>
                 <p className="mt-2 text-sm leading-relaxed text-text-body">{tool.description}</p>
               </article>
             ))}
