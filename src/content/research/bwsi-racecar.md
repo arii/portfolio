@@ -1,6 +1,6 @@
 ---
 title: "BeaverWorks Summer Institute (RACECAR)"
-date: "2018-07-01"
+date: "2017-07-01"
 readTime: 6
 tags:
   - Robotics & Autonomy
