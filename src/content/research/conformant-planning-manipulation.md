@@ -1,6 +1,6 @@
 ---
 title: "Conformant Robot Planning"
-date: "2021-05-20"
+date: "2019-05-20"
 readTime: 12
 tags:
   - Robotics
