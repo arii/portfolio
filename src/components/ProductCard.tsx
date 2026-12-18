@@ -74,6 +74,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
           )}
         </h3>
 
+        {tool.status && (
+          <p className="text-sm text-text-dim">{tool.status}</p>
+        )}
         <p className="text-sm text-text-dim leading-relaxed text-pretty">{tool.shortDescription || tool.description}</p>
 
         {tool.canonicalPath ? (
