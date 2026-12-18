@@ -11,8 +11,22 @@ const Layout: React.FC<LayoutProps> = ({ className }) => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const id = hash.replace('#', '');
+    if (!hash) {
+      try {
+        if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+          window.scrollTo(0, 0);
+        }
+      } catch {
+        // Ignore jsdom scrollNotImplemented warnings
+      }
+      return;
+    }
+
+    const id = hash.replace('#', '');
+    let attempts = 0;
+    let timer: number | undefined;
+
+    const scrollToHash = () => {
       const element = document.getElementById(id);
       if (element) {
         if (typeof element.scrollIntoView === 'function') {
@@ -20,14 +34,16 @@ const Layout: React.FC<LayoutProps> = ({ className }) => {
         }
         return;
       }
-    }
-    try {
-      if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
-        window.scrollTo(0, 0);
+      // Lazy-loaded routes may not have rendered the target yet; retry
+      // briefly instead of falling back to the top of the page.
+      attempts += 1;
+      if (attempts < 20) {
+        timer = window.setTimeout(scrollToHash, 50);
       }
-    } catch {
-      // Ignore jsdom scrollNotImplemented warnings
-    }
+    };
+
+    scrollToHash();
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
 
   return (
