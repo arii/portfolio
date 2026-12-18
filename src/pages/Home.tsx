@@ -156,13 +156,13 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         <h2 className="sr-only">Core Capabilities</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {FEATURE_CALLOUTS.map((feature) => (
-            <div key={feature.id} className="flex gap-3.5 items-start">
+            <Link key={feature.id} to={feature.href} className="group flex gap-3.5 items-start rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               {getCalloutIcon(feature.iconName)}
               <div className="space-y-1">
-                <h3 className="text-sm sm:text-base font-bold text-text-main text-balance">{feature.title}</h3>
+                <h3 className="text-sm sm:text-base font-bold text-text-main text-balance group-hover:underline underline-offset-4">{feature.title}</h3>
                 <p className="text-xs sm:text-sm text-text-dim leading-relaxed text-pretty">{feature.description}</p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
