@@ -270,7 +270,7 @@ const Consulting: React.FC = () => {
         as="section"
         id="contact"
         p={6}
-        className="editorial-panel sm:p-10 text-center space-y-4"
+        className="editorial-panel scroll-mt-24 sm:p-10 text-center space-y-4"
       >
         <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight text-balance">
           What are you working on?
