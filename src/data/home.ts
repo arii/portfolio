@@ -20,6 +20,7 @@ export interface FeatureCallout {
   title: string;
   description: string;
   iconName: 'compass' | 'workflow' | 'server' | 'laptop' | 'cloud';
+  href: string;
 }
 
 export interface HeroContent {
@@ -63,23 +64,27 @@ export const FEATURE_CALLOUTS: FeatureCallout[] = [
     title: 'Motion Planning & Autonomy',
     description: 'For robots that work in the real world',
     iconName: 'compass',
+    href: '/research/',
   },
   {
     id: 'devai-workflows',
     title: 'Agentic DevAI',
     description: 'AI agents and developer tooling that survive contact with production',
     iconName: 'workflow',
+    href: '/devai/',
   },
   {
     id: 'production-systems',
     title: 'Production Software',
     description: 'Production Python, C++, and ROS 2 for real-time onboard autonomy',
     iconName: 'laptop',
+    href: '/consulting/',
   },
   {
     id: 'deployment-edge',
     title: 'Deployment & Edge Infrastructure',
     description: 'Docker, CI/CD, cloud, and getting robots deployed',
     iconName: 'cloud',
+    href: '/devai/',
   },
 ];
