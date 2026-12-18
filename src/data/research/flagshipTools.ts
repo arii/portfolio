@@ -46,7 +46,7 @@ export const flagshipTools: ResearchTool[] = [
     description: 'Full-stack West Coast Swing event navigation platform featuring automated WSDC event scraping, ETL pipelines, vector-indexed RAG content retrieval, and integrated merchandising automation.',
     shortDescription: 'Full-stack swing-event platform with automated WSDC scraping, ETL, and RAG retrieval.',
     category: 'Full-Stack & RAG Platform',
-    status: 'Live',
+    status: 'Retired',
     tags: ['Next.js', 'RAG', 'ETL', 'Vector DB', 'WSDC', 'Automation'],
     canonicalPath: '/devai/ai-experiments/',
     image: '/assets/research/ai-experiments/wcs-scraper.webp',
