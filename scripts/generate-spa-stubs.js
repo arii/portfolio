@@ -9,7 +9,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const DIST_DIR = path.resolve(__dirname, '../dist');
-const CONTENT_DIR = path.resolve(__dirname, '../src/content/research');
+const CONTENT_SOURCES = [
+  { dir: path.resolve(__dirname, '../src/content/research'), section: null },
+  { dir: path.resolve(__dirname, '../src/content/devai'), section: 'devai' },
+];
 
 const SITE_URL = 'https://arii.github.io';
 export const LEGACY_REDIRECTS = [
@@ -166,18 +169,18 @@ export async function generateSpaStubs() {
   const devaiSlugs = [];
   const researchSlugs = [];
 
-  // 3. Article routes from src/content/research/
-  if (fs.existsSync(CONTENT_DIR)) {
-    const files = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'));
+  // 3. Article routes from content directories.
+  for (const { dir, section } of CONTENT_SOURCES) {
+    if (!fs.existsSync(dir)) continue;
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
 
     for (const file of files) {
       const slug = file.replace('.md', '');
-      const filePath = path.join(CONTENT_DIR, file);
+      const filePath = path.join(dir, file);
       const content = fs.readFileSync(filePath, 'utf-8');
       const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(content)?.[1];
       const { category = 'DevAI' } = frontmatter ? (parse(frontmatter) ?? {}) : {};
-      const isRobotics = getPrimarySection({ slug, category }) === 'research';
-      const primarySection = isRobotics ? 'research' : 'devai';
+      const primarySection = section ?? getPrimarySection({ slug, category });
 
       canonicalRoutes.push(`${primarySection}/${slug}`);
       if (primarySection === 'devai') {

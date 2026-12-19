@@ -71,11 +71,18 @@ export async function assertRouteContent(page: Page, canonicalPath: string): Pro
   );
 }
 
+const contentSources = () => [
+  { dir: path.join(process.cwd(), 'src/content/research'), section: null as null | 'devai' },
+  { dir: path.join(process.cwd(), 'src/content/devai'), section: 'devai' as const },
+];
+
 export function canonicalArticleUrl(file: string): string {
   const slug = path.basename(file, '.md');
   const frontmatter = /^---\r?\n([\s\S]+?)\r?\n---/.exec(fs.readFileSync(file, 'utf8'))?.[1];
   const data = frontmatter ? parse(frontmatter) : {};
-  return `/${getPrimarySection({ slug, category: String(data?.category ?? '') })}/${slug}/`;
+  const source = contentSources().find(({ dir }) => path.dirname(file) === dir);
+  const section = source?.section ?? getPrimarySection({ slug, category: String(data?.category ?? '') });
+  return `/${section}/${slug}/`;
 }
 
 const PORT = 4175;
@@ -373,13 +380,14 @@ async function main() {
       '/', '/devai/', '/research/', '/resume/', '/about/', '/consulting/'
     ].map(siteUrl);
 
-    // Find all markdown content files to queue individual detail pages
-    const contentDir = path.join(process.cwd(), 'src/content/research');
-    if (fs.existsSync(contentDir)) {
-      const mdFiles = fs.readdirSync(contentDir).filter(file => file.endsWith('.md'));
-      const slugs = mdFiles.map(file => file.replace('.md', ''));
-      for (const slug of slugs) {
-        queue.push(siteUrl(canonicalArticleUrl(path.join(contentDir, `${slug}.md`))));
+    // Find all markdown content files to queue individual detail pages.
+    const articleFiles = new Map<string, string>();
+    for (const { dir } of contentSources()) {
+      if (!fs.existsSync(dir)) continue;
+      for (const file of fs.readdirSync(dir).filter(file => file.endsWith('.md'))) {
+        const filePath = path.join(dir, file);
+        articleFiles.set(file.replace('.md', ''), filePath);
+        queue.push(siteUrl(canonicalArticleUrl(filePath)));
       }
     }
 
@@ -410,7 +418,7 @@ async function main() {
 
       const route = '/' + new URL(currentUrl).pathname.slice(BASE_PATH.length);
       const article = /^\/(devai|research)\/([^/]+)\/?$/.exec(route);
-      const file = article ? path.join(contentDir, `${article[2]}.md`) : null;
+      const file = article ? articleFiles.get(article[2]) : null;
       const expected = file && fs.existsSync(file) ? canonicalArticleUrl(file) : route;
       try {
         await assertRouteContent(page, expected === '/portfolio' ? '/devai' : expected);

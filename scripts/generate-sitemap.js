@@ -11,7 +11,10 @@ const __dirname = path.dirname(__filename);
 
 const SITE_URL = 'https://arii.github.io';
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
-const CONTENT_DIR = path.resolve(__dirname, '../src/content/research');
+const CONTENT_SOURCES = [
+  { dir: path.resolve(__dirname, '../src/content/research'), section: null },
+  { dir: path.resolve(__dirname, '../src/content/devai'), section: 'devai' },
+];
 function getLastMod(files, fallbackDate) {
   const gitDate = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], {
     encoding: 'utf-8',
@@ -93,18 +96,18 @@ export function generateSitemap() {
     entries.push({ url: SITE_URL + route, lastmod, images: [] });
   }
 
-  // Articles from src/content/research/
-  if (fs.existsSync(CONTENT_DIR)) {
-    const files = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'));
+  // Articles from content directories.
+  for (const { dir, section } of CONTENT_SOURCES) {
+    if (!fs.existsSync(dir)) continue;
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
 
     for (const file of files) {
       const slug = file.replace('.md', '');
-      const filePath = path.join(CONTENT_DIR, file);
+      const filePath = path.join(dir, file);
       const content = fs.readFileSync(filePath, 'utf-8');
       const { date, category = 'DevAI' } = parseFrontmatter(content);
       const lastmod = getLastMod([filePath], date);
-      const isRobotics = getPrimarySection({ slug, category }) === 'research';
-      const primarySection = isRobotics ? 'research' : 'devai';
+      const primarySection = section ?? getPrimarySection({ slug, category });
 
       const images = extractMarkdownImages(content);
 
