@@ -45,6 +45,6 @@ CI (`.github/workflows/ci.yml`) runs lint, type-check, the Fallow audit, and the
 ## Layout
 
 - `src/pages`, `src/components`, `src/layouts`: the app
-- `src/content/research`, `src/data`: research case studies and site data
+- `src/content/research`, `src/content/devai`, `src/data`: research and DevAI case studies and site data
 - `public/assets`: images and media (see `AGENTS.md` for media rules)
 - `scripts`: build helpers (sitemap, SPA route stubs, media optimization)

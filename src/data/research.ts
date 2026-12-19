@@ -18,7 +18,10 @@ function parseFrontmatter(content: string) {
   }
 }
 
-const modules = (import.meta as any).glob('/src/content/research/*.md', { eager: true, query: '?raw' }) as Record<string, { default: string }>;
+const modules = (import.meta as any).glob([
+  '/src/content/research/*.md',
+  '/src/content/devai/*.md',
+], { eager: true, query: '?raw' }) as Record<string, { default: string }>;
 
 const RESEARCH_POSTS: ResearchPost[] = Object.entries(modules).map(([path, fileModule]) => {
   const rawContent = fileModule.default;
