@@ -4,7 +4,7 @@ export const flagshipTools: ResearchTool[] = [
   {
     id: 'boomtick',
     title: 'Boomtick',
-    subtitle: 'AGENTIC DEVAI HARNESS & MCP ARCHITECTURE',
+    subtitle: 'Agentic DevAI harness & MCP architecture',
     description: 'Autonomous developer agent harness, MCP protocol server (boomtick-mcp), and deterministic CLI toolkit (td) that automates PR code reviews, triage workflows, and repository health audits across multi-model AI pipelines.',
     shortDescription: 'Autonomous agent harness, MCP server, and deterministic CLI that automate PR reviews and repo audits.',
     category: 'Agentic DevAI Platform',
@@ -23,7 +23,7 @@ export const flagshipTools: ResearchTool[] = [
   {
     id: 'sf-promises',
     title: 'SF Promises',
-    subtitle: 'SOURCED VERDICTS ON SF PUBLIC COMMITMENTS',
+    subtitle: 'Sourced verdicts on SF public commitments',
     description: 'Winner of "Best Use Of Keenable" at the Archil "Agents need solid ground" Hackathon: an agentic verification pipeline that tracks San Francisco public promises against archived official sources, with verbatim extraction, adversarial kept/broken advocates, and a deterministic code-only arbitrator with quarantine gating.',
     shortDescription: 'Agentic pipeline that verifies San Francisco public promises against archived official sources.',
     category: 'Agentic AI & Verification',
@@ -42,7 +42,7 @@ export const flagshipTools: ResearchTool[] = [
   {
     id: 'wcs-navigator',
     title: 'WCS Navigator',
-    subtitle: 'WCS COMMUNITY PLATFORM & RAG PIPELINES',
+    subtitle: 'WCS community platform & RAG pipelines',
     description: 'Full-stack West Coast Swing event navigation platform featuring automated WSDC event scraping, ETL pipelines, vector-indexed RAG content retrieval, and integrated merchandising automation.',
     shortDescription: 'Full-stack swing-event platform with automated WSDC scraping, ETL, and RAG retrieval.',
     category: 'Full-Stack & RAG Platform',
@@ -80,7 +80,7 @@ export const flagshipTools: ResearchTool[] = [
     title: 'RepoAuditor AI',
     description: 'A GitHub-focused DevAI workflow console for inspecting pull requests, analyzing workflow health, generating structured AI-assisted review output, creating follow-up issues, and coordinating Jules coding-agent dispatch. Built on Jules and GitHub Actions with CI/CD; now retired.',
     shortDescription: 'GitHub DevAI console for PR inspection, AI reviews, and Jules agent coordination.',
-    category: 'DEVAI TOOLKIT',
+    category: 'DevAI toolkit',
     status: 'Retired',
     tags: ['DevAI', 'GitHub API', 'Multi-Agent', 'Workflow'],
     externalUrl: 'https://repo-auditor-ai.vercel.app/',
@@ -96,7 +96,7 @@ export const flagshipTools: ResearchTool[] = [
     title: 'BackUp',
     description: 'A free browser-based posture coach that gives real-time, on-device feedback. Camera frames never leave the tab.',
     shortDescription: 'Real-time, on-device posture coaching. Camera frames never leave your browser tab.',
-    category: 'DEVAI TOOLKIT',
+    category: 'DevAI toolkit',
     status: 'Live',
     tags: ['TypeScript', 'MediaPipe', 'On-device AI'],
     canonicalPath: '/devai/backup/',
@@ -113,7 +113,7 @@ export const flagshipTools: ResearchTool[] = [
   {
     id: 'boomtick-blog',
     title: 'BoomTick.blog',
-    subtitle: 'LIVE DEVELOPMENT ENVIRONMENT',
+    subtitle: 'Live development environment',
     description: 'I built a West Coast Swing community platform and active testbed for RAG pipelines and LLM-assisted content workflows currently in development. Includes SEO-optimized publishing, analytics, and experiments with Printful API integration for automated merch listing generation.',
     category: 'Product development',
     status: 'In development',
@@ -133,7 +133,7 @@ export const flagshipTools: ResearchTool[] = [
   {
     id: 'phd-thesis',
     title: 'Reliably Arranging Objects',
-    subtitle: 'MIT CSAIL PH.D. THESIS',
+    subtitle: 'MIT CSAIL Ph.D. thesis',
     description: 'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions to increase assembly reliability from 1.9% to 80.7% on a PR2 robot.',
     category: 'Robotics & AI',
     tags: ['PR2', 'Conformant planning', 'Belief state', 'Manipulation', 'MIT CSAIL'],
@@ -149,7 +149,7 @@ export const flagshipTools: ResearchTool[] = [
   {
     id: 'masters-thesis',
     title: 'Learning a Strategy for Whole-Arm Grasping',
-    subtitle: 'MIT S.M. THESIS, CSAIL',
+    subtitle: 'MIT S.M. thesis, CSAIL',
     description: 'I investigated reinforcement learning policies for bimanual and whole-arm grasping of bulky, irregular objects under real-world physical uncertainty. I formulated contact-rich control strategies that use compliant arm surfaces and multi-modal feedback to stabilize grasping without prior geometric part models.',
     category: 'Robotics & AI',
     tags: ['Whole-arm grasping', 'Bimanual manipulation', 'Reinforcement learning', 'Sensorimotor control', 'MIT CSAIL'],
