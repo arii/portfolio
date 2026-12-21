@@ -137,7 +137,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 tool.title
               )}
             </h3>
-            {tool.subtitle && <p className="text-xs text-accent font-semibold mt-1 text-balance">{tool.subtitle}</p>}
+            {tool.subtitle && <p className="editorial-label mt-1 text-balance">{tool.subtitle}</p>}
           </div>
           <p className="text-sm text-text-dim leading-relaxed text-pretty">{tool.description}</p>
         </div>

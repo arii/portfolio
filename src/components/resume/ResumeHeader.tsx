@@ -28,13 +28,13 @@ export const ResumeHeader: React.FC<ResumeHeaderProps> = ({
 
         <Stack direction="row" align="center" className="print:hidden shrink-0 gap-3">
           {onLayoutModeChange && (
-            <Stack direction="row" align="center" className="p-1 rounded-lg bg-surface border border-line text-xs font-medium hidden lg:flex">
+            <Stack direction="row" align="center" className="p-1 rounded-md bg-transparent border border-border text-xs font-medium hidden lg:flex">
               <button
                 type="button"
                 onClick={() => onLayoutModeChange('split')}
                 className={`px-2.5 py-1.5 rounded-md transition-colors ${
                   layoutMode === 'split'
-                    ? 'bg-primary/20 text-primary font-semibold'
+                    ? 'bg-surface text-text-main font-semibold'
                     : 'text-text-dim hover:text-text-main'
                 }`}
                 aria-label="Two Column Split View"
@@ -50,7 +50,7 @@ export const ResumeHeader: React.FC<ResumeHeaderProps> = ({
                 onClick={() => onLayoutModeChange('full')}
                 className={`px-2.5 py-1.5 rounded-md transition-colors ${
                   layoutMode === 'full'
-                    ? 'bg-primary/20 text-primary font-semibold'
+                    ? 'bg-surface text-text-main font-semibold'
                     : 'text-text-dim hover:text-text-main'
                 }`}
                 aria-label="Full Width View"
@@ -68,7 +68,7 @@ export const ResumeHeader: React.FC<ResumeHeaderProps> = ({
             href={pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-foreground text-background hover:bg-foreground/90 transition-colors px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer min-h-[40px]"
+            className="bg-text-main text-bg hover:bg-text-body transition-colors px-4 py-2 rounded-md text-sm font-semibold cursor-pointer min-h-[40px]"
           >
             <Stack direction="row" align="center" className="gap-2">
               <Download className="w-4 h-4" />

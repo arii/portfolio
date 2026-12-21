@@ -47,16 +47,9 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               <h3 className="text-sm font-semibold font-sans text-muted-foreground print:text-black">
                 {skillGroup.category}
               </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {skillsList.map((skill, sIdx) => (
-                  <span
-                    key={sIdx}
-                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-secondary text-foreground border border-border/60 print:border-border print:bg-transparent print:text-black"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+              <p className="text-sm text-foreground print:text-black">
+                {skillsList.join(' · ')}
+              </p>
             </div>
           );
         })}

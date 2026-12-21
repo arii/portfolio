@@ -69,7 +69,7 @@ const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
         <section className="space-y-5 sm:space-y-8" id="thesis">
           <div className="border-b border-line pb-3 flex items-center justify-between gap-2">
             <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2 font-display"><Layers className="h-5 w-5 text-accent shrink-0" /><span>Graduate Theses</span></h2>
-            <span className="text-sm font-semibold text-text-dim shrink-0">MIT CSAIL</span>
+            <span className="editorial-label shrink-0">MIT CSAIL</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-5xl">
             {thesisTools.map((tool) => (<FlagshipCard key={tool.id} tool={tool} onNavigate={onNavigate} />))}
