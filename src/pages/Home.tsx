@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Bot, Cpu, Compass, Server, Cloud, Laptop } from 'lucide-react';
+import { ArrowRight, Bot, Briefcase, Cpu, Compass, Server, Cloud, Laptop } from 'lucide-react';
 import { heroContent, PHILOSOPHY_TENETS, FEATURE_CALLOUTS } from '@/data/home';
 import { FEATURED_CARDS } from '@/config/content';
 import HeroPathCard from '@/components/ui/HeroPathCard';
@@ -48,56 +48,65 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   const homeSchemas = getPersonAndProfileSchema('/');
 
   return (
-    <>
+    <div className="space-y-8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       <SEO
         description="Ariel Anders Consulting in San Francisco: robotics, AI implementation, teaching, and technical writing. Explore Ariel’s open-source work and research."
         canonicalUrl="/"
         jsonLd={homeSchemas}
       />
-      <div className="space-y-8 sm:space-y-14">
-        <header className="space-y-5 border-b border-line/20 pb-6 sm:pb-8">
-          <div className="space-y-2">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-text-main leading-tight text-balance">
-              {heroContent.name}
-            </h1>
-            <p className="text-text-body font-semibold text-lg sm:text-xl text-balance">
-              {heroContent.title}
-            </p>
+      {/* Restructured to Balanced Vertical Layout with Optimized Spacing */}
+      <section className="bg-surface/60 border border-line rounded-2xl p-6 sm:p-8 shadow-xl backdrop-blur-sm space-y-6">
+        {/* Top block: Bio and CTAs */}
+        <div className="flex flex-col lg:flex-row lg:justify-between gap-6 lg:gap-8 pb-6 border-b border-line/80">
+          <div className="space-y-3 flex-1">
+            <div className="space-y-1">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-text-main tracking-tight leading-tight">
+                {heroContent.name}
+              </h1>
+              <p className="text-text-body font-semibold text-lg sm:text-xl text-balance">
+                {heroContent.title}
+              </p>
+            </div>
+
+            <div className="text-text-body text-base sm:text-lg leading-relaxed text-pretty">
+              {heroContent.bioParagraphs.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
           </div>
 
-          <div className="space-y-3 text-text-body text-base sm:text-lg leading-relaxed max-w-3xl text-pretty">
-            {heroContent.bioParagraphs.map((para, idx) => (
-              <p key={idx}>{para}</p>
-            ))}
-          </div>
-
-          <nav aria-label="Featured sections" className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+          {/* CTA Buttons - High Contrast Solid buttons with dark text to fix accessibility */}
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto lg:w-56 shrink-0 pt-2 lg:pt-0">
             <Link
               to="/consulting/"
               onClick={(e) => {
                 if (onNavigate) {
-                  e.preventDefault();
-                  handleNav('consulting');
+                   e.preventDefault();
+                   handleNav('consulting');
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-text-main underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-text-main hover:bg-text-body text-bg px-5 py-2.5 w-full max-w-xs sm:max-w-none sm:w-auto lg:w-full text-sm font-bold shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main min-h-[44px]"
             >
+              <Briefcase className="w-4 h-4" />
               <span>Explore Consulting</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+
             <Link
               to="/devai/"
               onClick={(e) => {
                 if (onNavigate) {
-                  e.preventDefault();
-                  handleNav('devai');
+                   e.preventDefault();
+                   handleNav('devai');
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-text-main underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full max-w-xs sm:max-w-none sm:w-auto lg:w-full text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[44px]"
             >
+              <Bot className="w-4 h-4" />
               <span>View Agentic DevAI Work</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+
             <Link
               to="/research/"
               onClick={(e) => {
@@ -106,51 +115,57 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                   handleNav('research');
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-text-main underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full max-w-xs sm:max-w-none sm:w-auto lg:w-full text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[44px]"
             >
+              <Cpu className="w-4 h-4" />
               <span>View Robotics Research</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </nav>
-        </header>
+          </div>
+        </div>
 
-        <section className="space-y-5">
-          <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">Engineering Philosophy</h2>
+        {/* Bottom block: Engineering Philosophy Horizontal Text Blocks (Diminished card style to avoid confusion) */}
+        <div className="space-y-3 bg-surface-alt/40 p-4 rounded-xl border border-line/60">
+          <div className="flex items-center gap-2 pb-1">
+            <Cpu className="w-5 h-5 text-accent" />
+            <h2 className="text-sm font-semibold text-accent">Engineering Philosophy</h2>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {PHILOSOPHY_TENETS.map((tenet) => (
               <div key={tenet.id} className="space-y-1.5">
                 <h3 className="text-sm sm:text-base font-bold text-text-main text-balance">{tenet.title}</h3>
-                <p className="text-sm text-text-body leading-relaxed text-pretty">{tenet.description}</p>
+                <p className="text-xs sm:text-sm text-text-body leading-relaxed text-pretty">{tenet.description}</p>
               </div>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="space-y-5 sm:space-y-8">
-          <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">Featured Work</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            {FEATURED_CARDS.map((card) => (
-              <HeroPathCard key={card.id} card={card} onNavigate={handleNav} />
-            ))}
-          </div>
-        </section>
+      {/* Middle Grid: Featured Cards (Entire surface is clickable) */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 pt-2">
+        <h2 className="sr-only">Featured Work</h2>
+        {FEATURED_CARDS.map((card) => (
+          <HeroPathCard key={card.id} card={card} onNavigate={handleNav} />
+        ))}
+      </section>
 
-        <section className="space-y-5">
-          <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">Core Capabilities</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            {FEATURE_CALLOUTS.map((feature) => (
-              <Link key={feature.id} to={feature.href} className="group flex gap-3.5 items-start rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                {getCalloutIcon(feature.iconName)}
-                <div className="space-y-1">
-                  <h3 className="text-sm sm:text-base font-bold text-text-main text-balance group-hover:underline underline-offset-4">{feature.title}</h3>
-                  <p className="text-xs sm:text-sm text-text-dim leading-relaxed text-pretty">{feature.description}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </div>
-    </>
+      {/* Bottom Feature Callouts Row - Quieter Flat Panel and Shrunken Padding */}
+      <section className="bg-surface/40 border border-line rounded-xl p-5 sm:p-6">
+        <h2 className="sr-only">Core Capabilities</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {FEATURE_CALLOUTS.map((feature) => (
+            <Link key={feature.id} to={feature.href} className="group flex gap-3.5 items-start rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              {getCalloutIcon(feature.iconName)}
+              <div className="space-y-1">
+                <h3 className="text-sm sm:text-base font-bold text-text-main text-balance group-hover:underline underline-offset-4">{feature.title}</h3>
+                <p className="text-xs sm:text-sm text-text-dim leading-relaxed text-pretty">{feature.description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 };
 

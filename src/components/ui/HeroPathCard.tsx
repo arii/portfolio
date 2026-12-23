@@ -8,7 +8,7 @@ export interface HeroPathCardProps {
   onNavigate?: (href: string) => void;
 }
 
-const getCardContext = (id: string) => {
+const getCredibilityBadge = (id: string) => {
   switch (id) {
     case 'consulting':
       return 'Now booking';
@@ -31,16 +31,16 @@ const HeroPathCard: React.FC<HeroPathCardProps> = ({ card, onNavigate }) => {
     }
   };
 
-  const context = getCardContext(card.id);
+  const badge = getCredibilityBadge(card.id);
 
   return (
     <article
-      className="editorial-panel relative text-left w-full group hover:bg-surface/90 hover:border-accent/40 hover:-translate-y-1 hover:shadow-lg p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between space-y-3.5 h-full focus-within:ring-2 focus-within:ring-accent/50 focus-within:outline-none"
+      className="relative text-left w-full group bg-surface/60 hover:bg-surface/90 border border-line hover:border-accent/40 hover:-translate-y-1 hover:shadow-lg rounded-xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between space-y-3.5 shadow-md h-full focus-within:ring-2 focus-within:ring-accent/50 focus-within:outline-none"
     >
       <div className="space-y-2.5">
-        {context && (
-          <span className="editorial-label">
-            {context}
+        {badge && (
+          <span className="relative z-10 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold text-text-dim border border-line bg-surface/50">
+            {badge}
           </span>
         )}
         <h3 className="text-xl sm:text-2xl font-extrabold text-text-main group-hover:text-accent transition-colors tracking-tight text-balance">
@@ -54,7 +54,7 @@ const HeroPathCard: React.FC<HeroPathCardProps> = ({ card, onNavigate }) => {
         <Link
           to={card.href}
           onClick={handleClick}
-          className="inline-flex items-center gap-1.5 editorial-link text-xs sm:text-sm font-bold focus:outline-none after:absolute after:inset-0"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-accent group-hover:underline focus:outline-none after:absolute after:inset-0"
           aria-label={`${card.title} - ${card.ctaText}`}
         >
           <span>{card.ctaText}</span>
