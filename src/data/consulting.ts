@@ -140,7 +140,7 @@ export const CONSULTING_CREDENTIALS: string[] = [
   'MIT PhD, Computer Science',
   'Ex-Waymo Motion Planning',
   'First roboticist at Robust.AI',
-  'About 14 years of ROS and robotics experience',
+  'Robotics since 2010',
 ];
 
 /**

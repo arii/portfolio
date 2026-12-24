@@ -21,9 +21,9 @@ export interface DevAIListPageProps {
 
 // Image-bearing product cards are the primary presentation of these products;
 // their text-only deep-dive duplicates are removed from the article feed.
-const IMAGE_PRODUCT_IDS = ['boomtick', 'sf-promises', 'wcs-navigator', 'hrm-flagship', 'repo-auditor-ai', 'backup'];
+const IMAGE_PRODUCT_IDS = ['boomtick', 'sf-promises', 'hrm-flagship', 'repo-auditor-ai', 'backup'];
 
-// Slugs whose deep-dive article is already entered through an image card above.
+// Slugs whose deep-dive article is not repeated in the article feed.
 const DUPLICATED_ARTICLE_SLUGS = ['sf-promises', 'hrm-architecture', 'gitops-pr-reviewer', 'ai-experiments', 'backup'];
 
 const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
