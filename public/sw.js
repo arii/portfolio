@@ -6,6 +6,13 @@ const CACHE_PREFIX = `arii-portfolio:${self.registration.scope}:`;
 const CACHE_NAME = `${CACHE_PREFIX}__BUILD_ID__`;
 const LEGACY_CACHE_NAME = 'arii-portfolio-v1';
 
+// Preview kill switch: PR previews must never be cached. An old preview
+// worker serving stale markup also prevents the new app JS (which would
+// unregister it) from ever loading, so the worker itself must self-destruct
+// on update: skip waiting, clear this scope's caches, unregister, and reload
+// open preview tabs from the network. Production scope is unaffected.
+const IS_PREVIEW = self.registration.scope.includes('/preview/');
+
 // Look up only this worker's cache; caches.match() would also return stale copies from other scopes' caches
 function matchOwnCache(request) {
   return caches.open(CACHE_NAME).then((cache) => cache.match(request));
@@ -32,6 +39,10 @@ function isHashedAsset(url) {
 }
 
 self.addEventListener('install', (event) => {
+  if (IS_PREVIEW) {
+    self.skipWaiting();
+    return;
+  }
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(PRECACHE_URLS).catch((err) => {
@@ -43,6 +54,22 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
+  if (IS_PREVIEW) {
+    event.waitUntil(
+      caches.keys()
+        .then((cacheNames) => Promise.all(
+          cacheNames
+            .filter((cacheName) => cacheName.startsWith(CACHE_PREFIX))
+            .map((cacheName) => caches.delete(cacheName))
+        ))
+        .then(() => self.registration.unregister())
+        .then(() => self.clients.matchAll({ type: 'window' }))
+        .then((clients) => Promise.all(
+          clients.map((client) => client.navigate(client.url).catch(() => null))
+        ))
+    );
+    return;
+  }
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
@@ -59,6 +86,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (IS_PREVIEW) return;
   const request = event.request;
 
   // Only handle GET requests
