@@ -5,18 +5,18 @@ date: "2026-08-15"
 author: "Ariel Anders"
 category: "AI Experiments"
 tags: ["ETL", "WCS Scraper", "Printful API", "LLM", "RAG", "Automation", "Visual Testing"]
-excerpt: "A collection of custom dev tools, background ETL pipelines, and automated UI testing workflows I am currently building."
+excerpt: "A collection of custom dev tools, background ETL pipelines, and automated UI testing workflows."
 readTime: 10
 status: "In Progress"
 ---
 
-A collection of custom dev tools, background ETL pipelines, and automated UI testing workflows I am currently building.
+A collection of custom dev tools, background ETL pipelines, and automated UI testing workflows.
 
 ---
 
 ## Quick Status
 
-- **[WCS Scraping & ETL](#1-wcs-event-telemetry-scraping-etl-pipeline)** *(Production)* — 100% automated weekly sync with zero manual maintenance.
+- **[WCS Scraping & ETL](#1-wcs-event-telemetry-scraping-etl-pipeline)** — Event schedule scraping and validation.
 - **[Storefront Automation](#2-ecommerce-merchandising-storefront-automation)** *(Active)* — Converts vector art and pushes variant configurations directly to Printful.
 - **[RAG AI Blog Drafter](#3-context-aware-technical-blog-drafter)** *(In Progress)* — Speeds up first-draft technical writing by 4x using past posts as core context.
 
@@ -50,7 +50,7 @@ def parse_registry_id(link_tag, event_name: str) -> str:
     return f"tmp_{hash(event_name)}"
 ```
 
-The pipeline runs on a weekly GitHub Actions cron job. Before committing changes to `public/data/event_queue.json`, it checks `git diff --staged` so commits only land when event data actually changes.
+The pipeline ran on a weekly GitHub Actions cron job until October 2026. Before committing changes to `public/data/event_queue.json`, it checked `git diff --staged` so commits only landed when event data actually changed.
 
 ```yaml
 # .github/workflows/wcs_etl.yml - Git diff guardrail
@@ -85,7 +85,7 @@ export function useWCSData() {
 }
 ```
 
-- The pipeline runs quietly in the background every Wednesday, keeping my frontend JSON data fresh, while the lightweight client fetching prevents initial bundle bloat.
+- The pipeline ran every Wednesday until October 2026, keeping my frontend JSON data fresh, while lightweight client fetching prevented initial bundle bloat.
 
 ---
 

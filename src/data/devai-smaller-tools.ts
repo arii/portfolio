@@ -29,7 +29,7 @@ export const DEVAI_SMALLER_TOOLS: SmallerTool[] = [
     id: 'tokenswithtaste',
     name: 'TokensWithTaste',
     description:
-      'a token-spend gateway, queue, and ledger across my repos. It routes each task to the model class the task needs and records a reconciled cost receipt per run. In progress.',
+      'a token-spend gateway, queue, and ledger across my repos. It routes each task to the model class the task needs and records a reconciled cost receipt per run.',
     status: 'In development',
   },
 ];

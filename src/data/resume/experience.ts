@@ -38,7 +38,6 @@ export const experienceData: ResumeExperience[] = [
     company: "Waymo",
     period: "Nov 2022 – Dec 2024",
     link: "https://waymo.com/",
-    description: "Roboticist in the Planning team, developing onboard motion planning and decision-making software for safe self-driving technology.",
     points: [
       "Developed onboard motion planning and decision-making software on the Planning team for autonomous pickups, drop-offs, and pullovers.",
       "Improved pullover performance in dense urban environments, decreasing rider walking distance and traffic congestion."
