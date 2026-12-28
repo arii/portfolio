@@ -10,7 +10,7 @@ export const CONSULTING_SELECTED_WORK = [
     id: 'conformant-planning-manipulation',
     title: 'Reliably Arranging Objects',
     description:
-      'Reliable robot manipulation under sensing and control uncertainty, with assembly reliability improved from 1.9% to 80.7% on a PR2 robot.',
+      'Reliable robot manipulation under sensing and control uncertainty, with a PR2 robot completing 24 of 25 block assemblies.',
     href: '/research/conformant-planning-manipulation/',
     linkLabel: 'Read the research',
   },

@@ -47,7 +47,7 @@ const selectedWork = [
     id: 'conformant-planning-manipulation',
     title: 'Reliably Arranging Objects',
     description:
-      'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions to increase assembly reliability from 1.9% to 80.7% on a PR2 robot.',
+      'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions. In tests, a PR2 robot completed 24 of 25 block assemblies.',
     href: '/research/conformant-planning-manipulation/',
     linkLabel: 'Read the research',
   },
