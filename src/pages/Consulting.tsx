@@ -111,7 +111,7 @@ const Consulting: React.FC = () => {
   return (
     <>
       <SEO
-        title="Robotics Consultant — Ariel Anders Consulting"
+        title="Robotics Consultant in San Francisco | Ariel Anders"
         description={CONSULTING_DESCRIPTION}
         canonicalUrl="/consulting"
         jsonLd={consultingSchemas}
