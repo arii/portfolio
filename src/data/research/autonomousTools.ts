@@ -113,7 +113,7 @@ export const autonomousTools: ResearchTool[] = [
   },
   {
     id: 'robocon-mit',
-    title: 'RoboCon Technical Workshop Platform',
+    title: 'RoboCon MIT',
     description: 'I served as committee chairperson and lead web designer for the inaugural cross-departmental robotics workshop at MIT.',
     category: 'Web',
     tags: ['Robotics', 'Conference', 'Web platform', 'MIT'],

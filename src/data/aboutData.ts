@@ -39,7 +39,7 @@ export const profileData: ProfileData = {
       " in dynamic indoor environments and autonomous driving."
     ),
     React.createElement('span', null,
-      "Over the past year I’ve built ",
+      "I build ",
       React.createElement('strong', { className: 'font-bold text-text-main' }, "stateful, multi-agent workflows for software development"),
       ": AI-assisted engineering that holds code quality and architectural standards, with ",
       React.createElement('strong', { className: 'font-bold text-text-main' }, "robotics-grade reliability"),

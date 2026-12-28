@@ -3,7 +3,7 @@ import { ResumeProject } from './types';
 export const projectsData: ResumeProject[] = [
   {
     title: "Accessible Tech: Boop Light Detector",
-    description: "Developed 'Boop Light Detector' iOS app providing real-time audio pitch modulation and haptic feedback based on ambient light sensor data to assist visual impairment. Over 6,000 App Store downloads.",
+    description: "Developed 'Boop Light Detector' iOS app providing real-time audio pitch modulation and haptic feedback based on ambient light sensor data to assist visual impairment.",
     link: "/research/boop-light-detector/",
     metric: "6,000+ App Store Downloads",
     techStack: ["iOS", "Swift / Objective-C", "CoreAudio", "Haptic Engine"]
