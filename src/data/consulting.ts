@@ -7,6 +7,14 @@
 
 export const CONSULTING_SELECTED_WORK = [
   {
+    id: 'conformant-planning-manipulation',
+    title: 'Reliably Arranging Objects',
+    description:
+      'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions to increase assembly reliability from 1.9% to 80.7% on a PR2 robot.',
+    href: '/research/conformant-planning-manipulation/',
+    linkLabel: 'Read the research',
+  },
+  {
     id: 'deployment-impact-analyzer',
     title: 'Visual Impact / UX Audit',
     description:
@@ -21,14 +29,6 @@ export const CONSULTING_SELECTED_WORK = [
       'Agentic verification pipeline that tracks San Francisco public promises against archived official sources: verbatim extraction, adversarial kept/broken advocates, and a deterministic code-only arbitrator with quarantine gating.',
     href: '/devai/sf-promises/',
     linkLabel: 'Read the case study',
-  },
-  {
-    id: 'conformant-planning-manipulation',
-    title: 'Reliably Arranging Objects',
-    description:
-      'I developed a conformant planning approach to reliable robot manipulation under severe sensing and control uncertainty. Combines fixture-augmented plan optimization and physics-driven belief state transitions to increase assembly reliability from 1.9% to 80.7% on a PR2 robot.',
-    href: '/research/conformant-planning-manipulation/',
-    linkLabel: 'Read the research',
   },
 ];
 
@@ -150,7 +150,7 @@ export const CONSULTING_CREDENTIALS: string[] = [
 export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
-  'I work with teams on robotics, AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
+  'I review navigation, localization, and motion planning for robotics teams and help them decide what to fix first. I also take on AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
 
 export const CONSULTING_DESCRIPTION =
-  'Ariel Anders Consulting offers robotics, AI implementation, teaching, and technical writing in San Francisco and remotely.';
+  'Robotics consultant in San Francisco: navigation, localization, and motion planning reviews, plus AI implementation, teaching, and technical writing.';

@@ -53,19 +53,19 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
                 </Stack>
               </button>
 
-              {isOpen && (
-                <Box
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={headerId}
-                  px={4}
-                  pb={4}
-                >
-                  <p className="text-xs sm:text-sm text-text-body leading-relaxed pt-2 border-t border-line/30">
-                    {faq.answer}
-                  </p>
-                </Box>
-              )}
+              {/* Always in the served HTML so search engines and AI crawlers can read the answer. */}
+              <Box
+                id={panelId}
+                role="region"
+                aria-labelledby={headerId}
+                hidden={!isOpen}
+                px={4}
+                pb={4}
+              >
+                <p className="text-xs sm:text-sm text-text-body leading-relaxed pt-2 border-t border-line/30">
+                  {faq.answer}
+                </p>
+              </Box>
             </Box>
           );
         })}

@@ -27,7 +27,7 @@ export const experienceData: ResumeExperience[] = [
     period: "2020 – present",
     description: "Independent robotics prototyping, agentic CI/CD infrastructure, and RAG-grounded developer workflows.",
     points: [
-      "Feels (https://arii.github.io/feels): Built a robotic arm proprioception and haptic classification pipeline (Viam, Python, MongoDB) that swirls physical containers and classifies contents from joint-torque signals.",
+      "Feels (https://arii.github.io/research/feels/): With Sree Dhyuti Nimmagadda, built a robot arm demo that swirls a sealed cup and classifies what is inside from joint torque alone.",
       "Repo Auditor AI (https://repo-auditor-ai.vercel.app): A standalone DevAI console and multi-agent orchestration pipeline for automated GitHub PR auditing, RAG-grounded code review, and technical debt extraction using Gemini API and GitHub Actions.",
       "BoomTick.blog (https://boomtick.blog): A community platform for West Coast Swing dancers with automated content management, analytics, and SEO-optimized publishing workflows.",
       "HRM Dashboard (https://arii.github.io/hrm/): Built real-time Web Bluetooth and WebSocket streaming pipelines to broadcast live heart rate telemetry across multi-client dashboards."

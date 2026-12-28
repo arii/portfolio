@@ -11,7 +11,7 @@ export * from './types';
 export const resumeData: ResumeData = {
   name: "Ariel Anders, PhD",
   title: "Roboticist & AI Engineer",
-  summary: "Roboticist & AI Engineer with an MIT CSAIL PhD and track record across Waymo, Robust.AI, and Civ Robotics. Specializing in onboard motion planning, reactive navigation, and state estimation, as well as multi-agent DevAI workflows and CI/CD automation.",
+  summary: "Roboticist & AI Engineer with an MIT CSAIL PhD and track record across Waymo, Robust.AI, and early-stage robotics startups. Specializing in onboard motion planning, reactive navigation, and state estimation, as well as multi-agent DevAI workflows and CI/CD automation.",
   scholarUrl,
   socials: [
     { label: "Google Scholar", url: scholarUrl, type: "scholar" },

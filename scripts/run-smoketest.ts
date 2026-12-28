@@ -92,9 +92,9 @@ const siteUrl = (route: string) => new URL(route.replace(/^\//, ''), BASE_URL + 
 
 async function checkPrerenderedSeo(page: Page) {
   const routeTitles = {
-    '/': 'Ariel Anders, PhD – Robotics & AI Engineer (MIT)',
-    '/about/': 'About Ariel Anders, PhD – Roboticist, MIT CSAIL',
-    '/resume/': 'Ariel Anders, PhD – Resume: Robotics & AI Engineer',
+    '/': 'Ariel Anders, PhD – Roboticist & AI Engineer',
+    '/about/': 'About Ariel Anders, PhD – Roboticist & AI Engineer',
+    '/resume/': 'Ariel Anders, PhD – Resume: Roboticist & AI Engineer',
   };
   for (const [route, title] of Object.entries(routeTitles)) {
     await page.goto(siteUrl(`${route}index.html`));
@@ -171,7 +171,12 @@ async function checkPrerenderedSeo(page: Page) {
       assert.equal((breadcrumb?.itemListElement as { item: string }[])?.at(-1)?.item, 'https://arii.github.io' + route);
     }
 
-    if (route === '/consulting/') assert.equal(await page.title(), 'Robotics Consultant — Ariel Anders Consulting');
+    if (route === '/consulting/') assert.equal(await page.title(), 'Robotics Consultant in San Francisco | Ariel Anders');
+    if (route === '/consulting/') {
+      const answers = await main.locator('[id^="faq-panel-"]').allTextContents();
+      assert.equal(answers.length, 5, route);
+      assert.ok(answers.every((answer) => answer.trim().length > 0), route);
+    }
     if (route === '/devai/sf-promises/') {
       assert.ok((await page.title()).length <= 60);
       const description = await page.locator('meta[name="description"]').getAttribute('content');

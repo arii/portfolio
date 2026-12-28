@@ -12,7 +12,7 @@ export interface SEOProps {
   noIndex?: boolean;
 }
 
-const DEFAULT_TITLE = 'Ariel Anders, PhD – Robotics & AI Engineer (MIT)';
+const DEFAULT_TITLE = 'Ariel Anders, PhD – Roboticist & AI Engineer';
 const DEFAULT_DESCRIPTION =
   'Explore AI consulting, robotics software engineering, and autonomous systems research by Ariel Anders, PhD (MIT). View open-source tools and deep dives.';
 const SITE_URL = 'https://arii.github.io';
@@ -60,7 +60,7 @@ const SEO: React.FC<SEOProps> = ({
       {noIndex && <meta data-rh="true" name="robots" content="noindex" />}
 
       {/* Open Graph / Facebook Meta Tags */}
-      <meta data-rh="true" property="og:site_name" content="Ariel Anders Portfolio" />
+      <meta data-rh="true" property="og:site_name" content="Ariel Anders" />
       <meta data-rh="true" property="og:title" content={fullTitle} />
       <meta data-rh="true" property="og:description" content={description} />
       <meta data-rh="true" property="og:type" content={ogType} />

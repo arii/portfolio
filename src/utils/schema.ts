@@ -182,11 +182,20 @@ export function getPersonAndProfileSchema(canonicalUrl: string = '/') {
     },
   };
 
+  // Google reads the site name from WebSite markup on the home page only.
+  const webSiteEntity = {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: 'Ariel Anders',
+    alternateName: ['Ariel Anders Consulting', 'arii.github.io'],
+  };
+
   const siteNavElements = getSiteNavigationSchema();
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [personEntity, getConsultingSchema(), ...(normalized === '/about/' ? [profilePageEntity] : []), ...siteNavElements],
+    '@graph': [...(normalized === '/' ? [webSiteEntity] : []), personEntity, getConsultingSchema(), ...(normalized === '/about/' ? [profilePageEntity] : []), ...siteNavElements],
   };
 }
 
