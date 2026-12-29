@@ -20,21 +20,21 @@ export const CONSULTING_SELECTED_WORK = [
     id: 'feels',
     title: 'Feels',
     description:
-      'A robot arm that swirls a sealed cup and classifies what is inside from joint torque alone.',
+      'A 6-DOF xArm x850 that swirls a sealed cup and classifies contents from joint position, velocity, and torque (52% 3-way accuracy on 21 held-out cups).',
     image: '/assets/research/feels.webp',
     imageAlt: 'Robot arm lifting a sealed paper cup',
     href: '/research/feels/',
     linkLabel: 'Read the research',
   },
   {
-    id: 'sf-promises',
-    title: 'SF Promises',
+    id: 'delivery-bots',
+    title: 'Delivery Bots',
     description:
-      'Agentic verification of San Francisco public promises against archived official sources.',
-    image: '/assets/research/sf-promises/verdict-board.webp',
-    imageAlt: 'SF Promises verdict board showing kept, late, in-progress and broken promises',
-    href: '/devai/sf-promises/',
-    linkLabel: 'Read the case study',
+      'Decentralized multi-agent package delivery in dynamic human environments (RSS 2015 Best Paper Finalist & IJRR journal publication).',
+    image: '/assets/research/delivery-bots/coordination.webp',
+    imageAlt: 'Decentralized multi-robot package delivery and coordination under uncertainty',
+    href: '/research/delivery-bots/',
+    linkLabel: 'Read the research',
   },
 ];
 
@@ -157,10 +157,10 @@ export const CONSULTING_CREDENTIALS: string[] = [
 export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
-  'I join early-stage robotics startups and work on whatever is blocking the robot, in your codebase and on your hardware. I’m based in San Francisco and work remotely.';
+  'I join early-stage robotics startups to provide technical leadership and hands-on engineering across your codebase and hardware. Based in San Francisco; available remotely or on-site.';
 
 export const CONSULTING_TERMS =
-  'Most engagements are a few weeks of hands-on work on one problem. I also do 2–4 week technical audits, monthly advisory, and diligence calls for investors.';
+  'Engagements are ideally ongoing, with room for focused full-time sprints on a specific problem. I also take on 2–4 week technical audits, monthly advisory, and investor diligence calls.';
 
 export const CONSULTING_DESCRIPTION =
   'Robotics consultant in San Francisco for early-stage startups: navigation, planning, low-level control, teleoperation and data collection, VLA models, and CI/CD.';

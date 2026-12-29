@@ -71,13 +71,13 @@ const Consulting: React.FC = () => {
           <p className="text-sm text-text-dim">{CONSULTING_CREDENTIALS.join(' · ')}</p>
           <ConsultingContact />
         </div>
-        <div className="overflow-hidden rounded-md border border-line">
+        <div className="relative overflow-hidden rounded-md border border-line after:absolute after:inset-y-0 after:left-0 after:w-1/3 after:bg-gradient-to-r after:from-bg/70 after:to-transparent">
           <SafeImage
             src="/assets/research/masters-thesis.webp"
             alt="PR2 robot lifting a storage bin with both arms"
             width={640}
             height={480}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-top"
             containerClassName="aspect-[4/3] w-full"
           />
         </div>
@@ -85,7 +85,7 @@ const Consulting: React.FC = () => {
 
       <Box as="section" aria-labelledby="services-heading">
         <h2 id="services-heading" className="section-title pb-3">What I work on</h2>
-        <dl className="divide-y divide-line border-y border-line">
+        <dl className="max-w-4xl divide-y divide-line border-y border-line">
           {CONSULTING_SERVICES.map((service) => (
             <div key={service.id} className={ROW}>
               <dt className={ROW_TITLE}>{service.title}</dt>
