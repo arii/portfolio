@@ -7,7 +7,11 @@ export const experienceData: ResumeExperience[] = [
     period: "Present",
     link: "https://arii.github.io/consulting/",
     points: [
-      "Provide technical advisory, autonomy architecture audits (ROS 2 navigation, localization, motion planning), and agentic CI/CD infrastructure for teams shipping autonomous systems."
+      "Provide technical advisory, autonomy architecture audits (ROS 2 navigation, localization, motion planning), and agentic CI/CD infrastructure for teams shipping autonomous systems.",
+      "Set up and tune vision-language-action (VLA) models for robots.",
+      "Build VR teleoperation with haptic feedback.",
+      "Prepare labeled robot data for model training.",
+      "Design robot safety checks."
     ]
   },
   {
