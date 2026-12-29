@@ -17,21 +17,18 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
   };
 
   return (
-    <Box className="editorial-panel" p={6}>
-      <h2 className="section-title pb-3 border-b border-line/30 mb-6">
+    <Box as="section" className="editorial-panel" p={6}>
+      <h2 className="section-title pb-3">
         Frequently Asked Questions
       </h2>
-      <Stack className="space-y-4">
+      <Stack className="divide-y divide-line border-y border-line">
         {faqs.map((faq, index) => {
           const isOpen = openIndexes.includes(index);
           const headerId = `faq-header-${index}`;
           const panelId = `faq-panel-${index}`;
 
           return (
-            <Box
-              key={index}
-              className="editorial-panel hover:border-accent/40 transition-all overflow-hidden"
-            >
+            <Box key={index}>
               <button
                 type="button"
                 id={headerId}
@@ -40,17 +37,17 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
                 onClick={() => toggleItem(index)}
                 className="w-full text-left font-bold text-text-main text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md transition-colors cursor-pointer"
               >
-                <Stack direction="row" align="center" justify="between" p={4} className="gap-4">
+                <span className="tap-target flex items-center justify-between gap-4 py-3">
                   <span>{faq.question}</span>
                   <ChevronDown
                     width={20}
                     height={20}
-                    className={`text-accent shrink-0 transition-transform duration-200 ${
+                    className={`text-text-dim shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
                   />
-                </Stack>
+                </span>
               </button>
 
               {/* Always in the served HTML so search engines and AI crawlers can read the answer. */}
@@ -59,10 +56,9 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
                 role="region"
                 aria-labelledby={headerId}
                 hidden={!isOpen}
-                px={4}
                 pb={4}
               >
-                <p className="text-xs sm:text-sm text-text-body leading-relaxed pt-2 border-t border-line/30">
+                <p className="text-sm sm:text-base text-text-body leading-relaxed max-w-2xl">
                   {faq.answer}
                 </p>
               </Box>

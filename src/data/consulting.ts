@@ -1,6 +1,6 @@
 /**
- * Consulting page content: single source of truth for services, engagement
- * formats, FAQs, and credibility lines. The Consulting page owns this copy;
+ * Consulting page content: single source of truth for services and
+ * credibility lines. The Consulting page owns this copy;
  * teasers elsewhere (Home featured cards, footer) must stay short and never
  * repeat these sentences verbatim.
  */
@@ -11,128 +11,72 @@ export const CONSULTING_SELECTED_WORK = [
     title: 'Reliably Arranging Objects',
     description:
       'Reliable robot manipulation under sensing and control uncertainty, with a PR2 robot completing 24 of 25 block assemblies.',
+    image: '/assets/research/phd/icra_presentation.webp',
+    imageAlt: 'PR2 robot aligning a block against a fixture on a table',
     href: '/research/conformant-planning-manipulation/',
-    linkLabel: 'Read the research',
   },
   {
-    id: 'deployment-impact-analyzer',
-    title: 'Visual Impact / UX Audit',
+    id: 'feels',
+    title: 'Feels',
     description:
-      'Targeted Playwright visual validation for AI-generated code changes.',
-    href: '/devai/deployment-impact-analyzer/',
-    linkLabel: 'Read the case study',
+      'A 6-DOF xArm x850 that swirls a sealed cup and classifies contents from joint position, velocity, and torque (52% 3-way accuracy on 21 held-out cups).',
+    image: '/assets/research/feels.webp',
+    imageAlt: 'Robot arm lifting a sealed paper cup',
+    href: '/research/feels/',
   },
   {
-    id: 'sf-promises',
-    title: 'SF Promises',
+    id: 'delivery-bots',
+    title: 'Delivery Bots',
     description:
-      'Agentic verification of San Francisco public promises against archived official sources.',
-    href: '/devai/sf-promises/',
-    linkLabel: 'Read the case study',
+      'Decentralized multi-agent package delivery in dynamic human environments (RSS 2015 Best Paper Finalist & IJRR journal publication).',
+    image: '/assets/research/delivery-bots/coordination.webp',
+    imageAlt: 'Decentralized multi-robot package delivery and coordination under uncertainty',
+    href: '/research/delivery-bots/',
   },
 ];
-
-export type ConsultingIconName =
-  | 'compass'
-  | 'cpu'
-  | 'users'
-  | 'writing';
 
 export interface ConsultingService {
   id: string;
   title: string;
   description: string;
-  iconName: ConsultingIconName;
-}
-
-export interface EngagementFormat {
-  id: string;
-  title: string;
-  description: string;
-}
-
-export interface ConsultingFaq {
-  question: string;
-  answer: string;
 }
 
 export const CONSULTING_SERVICES: ConsultingService[] = [
   {
-    id: 'robotics',
-    title: 'Robotics',
+    id: 'navigation',
+    title: 'Navigation & Localization',
     description:
-      'ROS and autonomy reviews, navigation and localization diagnosis, motion planning, and technical diligence. Get a prioritized plan for what to fix or validate next.',
-    iconName: 'compass',
+      'ROS 2 navigation bring-up, tuning, and localization debugging.',
   },
   {
-    id: 'ai-implementation',
-    title: 'AI Implementation',
+    id: 'planning',
+    title: 'Planning & Symbolic AI',
     description:
-      'Build and evaluate AI workflows for a concrete engineering problem, from automated code review and CI/CD to search across your technical documentation.',
-    iconName: 'cpu',
+      'Task and motion planning, behavior trees, and symbolic planners.',
   },
   {
-    id: 'teaching',
-    title: 'Teaching',
+    id: 'controllers',
+    title: 'Low-Level Control',
     description:
-      'Hands-on instruction in robotics, ROS, and autonomy. Work through examples and exercises tailored to what your team needs to build.',
-    iconName: 'users',
+      'Arm and gripper controllers, sensor drivers, and state estimation.',
   },
   {
-    id: 'technical-writing',
-    title: 'Technical Writing',
+    id: 'teleop-data',
+    title: 'Teleoperation & Data Collection',
     description:
-      'Explain complex systems in architecture documents, engineering case studies, or tutorials that readers can use to understand and work with the system.',
-    iconName: 'writing',
+      'VR teleoperation over WebRTC, synchronized camera recording, and training-data cleanup.',
   },
-];
-
-export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
   {
-    id: 'audit',
-    title: 'Technical Audit',
+    id: 'robot-learning',
+    title: 'VLA & World Models',
     description:
-      'A 2–4 week review of your navigation, localization, or planning stack. You get a written findings report and prioritized roadmap: what is solid, what is fragile, and what to fix first. Teams often use it to scope a follow-on engineering engagement.',
+      'Vision-language-action (VLA) and world model setup, GPU serving, and on-robot debugging.',
   },
   {
-    id: 'retainer',
-    title: 'Advisory Retainer',
+    id: 'agents',
+    title: 'Agent Harnesses & CI/CD',
     description:
-      'Ongoing access as you build: architecture reviews, design-doc feedback, and a second pair of expert eyes on the hard calls.',
-  },
-  {
-    id: 'calls',
-    title: 'Diligence Calls',
-    description:
-      'One-off expert calls for investors and teams evaluating a robotics bet, scoped to your questions.',
-  },
-];
-
-export const CONSULTING_FAQS: ConsultingFaq[] = [
-  {
-    question: 'What does a robotics consultant do?',
-    answer:
-      'A robotics consultant is a senior engineer you borrow instead of hire. I review autonomy stacks, diagnose navigation and localization failures, advise on architecture decisions, and assess whether a robotics system is ready for the real world. Then I hand you a plan your team can execute.',
-  },
-  {
-    question: 'What kinds of robotics work do you take on?',
-    answer:
-      'Navigation, localization, motion planning, and decision-making for mobile robots and autonomous vehicles, plus AI-assisted engineering infrastructure (agentic CI/CD, automated code review) for robotics teams.',
-  },
-  {
-    question: 'How much does a robotics consultant cost?',
-    answer:
-      'I price technical audits as fixed-scope engagements and advisory as a monthly retainer. Every engagement starts with a scoped quote tailored to your system and timeline, so there are no surprises.',
-  },
-  {
-    question: 'Do you work remotely or on-site?',
-    answer:
-      'I am based in San Francisco, work remotely worldwide, and travel for on-site audits and diligence in the Bay Area and beyond.',
-  },
-  {
-    question: 'What stacks do you work with?',
-    answer:
-      'Python, C++, ROS 2 (and ROS 1), behavior trees, task and motion planning (TAMP), agentic CI/CD (Gemini, GitHub Actions), Docker, Linux, and AWS. The stack matters less than the problem. I start from your system as it exists today.',
+      'Agent harnesses, PR review agents, Python linting, CI/CD, and Docker builds.',
   },
 ];
 
@@ -150,7 +94,10 @@ export const CONSULTING_CREDENTIALS: string[] = [
 export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
-  'I review navigation, localization, and motion planning for robotics teams and help them decide what to fix first. I also take on AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
+  'I join early-stage robotics startups to provide technical leadership and hands-on engineering across your codebase and hardware. Based in San Francisco; available remotely or on-site.';
+
+export const CONSULTING_TERMS =
+  'Engagements are ideally ongoing, with room for focused full-time sprints on a specific problem. I also take on 2–4 week technical audits, monthly advisory, and investor diligence calls.';
 
 export const CONSULTING_DESCRIPTION =
-  'Robotics consultant in San Francisco: navigation, localization, and motion planning reviews, plus AI implementation, teaching, and technical writing.';
+  'Robotics consultant in San Francisco for early-stage startups: navigation, planning, low-level control, teleoperation and data collection, VLA models, and CI/CD.';

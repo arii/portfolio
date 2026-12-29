@@ -11,7 +11,7 @@ export const FEATURED_CARDS: FeaturedCardItem[] = [
   {
     id: 'consulting',
     title: "Robotics & AI Consulting",
-    description: "Fixed-scope audits and advisory for teams shipping navigation, localization, and autonomy.",
+    description: "Hands-on robotics engineering and technical leadership for early-stage startups.",
     ctaText: "Work With Me",
     href: "/consulting/",
   },

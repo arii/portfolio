@@ -1,12 +1,12 @@
 # Ariel Anders, PhD — AI & Robotics Engineering Portfolio
 
-> Ariel Anders, PhD, is a roboticist and AI engineer in San Francisco who consults for robotics teams. Consulting covers navigation, localization, and motion planning reviews, plus AI implementation, teaching, and technical writing. Previously a senior software engineer on Waymo's Planning team and the first roboticist at Robust.AI. PhD from MIT, 2019.
+> Ariel Anders, PhD, is a roboticist and AI engineer in San Francisco who consults for robotics teams. Consulting is for early-stage robotics startups and covers navigation, planning, low-level control, teleoperation and data collection, VLA models, and CI/CD. Previously a senior software engineer on Waymo's Planning team and the first roboticist at Robust.AI. PhD from MIT, 2019.
 
 ## Core Pages
 
 - [Home](https://arii.github.io/): Main portfolio landing page highlighting core domain pillars, flagship DevAI tools, and robotics research.
 - [About & Bio](https://arii.github.io/about/): Career background, doctoral research at MIT CSAIL, industry leadership, and consulting services.
-- [Ariel Anders Consulting](https://arii.github.io/consulting/): Robotics, AI implementation, teaching, and technical writing, based in San Francisco and available remotely.
+- [Ariel Anders Consulting](https://arii.github.io/consulting/): Hands-on robotics engineering for early-stage startups, based in San Francisco and available remotely.
 - [Agentic DevAI Projects](https://arii.github.io/devai/): Showcase of stateful multi-agent developer workflows, MCP servers, CI/CD guardrails, and AI code reviewing infrastructure.
 - [Robotics Research](https://arii.github.io/research/): Comprehensive PhD/Master's thesis research, peer-reviewed publications, motion planning under uncertainty, and hardware projects.
 - [Technical Resume](https://arii.github.io/resume/): Interactive career experience, publication record, technical skills, and downloadable PDF resume.
