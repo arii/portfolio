@@ -5,7 +5,7 @@ import { CONSULTING_DESCRIPTION, CONSULTING_SERVICES } from '@/data/consulting';
 export const SITE_URL = 'https://arii.github.io';
 const PERSON_URL = `${SITE_URL}/about/`;
 const AUTHOR_NAME = 'Ariel Anders, PhD';
-const AUTHOR_JOB_TITLE = 'Robotics & AI Consulting Engineer';
+const AUTHOR_JOB_TITLE = 'Roboticist & AI Engineer';
 const AUTHOR_ALUMNI = 'Massachusetts Institute of Technology (MIT)';
 export const AUTHOR_EMAIL = 'anders.ariel@gmail.com';
 const AUTHOR_IMAGE = `${SITE_URL}/assets/roboticist.jpg`;
