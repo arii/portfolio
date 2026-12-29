@@ -92,8 +92,6 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     title: 'Teleoperation & Data Collection',
     description:
       'VR headset teleoperation over WebRTC, synchronized camera recording, and the cleanup that turns operator drives into training data.',
-    proof:
-      'Built for a robot arm on a 2026 startup contract.',
     iconName: 'cpu',
   },
   {
@@ -101,8 +99,6 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     title: 'VLA & World Models',
     description:
       'Set up vision-language-action (VLA) models and world models, serve them from a GPU, and debug them on a real robot.',
-    proof:
-      'Ran a VLA policy on a real arm on a 2026 startup contract.',
     iconName: 'cpu',
   },
   {
