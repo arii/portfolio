@@ -112,7 +112,7 @@ export const CONSULTING_FAQS: ConsultingFaq[] = [
   {
     question: 'What does a robotics consultant do?',
     answer:
-      'A robotics consultant is a senior engineer you borrow instead of hire. I review autonomy stacks, diagnose navigation and localization failures, advise on architecture decisions, and assess whether a robotics system is ready for the real world. Then I hand you a plan your team can execute.',
+      'I review autonomy stacks, diagnose navigation and localization failures, advise on architecture decisions, and assess whether a robotics system is ready for the real world. The output is a written plan.',
   },
   {
     question: 'What kinds of robotics work do you take on?',
@@ -122,7 +122,7 @@ export const CONSULTING_FAQS: ConsultingFaq[] = [
   {
     question: 'How much does a robotics consultant cost?',
     answer:
-      'I price technical audits as fixed-scope engagements and advisory as a monthly retainer. Every engagement starts with a scoped quote tailored to your system and timeline, so there are no surprises.',
+      'I price technical audits as fixed-scope engagements and advisory as a monthly retainer. Every engagement starts with a scoped quote.',
   },
   {
     question: 'Do you work remotely or on-site?',
@@ -132,7 +132,7 @@ export const CONSULTING_FAQS: ConsultingFaq[] = [
   {
     question: 'What stacks do you work with?',
     answer:
-      'Python, C++, ROS 2 (and ROS 1), behavior trees, task and motion planning (TAMP), agentic CI/CD (Gemini, GitHub Actions), Docker, Linux, and AWS. The stack matters less than the problem. I start from your system as it exists today.',
+      'Python, C++, ROS 2 (and ROS 1), behavior trees, task and motion planning (TAMP), agentic CI/CD (Gemini, GitHub Actions), Docker, Linux, and AWS.',
   },
 ];
 
@@ -150,7 +150,7 @@ export const CONSULTING_CREDENTIALS: string[] = [
 export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
-  'I audit navigation, localization, and motion planning stacks to isolate bottlenecks and prioritize fixes. I also take on AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
+  'I audit navigation, localization, and motion planning stacks to isolate failures and prioritize fixes. I also take on AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
 
 export const CONSULTING_DESCRIPTION =
   'Robotics consultant in San Francisco: navigation, localization, and motion planning reviews, plus AI implementation, teaching, and technical writing.';

@@ -1,19 +1,7 @@
 import React from 'react';
-import {
-  ArrowRight,
-  Briefcase,
-  Calendar,
-  CheckCircle2,
-  Compass,
-  Cpu,
-  FileText,
-  Mail,
-  Users,
-  type LucideIcon,
-} from 'lucide-react';
 import SEO from '@/components/SEO';
 import { FAQSection } from '@/components/about/FAQSection';
-import { Box, Stack, Grid } from '@/components/layout';
+import { Box, Stack } from '@/components/layout';
 import {
   AUTHOR_EMAIL,
   getPageBreadcrumbSchema,
@@ -29,77 +17,35 @@ import {
   CONSULTING_SERVICES,
   ENGAGEMENT_FORMATS,
   SCHEDULING_URL,
-  type ConsultingIconName,
 } from '@/data/consulting';
-
-const SERVICE_ICONS: Record<ConsultingIconName, LucideIcon> = {
-  compass: Compass,
-  users: Users,
-  cpu: Cpu,
-  writing: FileText,
-};
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ariel-anders/';
 
-interface ConsultingCtaGroupProps {
-  alignCenter?: boolean;
-  showLinkedIn?: boolean;
-  emailLabel?: string;
-}
+const ROW = 'grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:gap-8';
+const ROW_TITLE = 'text-base font-bold text-text-main';
+const ROW_BODY = 'text-sm sm:text-base text-text-body leading-relaxed max-w-2xl';
 
-const ConsultingCtaGroup: React.FC<ConsultingCtaGroupProps> = ({
-  alignCenter = false,
-  showLinkedIn = false,
-  emailLabel,
-}) => {
-  const defaultEmailLabel = SCHEDULING_URL ? 'Start with an email' : `Email ${AUTHOR_EMAIL}`;
-  const resolvedEmailLabel = emailLabel || defaultEmailLabel;
-
-  return (
-    <Stack
-      direction={{ base: 'col', sm: 'row' }}
-      gap={3}
-      justify={alignCenter ? 'center' : undefined}
-      className="pt-1"
-    >
-      {SCHEDULING_URL && (
-        <a
-          href={SCHEDULING_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-text-main hover:bg-text-body text-bg px-6 py-3 text-sm font-bold shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main min-h-[48px]"
-        >
-          <Calendar className="w-4 h-4" />
-          <span>Book a call</span>
-          <ArrowRight className="w-4 h-4" />
-        </a>
-      )}
+// One primary action. Email and LinkedIn are plain links, not extra buttons.
+const ConsultingContact: React.FC = () => (
+  <Stack direction="row" wrap align="center" className="gap-x-5 gap-y-1 pt-1">
+    {SCHEDULING_URL && (
       <a
-        href={`mailto:${AUTHOR_EMAIL}?subject=Consulting%20inquiry`}
-        className={
-          SCHEDULING_URL
-            ? 'inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-6 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[48px]'
-            : 'inline-flex items-center justify-center gap-2 rounded-md bg-text-main hover:bg-text-body text-bg px-6 py-3 text-sm font-bold shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main min-h-[48px]'
-        }
+        href={SCHEDULING_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center justify-center rounded-md bg-text-main hover:bg-text-body text-bg px-5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main min-h-[48px]"
       >
-        <Mail className="w-4 h-4" />
-        <span>{resolvedEmailLabel}</span>
-        {!SCHEDULING_URL && <ArrowRight className="w-4 h-4" />}
+        Book a call
       </a>
-      {showLinkedIn && (
-        <a
-          href={LINKEDIN_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-6 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[48px]"
-        >
-          <Briefcase className="w-4 h-4" />
-          <span>Connect on LinkedIn</span>
-        </a>
-      )}
-    </Stack>
-  );
-};
+    )}
+    <a href={`mailto:${AUTHOR_EMAIL}?subject=Consulting%20inquiry`} className="editorial-link tap-target inline-flex min-w-11 items-center text-sm font-semibold">
+      Email
+    </a>
+    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="editorial-link tap-target inline-flex items-center text-sm font-semibold">
+      LinkedIn
+    </a>
+  </Stack>
+);
 
 const Consulting: React.FC = () => {
   const consultingSchemas = [
@@ -118,147 +64,59 @@ const Consulting: React.FC = () => {
       />
       <Stack direction="col" className="space-y-8 sm:space-y-12">
 
-      {/* Hero */}
-      <Box as="header" className="space-y-5 border-b border-line/20 pb-6 sm:pb-8">
-        <p className="editorial-label">
-          Ariel Anders Consulting
-        </p>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-text-main leading-tight text-balance">
-          Robotics autonomy audits and advisory
-        </h1>
-        <p className="text-text-body text-base sm:text-lg leading-relaxed max-w-3xl text-pretty">
+      <Box as="header" className="space-y-4">
+        <p className="editorial-label">Ariel Anders Consulting</p>
+        <h1 className="page-title text-balance">Robotics autonomy audits and advisory</h1>
+        <p className="text-text-body text-base sm:text-lg leading-relaxed max-w-2xl text-pretty">
           {CONSULTING_INTRO}
         </p>
-        <ConsultingCtaGroup showLinkedIn />
+        <p className="text-sm text-text-dim">{CONSULTING_CREDENTIALS.join(' · ')}</p>
+        <ConsultingContact />
       </Box>
 
-      {/* Credibility strip */}
-      <Box as="section" aria-label="Credentials">
-        <Grid as="ul" cols={1} sm={2} lg={4} gap={3}>
-          {CONSULTING_CREDENTIALS.map((credential) => (
-            <Box as="li" key={credential}>
-              <Stack direction="row" align="center" className="gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                <span className="text-sm font-semibold text-text-main">{credential}</span>
-              </Stack>
-            </Box>
+      <Box as="section" aria-labelledby="services-heading">
+        <h2 id="services-heading" className="section-title pb-3">What I help with</h2>
+        <dl className="divide-y divide-line border-y border-line">
+          {CONSULTING_SERVICES.map((service) => (
+            <div key={service.id} className={ROW}>
+              <dt className={ROW_TITLE}>{service.title}</dt>
+              <dd className={ROW_BODY}>{service.description}</dd>
+            </div>
           ))}
-        </Grid>
+        </dl>
       </Box>
 
-      {/* Services */}
-      <Box as="section" className="space-y-5">
-        <Stack direction="col" className="space-y-2">
-          <h2 className="section-title">
-            What I help with
-          </h2>
-        </Stack>
-        <Grid cols={1} md={2} gap={5}>
-          {CONSULTING_SERVICES.map((service) => {
-            const Icon = SERVICE_ICONS[service.iconName];
-            return (
-              <Box
-                as="article"
-                key={service.id}
-                p={6}
-                className="editorial-panel space-y-3 hover:border-accent/40 transition-colors"
-              >
-                <Stack direction="row" align="center" className="gap-3">
-                  <Stack
-                    align="center"
-                    justify="center"
-                    className="w-10 h-10 rounded-md bg-accent/10 border border-accent/20 shrink-0"
-                  >
-                    <Icon className="w-5 h-5 text-accent" />
-                  </Stack>
-                  <h3 className="text-base sm:text-lg font-bold text-text-main text-balance">
-                    {service.title}
-                  </h3>
-                </Stack>
-                <p className="text-sm text-text-body leading-relaxed text-pretty">
-                  {service.description}
-                </p>
-              </Box>
-            );
-          })}
-        </Grid>
-      </Box>
-
-      {/* Engagement formats */}
-      <Box as="section" className="space-y-5">
-        <h2 className="section-title">
-          How engagements work
-        </h2>
-        <Grid cols={1} md={3} gap={5}>
-          {ENGAGEMENT_FORMATS.map((format, index) => (
-            <Box
-              as="article"
-              key={format.id}
-              p={6}
-              className="editorial-panel space-y-3"
-            >
-              <Stack
-                align="center"
-                justify="center"
-                className="w-8 h-8 rounded-md bg-surface border border-line text-sm font-black text-accent"
-              >
-                {index + 1}
-              </Stack>
-              <h3 className="text-base sm:text-lg font-bold text-text-main">
-                {format.title}
-              </h3>
-              <p className="text-sm text-text-body leading-relaxed text-pretty">
-                {format.description}
-              </p>
-            </Box>
+      <Box as="section" aria-labelledby="formats-heading">
+        <h2 id="formats-heading" className="section-title pb-3">How engagements work</h2>
+        <dl className="divide-y divide-line border-y border-line">
+          {ENGAGEMENT_FORMATS.map((format) => (
+            <div key={format.id} className={ROW}>
+              <dt className={ROW_TITLE}>{format.title}</dt>
+              <dd className={ROW_BODY}>{format.description}</dd>
+            </div>
           ))}
-        </Grid>
+        </dl>
       </Box>
 
-      {/* Selected work */}
-      <Box as="section" aria-labelledby="work-heading" className="space-y-5">
-        <h2 id="work-heading" className="section-title">
-          Selected work
-        </h2>
-        <Grid cols={1} md={3} gap={5}>
+      <Box as="section" aria-labelledby="work-heading">
+        <h2 id="work-heading" className="section-title pb-3">Selected work</h2>
+        <ul className="divide-y divide-line border-y border-line">
           {CONSULTING_SELECTED_WORK.map((item) => (
-            <Box
-              as="article"
-              key={item.id}
-              p={6}
-              className="editorial-panel space-y-3 hover:border-accent/40 transition-colors"
-            >
-              <h3 className="text-base sm:text-lg font-bold text-text-main text-balance">{item.title}</h3>
-              <p className="text-sm text-text-body leading-relaxed text-pretty">{item.description}</p>
-              <a
-                href={item.href}
-                className="relative after:absolute after:inset-x-0 after:-inset-y-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
-              >
-                <span>{item.linkLabel}</span>
-                <ArrowRight className="w-4 h-4" />
+            <li key={item.id} className={ROW}>
+              <a href={item.href} className={`editorial-link tap-target inline-flex items-center md:items-start md:min-h-0 ${ROW_TITLE}`}>
+                {item.title}
               </a>
-            </Box>
+              <p className={ROW_BODY}>{item.description}</p>
+            </li>
           ))}
-        </Grid>
+        </ul>
       </Box>
 
-      {/* FAQ */}
-      <FAQSection faqs={CONSULTING_FAQS} />
+      <FAQSection faqs={CONSULTING_FAQS} flat />
 
-      {/* Closing CTA */}
-      <Box
-        as="section"
-        id="contact"
-        p={6}
-        className="editorial-panel scroll-mt-24 sm:p-10 text-center space-y-4"
-      >
-        <h2 className="section-title text-balance">
-          What are you working on?
-        </h2>
-        <ConsultingCtaGroup
-          alignCenter
-          emailLabel={SCHEDULING_URL ? 'Or send an email' : `Email ${AUTHOR_EMAIL}`}
-        />
+      <Box as="section" id="contact" className="scroll-mt-24 space-y-2">
+        <h2 className="section-title">What are you working on?</h2>
+        <ConsultingContact />
       </Box>
       </Stack>
     </>
