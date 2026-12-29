@@ -87,7 +87,7 @@ const SocialIcons: React.FC<SocialIconsProps> = ({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="LinkedIn Profile"
-        className={`flex items-center justify-center min-h-[48px] min-w-[48px] rounded-lg hover:bg-surface/50 transition-colors ${iconClassName.replace('w-5 h-5 ', '')}`}
+        className={`flex items-center justify-center min-h-[48px] min-w-[48px] rounded-md hover:bg-surface/50 transition-colors ${iconClassName.replace('w-5 h-5 ', '')}`}
       >
         <LinkedinIcon className="w-5 h-5" />
       </a>
@@ -96,7 +96,7 @@ const SocialIcons: React.FC<SocialIconsProps> = ({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub Profile"
-        className={`flex items-center justify-center min-h-[48px] min-w-[48px] rounded-lg hover:bg-surface/50 transition-colors ${iconClassName.replace('w-5 h-5 ', '')}`}
+        className={`flex items-center justify-center min-h-[48px] min-w-[48px] rounded-md hover:bg-surface/50 transition-colors ${iconClassName.replace('w-5 h-5 ', '')}`}
       >
         <GithubIcon className="w-5 h-5" />
       </a>
@@ -105,7 +105,7 @@ const SocialIcons: React.FC<SocialIconsProps> = ({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="BoomTick Blog Profile"
-        className={`flex items-center justify-center min-h-[48px] min-w-[48px] rounded-lg hover:bg-surface/50 transition-colors ${iconClassName.replace('w-5 h-5 ', '')}`}
+        className={`flex items-center justify-center min-h-[48px] min-w-[48px] rounded-md hover:bg-surface/50 transition-colors ${iconClassName.replace('w-5 h-5 ', '')}`}
       >
         <BoomTickIcon className="w-5 h-5" />
       </a>

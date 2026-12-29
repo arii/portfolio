@@ -28,7 +28,7 @@ const Navigation: React.FC = () => {
     <>
       <header className="sticky top-0 z-40 w-full border-b border-line bg-bg">
         <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex min-h-[44px] items-center space-x-3 group shrink-0">
+          <Link to="/" className="flex tap-target items-center space-x-3 group shrink-0">
             <div className="flex flex-col justify-center">
               <span className="text-sm sm:text-base font-bold tracking-tight text-foreground whitespace-nowrap">
                 {heroContent.brandTitle}
@@ -49,7 +49,7 @@ const Navigation: React.FC = () => {
                   key={link.name}
                   to={link.path}
                   aria-current={active ? currentState(link.path) : undefined}
-                  className={`flex items-center space-x-1.5 lg:space-x-2 rounded-md px-2.5 lg:px-3.5 xl:px-4 py-2 text-xs lg:text-sm font-medium transition-colors min-h-[44px] ${
+                  className={`flex items-center space-x-1.5 lg:space-x-2 rounded-md px-2.5 lg:px-3.5 xl:px-4 py-2 text-xs lg:text-sm font-medium transition-colors tap-target ${
                     active
                       ? 'bg-secondary text-foreground'
                       : 'text-text-dim hover:bg-muted hover:text-foreground'
@@ -64,7 +64,7 @@ const Navigation: React.FC = () => {
 
           <Link
             to="/consulting/#contact"
-            className="hidden xl:inline-flex items-center rounded-md border border-border px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold text-text-main hover:bg-muted transition-colors min-h-[44px] whitespace-nowrap"
+            className="hidden xl:inline-flex items-center rounded-md border border-border px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold text-text-main hover:bg-muted transition-colors tap-target whitespace-nowrap"
           >
             Work with me
           </Link>
@@ -113,7 +113,7 @@ const Navigation: React.FC = () => {
                       to={link.path}
                       aria-current={active ? currentState(link.path) : undefined}
                       onClick={() => setIsOpen(false)}
-                      className={`flex items-center space-x-3 rounded-lg px-4 py-3 text-base font-semibold min-h-[44px] transition-colors ${
+                      className={`flex items-center space-x-3 rounded-md px-4 py-3 text-base font-semibold tap-target transition-colors ${
                         active
                           ? 'bg-accent/15 text-accent border border-accent/30'
                           : 'text-text-body hover:bg-surface hover:text-text-main'

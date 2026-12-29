@@ -40,7 +40,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({
               <p className="text-xs text-muted-foreground italic print:text-text-body">{edu.details}</p>
             )}
             {edu.researchFocus && (
-              <div className="mt-2 p-3 bg-secondary/30 rounded-xl border border-border/60 print:bg-transparent print:border-l-2 print:border-black print:rounded-none print:p-0 print:pl-3">
+              <div className="mt-2 p-3 bg-secondary/30 rounded-md border border-border/60 print:bg-transparent print:border-l-2 print:border-black print:rounded-none print:p-0 print:pl-3">
                 <p className="text-xs text-muted-foreground leading-relaxed print:text-text-body">{edu.researchFocus}</p>
               </div>
             )}

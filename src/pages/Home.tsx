@@ -55,7 +55,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         jsonLd={homeSchemas}
       />
       {/* Restructured to Balanced Vertical Layout with Optimized Spacing */}
-      <section className="bg-surface/60 border border-line rounded-2xl p-5 sm:p-8 shadow-xl backdrop-blur-sm space-y-6">
+      <section className="editorial-panel p-5 sm:p-8 space-y-6">
         {/* Top block: Bio and CTAs */}
         <div className="flex flex-col gap-6 pb-6 border-b border-line/80">
           <div className="space-y-3 flex-1">
@@ -85,7 +85,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                    handleNav('consulting');
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-text-main hover:bg-text-body text-bg px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-text-main hover:bg-text-body text-bg px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main tap-target"
             >
               <Briefcase className="w-4 h-4" />
               <span>Work With Me</span>
@@ -100,7 +100,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                    handleNav('devai');
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border tap-target"
             >
               <Bot className="w-4 h-4" />
               <span>View Agentic DevAI Work</span>
@@ -115,7 +115,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                   handleNav('research');
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border tap-target"
             >
               <Cpu className="w-4 h-4" />
               <span>View Robotics Research</span>
@@ -125,7 +125,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         </div>
 
         {/* Bottom block: Engineering Philosophy Horizontal Text Blocks (Diminished card style to avoid confusion) */}
-        <div className="space-y-3 bg-surface-alt/40 p-4 rounded-xl border border-line/60">
+        <div className="space-y-3 bg-surface-alt/40 p-4 rounded-md border border-line/60">
           <div className="flex items-center gap-2 pb-1">
             <Cpu className="w-5 h-5 text-accent" />
             <h2 className="text-sm font-semibold text-accent">Engineering Philosophy</h2>
@@ -151,7 +151,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       </section>
 
       {/* Bottom Feature Callouts Row - Quieter Flat Panel and Shrunken Padding */}
-      <section className="bg-surface/40 border border-line rounded-xl p-5 sm:p-6">
+      <section className="editorial-panel p-5 sm:p-6">
         <h2 className="sr-only">Core Capabilities</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {FEATURE_CALLOUTS.map((feature) => (

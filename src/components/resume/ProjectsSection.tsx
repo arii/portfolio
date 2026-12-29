@@ -30,7 +30,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       />
       <div id="projects-content" className="space-y-3.5">
         {displayedProjects.map((project, idx) => (
-          <div key={idx} className="bg-card border border-border/80 p-3.5 rounded-xl space-y-2 hover:border-primary/50 transition-colors print:border-none print:p-0 print:bg-transparent">
+          <div key={idx} className="bg-card border border-border/80 p-3.5 rounded-md space-y-2 hover:border-primary/50 transition-colors print:border-none print:p-0 print:bg-transparent">
             <div className="flex flex-col-reverse items-start gap-1.5 sm:flex-row sm:justify-between sm:gap-2">
               <h3 className="text-sm lg:text-xs font-bold text-foreground print:text-black leading-snug">
                 {project.link ? (() => {
@@ -52,16 +52,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 })() : project.title}
               </h3>
               {project.metric && (
-                <span className="shrink-0 px-2 py-0.5 text-xs lg:text-[10px] font-semibold rounded-md bg-primary/10 text-primary border border-primary/20 print:border-border print:text-black print:bg-transparent">
+                <span className="shrink-0 px-2 py-0.5 text-xs font-semibold rounded-md bg-primary/10 text-primary border border-primary/20 print:border-border print:text-black print:bg-transparent">
                   {project.metric}
                 </span>
               )}
             </div>
-            <p className="text-xs lg:text-[11px] text-muted-foreground leading-relaxed print:text-text-body">{project.description}</p>
+            <p className="text-xs text-muted-foreground leading-relaxed print:text-text-body">{project.description}</p>
             {project.techStack && (
               <div className="flex flex-wrap gap-1 pt-1 print:hidden">
                 {project.techStack.map((tech, tIdx) => (
-                  <span key={tIdx} className="px-1.5 py-0.5 text-xs lg:text-[9px] rounded-md bg-secondary/80 text-foreground border border-border/50">
+                  <span key={tIdx} className="px-1.5 py-0.5 text-xs rounded-md bg-secondary/80 text-foreground border border-border/50">
                     {tech}
                   </span>
                 ))}

@@ -167,7 +167,7 @@ const Consulting: React.FC = () => {
                   <Stack
                     align="center"
                     justify="center"
-                    className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 shrink-0"
+                    className="w-10 h-10 rounded-md bg-accent/10 border border-accent/20 shrink-0"
                   >
                     <Icon className="w-5 h-5 text-accent" />
                   </Stack>
@@ -200,7 +200,7 @@ const Consulting: React.FC = () => {
               <Stack
                 align="center"
                 justify="center"
-                className="w-8 h-8 rounded-lg bg-surface border border-line text-sm font-black text-accent"
+                className="w-8 h-8 rounded-md bg-surface border border-line text-sm font-black text-accent"
               >
                 {index + 1}
               </Stack>

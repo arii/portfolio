@@ -35,7 +35,7 @@ const HeroPathCard: React.FC<HeroPathCardProps> = ({ card, onNavigate }) => {
 
   return (
     <article
-      className="relative text-left w-full group bg-surface/60 hover:bg-surface/90 border border-line hover:border-accent/40 hover:-translate-y-1 hover:shadow-lg rounded-xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between space-y-3.5 shadow-md h-full focus-within:ring-2 focus-within:ring-accent/50 focus-within:outline-none"
+      className="relative text-left w-full group bg-surface/60 hover:bg-surface/90 border border-line hover:border-accent/40 hover:-translate-y-1 hover:shadow-lg rounded-md p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between space-y-3.5 shadow-md h-full focus-within:ring-2 focus-within:ring-accent/50 focus-within:outline-none"
     >
       <div className="space-y-2.5">
         {badge && (

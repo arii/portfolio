@@ -171,7 +171,7 @@ const ConsultingPrototype: React.FC = () => {
               <p className="text-sm text-text-body leading-relaxed text-pretty">{item.description}</p>
               <a
                 href={item.href}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                className="inline-flex tap-target items-center gap-1.5 text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
               >
                 <span>{item.linkLabel}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -197,7 +197,7 @@ const ConsultingPrototype: React.FC = () => {
               <Stack
                 align="center"
                 justify="center"
-                className="w-8 h-8 rounded-lg bg-surface border border-line text-sm font-black text-accent"
+                className="w-8 h-8 rounded-md bg-surface border border-line text-sm font-black text-accent"
               >
                 {index + 1}
               </Stack>

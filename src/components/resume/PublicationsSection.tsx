@@ -34,7 +34,7 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
           href={scholarUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline min-h-[44px] whitespace-nowrap"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline tap-target whitespace-nowrap"
         >
           <span>Google Scholar</span>
           <ExternalLink className="w-3 h-3" />
@@ -45,15 +45,15 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
         {displayedPublications.map((pub) => (
           <div
             key={pub.id}
-            className="bg-card/40 border border-border/60 p-3.5 rounded-xl space-y-1.5 hover:border-primary/40 transition-colors print:bg-transparent print:border-none print:p-0"
+            className="bg-card/40 border border-border/60 p-3.5 rounded-md space-y-1.5 hover:border-primary/40 transition-colors print:bg-transparent print:border-none print:p-0"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="px-1.5 py-0.5 text-xs lg:text-[9px] font-bold rounded-md bg-secondary text-foreground print:bg-transparent print:text-black print:border print:border-black">
+                  <span className="px-1.5 py-0.5 text-xs font-bold rounded-md bg-secondary text-foreground print:bg-transparent print:text-black print:border print:border-black">
                     {pub.type}
                   </span>
-                  <span className="text-xs lg:text-[11px] text-muted-foreground font-medium">{pub.year}</span>
+                  <span className="text-xs text-muted-foreground font-medium">{pub.year}</span>
                 </div>
                 <h3 className="text-sm lg:text-xs font-bold text-foreground print:text-black leading-snug">
                   {pub.title}
@@ -73,11 +73,11 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
             </div>
 
             {pub.authors && pub.authors.length > 0 && (
-              <p className="text-xs lg:text-[11px] text-muted-foreground font-medium">{pub.authors.join(', ')}</p>
+              <p className="text-xs text-muted-foreground font-medium">{pub.authors.join(', ')}</p>
             )}
 
             {pub.venue && (
-              <p className="text-xs lg:text-[11px] text-muted-foreground/80 italic print:text-text-body">{pub.venue}</p>
+              <p className="text-xs text-muted-foreground/80 italic print:text-text-body">{pub.venue}</p>
             )}
           </div>
         ))}

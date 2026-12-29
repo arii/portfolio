@@ -38,7 +38,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(index)}
-                className="w-full text-left font-bold text-text-main text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl transition-colors cursor-pointer"
+                className="w-full text-left font-bold text-text-main text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md transition-colors cursor-pointer"
               >
                 <Stack direction="row" align="center" justify="between" p={4} className="gap-4">
                   <span>{faq.question}</span>

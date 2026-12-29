@@ -67,7 +67,7 @@ const About: React.FC = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link flex items-center space-x-3 transition-all min-h-[44px]"
+                    className="editorial-link flex items-center space-x-3 transition-all tap-target"
                   >
                     <Icon className="h-4 w-4 text-accent shrink-0" />
                     <span className="text-sm font-bold">{social.label}</span>
@@ -89,7 +89,7 @@ const About: React.FC = () => {
               ))}
             </div>
 
-            <div className="mt-6 p-5 rounded-xl bg-surface-alt/50 border border-border/50">
+            <div className="mt-6 p-5 rounded-md bg-surface-alt/50 border border-border/50">
               <h3 className="text-sm font-semibold text-text-main mb-3">🎨 Beyond the Code</h3>
               <div className="text-sm text-text-body leading-relaxed">
                 {profileData.bio[profileData.bio.length - 1]}

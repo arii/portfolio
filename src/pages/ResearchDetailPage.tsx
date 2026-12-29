@@ -141,7 +141,7 @@ const MermaidChart = ({ codeString }: { codeString: string }) => {
   return (
     <Box
       my={8}
-      className="mermaid-box overflow-hidden rounded-2xl border border-line bg-surface shadow-md"
+      className="mermaid-box overflow-hidden rounded-md border border-line bg-surface shadow-md"
     >
       <style>{`
         /* Viewport-aware touch action and scroll limits */
@@ -323,13 +323,13 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
 
   if (!post) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center rounded-3xl bg-surface/40 border border-line">
+      <div className="mx-auto max-w-3xl px-4 py-16 text-center rounded-md bg-surface/40 border border-line">
         <SEO title="Article Not Found" description="The requested research paper could not be found." />
         <h2 className="text-2xl font-bold text-text-main">Article Not Found</h2>
         <p className="mt-2 text-text-dim">The requested research paper could not be found.</p>
         <button
           onClick={onBack}
-          className="editorial-link mt-6 inline-flex items-center space-x-2 text-sm font-semibold transition-colors min-h-[44px]"
+          className="editorial-link mt-6 inline-flex items-center space-x-2 text-sm font-semibold transition-colors tap-target"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Research</span>
@@ -502,7 +502,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
       <article className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
         <button
           onClick={onBack}
-          className="inline-flex min-h-[44px] items-center space-x-2 text-sm font-semibold text-text-dim hover:text-accent-sky transition-colors"
+          className="inline-flex tap-target items-center space-x-2 text-sm font-semibold text-text-dim hover:text-accent-sky transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Articles</span>
@@ -535,7 +535,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
               >
                 <Download className="h-4 w-4 text-accent" />
                 <span>Download PDF Report</span>
@@ -546,7 +546,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
               >
                 <Video className="h-4 w-4 text-accent" />
                 <span>Watch Video Demo</span>
@@ -557,7 +557,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.playlistUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
               >
                 <Play className="h-4 w-4 text-accent" />
                 <span>Watch Playlist</span>
@@ -568,7 +568,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
               >
                 <GithubIcon className="h-4 w-4" />
                 <span>Source Repository</span>
@@ -579,7 +579,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors min-h-[44px]"
+                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
               >
                 <ExternalLink className="h-4 w-4 text-accent" />
                 <span>{matchingTool.externalLinkDisplayLabel || 'External Link'}</span>
@@ -609,7 +609,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
 
               if (isBlock) {
                 return (
-                  <div className="my-6 rounded-2xl border border-line overflow-hidden bg-bg">
+                  <div className="my-6 rounded-md border border-line overflow-hidden bg-bg">
                     {language && (
                       <div className="bg-surface px-4 py-2 border-b border-line text-xs font-semibold text-text-dim">
                         {language}
@@ -628,7 +628,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
               );
             },
             table: ({ children, ...props }) => (
-              <div className="my-6 w-full overflow-x-auto rounded-2xl border border-line bg-surface/10">
+              <div className="my-6 w-full overflow-x-auto rounded-md border border-line bg-surface/10">
                 <table className="w-full border-collapse text-sm" {...props}>
                   {children}
                 </table>
@@ -724,7 +724,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link inline-flex items-center space-x-2 text-sm font-semibold transition-colors min-h-[44px] mt-2"
+                    className="editorial-link inline-flex items-center space-x-2 text-sm font-semibold transition-colors tap-target mt-2"
                     {...props}
                   >
                     {children}
@@ -742,7 +742,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 if (parsed.embedUrl && isEmbedLink) {
                   return (
                     <div className="block space-y-2">
-                      <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-line bg-surface shadow-md">
+                      <div className="relative aspect-video w-full rounded-md overflow-hidden border border-line bg-surface shadow-md">
                         <iframe
                           src={parsed.embedUrl}
                           title={typeof children === 'string' ? children : 'YouTube video player'}
@@ -755,7 +755,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                         href={cleanHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center text-xs font-medium text-accent hover:underline"
+                        className="inline-flex tap-target items-center text-xs font-medium text-accent hover:underline"
                         {...props}
                       >
                         Open on YouTube ↗
@@ -871,7 +871,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
               if (/\.(mp4|webm)$/i.test(cleanSrc)) {
                 return (
                   <figure className="my-6 space-y-2">
-                    <div className="overflow-hidden rounded-2xl border border-line bg-surface/40 p-2 shadow-lg">
+                    <div className="overflow-hidden rounded-md border border-line bg-surface/40 p-2 shadow-lg">
                       <OptimizedVideo
                         mp4Src={cleanSrc.endsWith('.mp4') ? cleanSrc : undefined}
                         webmSrc={cleanSrc.endsWith('.webm') ? cleanSrc : undefined}
@@ -879,7 +879,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                         ariaLabel={alt || 'Project video'}
                         controls
                         containerClassName="w-full aspect-video"
-                        className="w-full h-full object-contain rounded-xl"
+                        className="w-full h-full object-contain rounded-md"
                       />
                     </div>
                     {alt && <figcaption className="text-center text-sm text-text-dim">{alt}</figcaption>}
@@ -943,12 +943,12 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 ? { aspectRatio: `${dimensions[1]} / ${dimensions[2]}`, maxWidth: Number(dimensions[1]) }
                 : undefined;
               const imgClasses = aspectClass || reservedSize
-                ? `w-full h-full ${objectFitClass} rounded-xl ${shouldInvert ? 'dark:invert dark:hue-rotate-180 dark:mix-blend-screen' : ''}`
-                : `${maxHeightClass} w-auto max-w-full h-auto ${objectFitClass} rounded-xl ${shouldInvert ? 'dark:invert dark:hue-rotate-180 dark:mix-blend-screen' : ''}`;
+                ? `w-full h-full ${objectFitClass} rounded-md ${shouldInvert ? 'dark:invert dark:hue-rotate-180 dark:mix-blend-screen' : ''}`
+                : `${maxHeightClass} w-auto max-w-full h-auto ${objectFitClass} rounded-md ${shouldInvert ? 'dark:invert dark:hue-rotate-180 dark:mix-blend-screen' : ''}`;
 
               return (
                 <figure className={`my-6 space-y-2 ${maxWidthClass}`}>
-                  <div className="overflow-hidden rounded-2xl border border-line bg-surface/40 p-2 shadow-lg flex items-center justify-center">
+                  <div className="overflow-hidden rounded-md border border-line bg-surface/40 p-2 shadow-lg flex items-center justify-center">
                     <div className={`w-full ${reservedSize ? maxHeightClass : ''}`} style={reservedSize}>
                       <SafeImage
                         src={cleanSrc}

@@ -66,6 +66,11 @@ body {
     @apply text-text-dim text-sm sm:text-base leading-relaxed;
   }
 
+  /* Minimum touch height for links and buttons. */
+  .tap-target {
+    @apply min-h-[44px];
+  }
+
   .section-title {
     @apply text-xl sm:text-2xl font-bold tracking-tight text-text-main;
   }
