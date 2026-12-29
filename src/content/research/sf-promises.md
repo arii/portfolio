@@ -65,7 +65,7 @@ As of December 28, 2026, the site lists:
   - **51 undecided** (the deadline passed and no saved source settles it either way)
   - **1 later closed or reversed** (met, then reopened)
 - **13 quarantined items** caught by deterministic checks before reaching the public tables
-- **100% agreement** against a **25-promise hand-labeled gold set**
+- **100% agreement** (21 of 21) with a **hand-labeled gold set**
 - **0.0% false-accept rate** across **50 automated adversarial mutations**: mutated quotes and doctored claims were rejected before publication
 
 For example: Mayor Daniel Lurie's promise to open a **24/7 crisis stabilization center at 822 Geary Street** resolved as **kept** after the facility opened on April 28, 2025, and admitted 344 people in its first five months, backed by four supporting sources and zero counter-sources. Conversely, the pledge to add **1,500 shelter beds in six months** resolved as **broken**. Every verdict links directly to its archived source so you can verify the trail yourself.
