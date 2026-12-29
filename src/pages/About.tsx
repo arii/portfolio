@@ -23,10 +23,10 @@ const About: React.FC = () => {
       />
       <div className="space-y-8 sm:space-y-12">
       <header className="space-y-3 border-b border-line/20 pb-6 sm:pb-8">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">
+        <h1 className="page-title">
           About Ariel
         </h1>
-        <p className="text-text-dim text-sm sm:text-base leading-relaxed">
+        <p className="page-lede">
           Robotics background, research history, and personal interests.
         </p>
       </header>
@@ -67,7 +67,7 @@ const About: React.FC = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link flex items-center space-x-3 transition-all min-h-[44px]"
+                    className="editorial-link flex items-center space-x-3 transition-all tap-target"
                   >
                     <Icon className="h-4 w-4 text-accent shrink-0" />
                     <span className="text-sm font-bold">{social.label}</span>
@@ -80,7 +80,7 @@ const About: React.FC = () => {
 
         <section className="order-2 lg:order-none lg:col-span-8 lg:col-start-1 lg:row-start-1 space-y-8 sm:space-y-10">
           <div className="editorial-panel space-y-6 p-6 sm:p-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30">
+            <h2 className="section-title pb-3 border-b border-line/30">
               Biography
             </h2>
             <div className="space-y-4 text-text-body leading-relaxed text-sm sm:text-base">
@@ -89,7 +89,7 @@ const About: React.FC = () => {
               ))}
             </div>
 
-            <div className="mt-6 p-5 rounded-xl bg-surface-alt/50 border border-border/50">
+            <div className="mt-6 p-5 rounded-md bg-surface-alt/50 border border-border/50">
               <h3 className="text-sm font-semibold text-text-main mb-3">🎨 Beyond the Code</h3>
               <div className="text-sm text-text-body leading-relaxed">
                 {profileData.bio[profileData.bio.length - 1]}
@@ -97,7 +97,7 @@ const About: React.FC = () => {
             </div>
           </div>
 
-          <div className="border border-accent/20 bg-accent/5 rounded-3xl p-6 sm:p-8 space-y-3">
+          <div className="border border-accent/20 bg-accent/5 rounded-md p-6 sm:p-8 space-y-3">
             <span className="text-sm font-semibold text-text-main flex items-center space-x-1.5">
               <span className="h-2 w-2 rounded-md bg-accent"></span>
               <span>Current Availability</span>

@@ -62,13 +62,13 @@ const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
 
       <div className="space-y-8 sm:space-y-14">
         <header className="space-y-2.5 border-b border-line/20 pb-5 sm:pb-8">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">Robotics &amp; Algorithmic Research</h1>
-          <p className="text-text-dim text-sm sm:text-base leading-relaxed">Planning under uncertainty, conformant belief-state manipulation, multi-robot coordination, and hardware automation systems.</p>
+          <h1 className="page-title">Robotics &amp; Algorithmic Research</h1>
+          <p className="page-lede">Planning under uncertainty, conformant belief-state manipulation, multi-robot coordination, and hardware automation systems.</p>
         </header>
 
         <section className="space-y-5 sm:space-y-8" id="thesis">
           <div className="border-b border-line pb-3 flex items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2 font-display"><Layers className="h-5 w-5 text-accent shrink-0" /><span>Graduate Theses</span></h2>
+            <h2 className="section-title flex items-center space-x-2"><Layers className="h-5 w-5 text-accent shrink-0" /><span>Graduate Theses</span></h2>
             <span className="editorial-label shrink-0">MIT CSAIL</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-5xl">
@@ -78,7 +78,7 @@ const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
 
         <section className="space-y-5 sm:space-y-8" id="autonomous">
           <div className="border-b border-line pb-3 flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2 font-display"><Wrench className="h-5 w-5 text-accent shrink-0" /><span>Robotics and Academic Projects</span></h2>
+            <h2 className="section-title flex items-center space-x-2"><Wrench className="h-5 w-5 text-accent shrink-0" /><span>Robotics and Academic Projects</span></h2>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {autonomousTools.map((tool) => (<ToolCard key={tool.id} tool={tool} onNavigate={onNavigate} />))}

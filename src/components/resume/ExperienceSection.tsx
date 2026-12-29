@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Briefcase, ExternalLink } from 'lucide-react';
 import { ResumeExperience } from '@/data/resume';
+import { ResumeSectionHeader } from './ResumeSectionHeader';
 
 export interface ExperienceSectionProps {
   experiences: ResumeExperience[];
@@ -56,7 +57,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
       ref={isLegacy && idx === 4 ? legacyRef : undefined}
       tabIndex={isLegacy && idx === 4 ? -1 : undefined}
       id={isLegacy && idx === 4 ? "legacy-experience" : undefined}
-      className="relative pl-4 sm:pl-6 border-l-2 border-border print:border-black print:pl-4 focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-lg"
+      className="relative pl-4 sm:pl-6 border-l-2 border-border print:border-black print:pl-4 focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-md"
     >
       <div className="absolute w-3 h-3 bg-primary rounded-md -left-[7px] top-1.5 print:bg-black" />
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-1 print:flex-row print:justify-between print:mb-0.5">
@@ -108,10 +109,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
 
   return (
     <section id="experience" className="print:mb-8 scroll-mt-24">
-      <div className="flex items-center space-x-3 mb-5 sm:mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
-        <Briefcase className="h-6 w-6 text-primary print:text-black" />
-        <h2 className="text-2xl font-semibold text-foreground print:text-black">Experience</h2>
-      </div>
+      <ResumeSectionHeader icon={Briefcase} title="Experience" />
       <div className="space-y-8 print:space-y-6">
         {primaryExperiences.map((exp, idx) => renderExperienceItem(exp, idx))}
 
@@ -120,7 +118,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             <button
               type="button"
               onClick={onToggleExpand}
-              className="text-xs font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 px-4 py-2 rounded-md transition-colors min-h-[44px]"
+              className="text-xs font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 px-4 py-2 rounded-md transition-colors tap-target"
               aria-expanded={isExpanded}
               aria-controls="legacy-experience"
             >

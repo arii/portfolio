@@ -114,14 +114,14 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
 
       <div className="space-y-8 sm:space-y-14">
         <header className="space-y-2.5 border-b border-line/20 pb-5 sm:pb-8">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">DevAI &amp; Software Systems</h1>
-          <p className="text-text-dim text-sm sm:text-base leading-relaxed">System architectures, agentic CI/CD pipelines, autonomous developer tooling, and shipped production applications.</p>
+          <h1 className="page-title">DevAI &amp; Software Systems</h1>
+          <p className="page-lede">System architectures, agentic CI/CD pipelines, autonomous developer tooling, and shipped production applications.</p>
         </header>
 
         <section className="space-y-5 sm:space-y-8" id="flagship">
           <div className="border-b border-line pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <div className="space-y-1">
-              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2">
+              <h2 className="section-title flex items-center space-x-2">
                 <Layers className="h-5 w-5 text-accent shrink-0" />
                 <span>Products built with DevAI</span>
               </h2>
@@ -151,7 +151,7 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
                       href={tool.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline underline-offset-4 transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-accent"
+                      className="underline underline-offset-4 transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-md after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-accent"
                     >
                       {tool.name}
                     </a>
@@ -170,7 +170,7 @@ const DevAIListPage: React.FC<DevAIListPageProps> = ({ onNavigate }) => {
         <section className="space-y-5 sm:space-y-8" id="articles">
           <div className="border-b border-line pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <div className="space-y-1">
-              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-text-main flex items-center space-x-2 font-display">
+              <h2 className="section-title flex items-center space-x-2">
                 <Layers className="h-5 w-5 text-accent shrink-0" />
                 <span>Engineering Deep-Dives</span>
               </h2>

@@ -18,7 +18,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
 
   return (
     <Box className="editorial-panel" p={6}>
-      <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30 mb-6">
+      <h2 className="section-title pb-3 border-b border-line/30 mb-6">
         Frequently Asked Questions
       </h2>
       <Stack className="space-y-4">
@@ -38,7 +38,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(index)}
-                className="w-full text-left font-bold text-text-main text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl transition-colors cursor-pointer"
+                className="w-full text-left font-bold text-text-main text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md transition-colors cursor-pointer"
               >
                 <Stack direction="row" align="center" justify="between" p={4} className="gap-4">
                   <span>{faq.question}</span>

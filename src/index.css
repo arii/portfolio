@@ -56,4 +56,27 @@ body {
   .editorial-link {
     @apply text-text-main underline underline-offset-4;
   }
+
+  /* Page and section headings: use these instead of repeating size classes per page. */
+  .page-title {
+    @apply text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight;
+  }
+
+  .page-lede {
+    @apply text-text-dim text-sm sm:text-base leading-relaxed;
+  }
+
+  /* Minimum touch height for links and buttons. */
+  .tap-target {
+    @apply min-h-[44px];
+  }
+
+  /* Small text link under a card or article header. */
+  .action-link {
+    @apply editorial-link tap-target inline-flex items-center text-xs font-semibold transition-colors;
+  }
+
+  .section-title {
+    @apply text-xl sm:text-2xl font-bold tracking-tight text-text-main;
+  }
 }

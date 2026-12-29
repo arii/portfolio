@@ -88,7 +88,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
               e.stopPropagation();
               handleInternalClick(e);
             }}
-            className="editorial-link relative z-20 mt-auto inline-flex items-center space-x-1.5 self-start text-xs font-semibold transition-colors min-h-[44px] cursor-pointer"
+            className="editorial-link relative z-20 mt-auto inline-flex items-center space-x-1.5 self-start text-xs font-semibold transition-colors tap-target cursor-pointer"
           >
             <span>Read the Deep-Dive</span><ArrowRight className="h-3.5 w-3.5" />
           </a>
@@ -101,7 +101,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`${tool.externalLinkDisplayLabel || 'Historical Demo'}: ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px]"
+                className="action-link space-x-1.5"
               >
                 <span>{tool.externalLinkDisplayLabel || 'Historical Demo'}</span><ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -113,7 +113,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Source Repo for ${tool.title} on GitHub`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px] "
+                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors tap-target "
               >
                 <span>Source Repo</span><GithubIcon className="h-3.5 w-3.5" />
               </a>

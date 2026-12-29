@@ -136,7 +136,7 @@ const ConsultingPrototype: React.FC = () => {
 
       {/* Services */}
       <Box as="section" aria-labelledby="services-heading" className="space-y-5">
-        <h2 id="services-heading" className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">
+        <h2 id="services-heading" className="section-title">
           What I help with
         </h2>
         <Grid cols={1} md={2} lg={4} gap={5}>
@@ -156,7 +156,7 @@ const ConsultingPrototype: React.FC = () => {
 
       {/* Selected work */}
       <Box as="section" aria-labelledby="work-heading" className="space-y-5">
-        <h2 id="work-heading" className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">
+        <h2 id="work-heading" className="section-title">
           Selected work
         </h2>
         <Grid cols={1} md={3} gap={5}>
@@ -171,7 +171,7 @@ const ConsultingPrototype: React.FC = () => {
               <p className="text-sm text-text-body leading-relaxed text-pretty">{item.description}</p>
               <a
                 href={item.href}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                className="inline-flex tap-target items-center gap-1.5 text-sm font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
               >
                 <span>{item.linkLabel}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -183,7 +183,7 @@ const ConsultingPrototype: React.FC = () => {
 
       {/* How it works */}
       <Box as="section" aria-labelledby="process-heading" className="space-y-5">
-        <h2 id="process-heading" className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">
+        <h2 id="process-heading" className="section-title">
           How it works
         </h2>
         <Grid as="ol" cols={1} md={2} lg={4} gap={5}>
@@ -197,7 +197,7 @@ const ConsultingPrototype: React.FC = () => {
               <Stack
                 align="center"
                 justify="center"
-                className="w-8 h-8 rounded-lg bg-surface border border-line text-sm font-black text-accent"
+                className="w-8 h-8 rounded-md bg-surface border border-line text-sm font-black text-accent"
               >
                 {index + 1}
               </Stack>
@@ -217,7 +217,7 @@ const ConsultingPrototype: React.FC = () => {
         className="editorial-panel sm:p-10 space-y-6"
       >
         <Stack direction="col" className="space-y-3">
-          <h2 id="contact-heading" className="text-xl sm:text-2xl font-bold text-text-main tracking-tight text-balance">
+          <h2 id="contact-heading" className="section-title text-balance">
             Have a robot that works in the lab but not in the building?
           </h2>
           <p className="text-sm sm:text-base text-text-body leading-relaxed max-w-2xl text-pretty">

@@ -161,7 +161,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                     onNavigate(targetSlug);
                   }
                 }}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px] cursor-pointer"
+                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors tap-target cursor-pointer"
               >
                 <span>Deep-Dive</span><ArrowRight className="h-3.5 w-3.5" />
               </a>
@@ -173,7 +173,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Watch Video for ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px]"
+                className="action-link space-x-1.5"
               >
                 <Video className="h-3.5 w-3.5 text-accent" /><span>Watch Video</span>
               </a>
@@ -185,7 +185,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`${tool.externalLinkDisplayLabel || 'Open Link'}: ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center space-x-1.5 editorial-link text-xs font-semibold transition-colors min-h-[44px]"
+                className="inline-flex items-center space-x-1.5 editorial-link text-xs font-semibold transition-colors tap-target"
               >
                 <span>{tool.externalLinkDisplayLabel || 'Open Link'}</span><ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -197,7 +197,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Watch Playlist for ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px]"
+                className="action-link space-x-1.5"
               >
                 <Play className="h-3.5 w-3.5 text-accent" />
                 <span>Watch Playlist</span>
@@ -210,7 +210,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Source Repo for ${tool.title} on GitHub`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors min-h-[44px]"
+                className="action-link space-x-1.5"
               >
                 <span>Source Repo</span><GithubIcon className="h-3.5 w-3.5" />
               </a>
