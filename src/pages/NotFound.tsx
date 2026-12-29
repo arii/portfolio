@@ -14,9 +14,9 @@ const NotFound: React.FC = () => (
     <h1 className="mt-2 text-3xl font-bold">Page not found</h1>
     <p className="mt-4">This page doesn&apos;t exist or has moved.</p>
     <p className="mt-6 flex justify-center gap-6">
-      <Link to="/" className="underline">Home</Link>
-      <Link to="/research/" className="underline">Research</Link>
-      <Link to="/devai/" className="underline">DevAI</Link>
+      <Link to="/" className="inline-flex min-h-[44px] items-center underline">Home</Link>
+      <Link to="/research/" className="inline-flex min-h-[44px] items-center underline">Research</Link>
+      <Link to="/devai/" className="inline-flex min-h-[44px] items-center underline">DevAI</Link>
     </p>
   </section>
 );

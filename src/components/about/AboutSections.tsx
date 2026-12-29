@@ -24,7 +24,7 @@ export const CareerHighlightsSection: React.FC<{ highlights: ProfileData['highli
 );
 
 export const AtAGlanceSidebar: React.FC<{ details: ProfileData['details'] }> = ({ details }) => (
-  <div className="editorial-panel p-6 space-y-4">
+  <div className="order-3 editorial-panel p-6 space-y-4">
     <h3 className="text-sm font-semibold text-text-main flex items-center space-x-1.5 font-sans">
       <span>At a Glance</span>
     </h3>
