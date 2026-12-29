@@ -502,7 +502,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
       <article className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
         <button
           onClick={onBack}
-          className="inline-flex items-center space-x-2 text-sm font-semibold text-text-dim hover:text-accent-sky transition-colors"
+          className="inline-flex min-h-[44px] items-center space-x-2 text-sm font-semibold text-text-dim hover:text-accent-sky transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Articles</span>
@@ -769,7 +769,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                     href={cleanHref}
                     target={cleanHref.startsWith('http') ? '_blank' : undefined}
                     rel={cleanHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="text-accent hover:underline font-medium"
+                    className="text-accent hover:underline font-medium break-words"
                     {...props}
                   >
                     {children}
@@ -780,7 +780,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
               return (
                 <a
                   href={href}
-                  className="text-accent hover:underline font-medium"
+                  className="text-accent hover:underline font-medium break-words"
                   {...props}
                 >
                   {children}

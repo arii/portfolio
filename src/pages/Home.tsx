@@ -48,14 +48,14 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   const homeSchemas = getPersonAndProfileSchema('/');
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div className="space-y-6 sm:space-y-8 max-w-6xl mx-auto sm:px-6 lg:px-8 sm:py-8">
       <SEO
         description="Ariel Anders Consulting in San Francisco: robotics, AI implementation, teaching, and technical writing. Explore Ariel’s open-source work and research."
         canonicalUrl="/"
         jsonLd={homeSchemas}
       />
       {/* Restructured to Balanced Vertical Layout with Optimized Spacing */}
-      <section className="bg-surface/60 border border-line rounded-2xl p-6 sm:p-8 shadow-xl backdrop-blur-sm space-y-6">
+      <section className="bg-surface/60 border border-line rounded-2xl p-5 sm:p-8 shadow-xl backdrop-blur-sm space-y-6">
         {/* Top block: Bio and CTAs */}
         <div className="flex flex-col gap-6 pb-6 border-b border-line/80">
           <div className="space-y-3 flex-1">
@@ -85,7 +85,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                    handleNav('consulting');
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-text-main hover:bg-text-body text-bg px-5 py-2.5 w-full max-w-xs sm:max-w-none sm:w-auto whitespace-nowrap text-sm font-bold shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-text-main hover:bg-text-body text-bg px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold shadow transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-main min-h-[44px]"
             >
               <Briefcase className="w-4 h-4" />
               <span>Work With Me</span>
@@ -100,7 +100,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                    handleNav('devai');
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full max-w-xs sm:max-w-none sm:w-auto whitespace-nowrap text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[44px]"
             >
               <Bot className="w-4 h-4" />
               <span>View Agentic DevAI Work</span>
@@ -115,7 +115,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                   handleNav('research');
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full max-w-xs sm:max-w-none sm:w-auto whitespace-nowrap text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-text-body hover:text-text-main hover:bg-surface-elevated px-5 py-2.5 w-full sm:w-auto whitespace-nowrap text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border min-h-[44px]"
             >
               <Cpu className="w-4 h-4" />
               <span>View Robotics Research</span>
@@ -135,7 +135,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
             {PHILOSOPHY_TENETS.map((tenet) => (
               <div key={tenet.id} className="space-y-1.5">
                 <h3 className="text-sm sm:text-base font-bold text-text-main text-balance">{tenet.title}</h3>
-                <p className="text-xs sm:text-sm text-text-body leading-relaxed text-pretty">{tenet.description}</p>
+                <p className="text-sm text-text-body leading-relaxed text-pretty">{tenet.description}</p>
               </div>
             ))}
           </div>
@@ -143,7 +143,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       </section>
 
       {/* Middle Grid: Featured Cards (Entire surface is clickable) */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 pt-2">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 sm:pt-2">
         <h2 className="sr-only">Featured Work</h2>
         {FEATURED_CARDS.map((card) => (
           <HeroPathCard key={card.id} card={card} onNavigate={handleNav} />
@@ -159,7 +159,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
               {getCalloutIcon(feature.iconName)}
               <div className="space-y-1">
                 <h3 className="text-sm sm:text-base font-bold text-text-main text-balance group-hover:underline underline-offset-4">{feature.title}</h3>
-                <p className="text-xs sm:text-sm text-text-dim leading-relaxed text-pretty">{feature.description}</p>
+                <p className="text-sm text-text-dim leading-relaxed text-pretty">{feature.description}</p>
               </div>
             </Link>
           ))}

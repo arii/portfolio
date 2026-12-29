@@ -54,7 +54,7 @@ const HeroPathCard: React.FC<HeroPathCardProps> = ({ card, onNavigate }) => {
         <Link
           to={card.href}
           onClick={handleClick}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-accent group-hover:underline focus:outline-none after:absolute after:inset-0"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-accent group-hover:underline focus:outline-none after:absolute after:inset-0"
           aria-label={`${card.title} - ${card.ctaText}`}
         >
           <span>{card.ctaText}</span>

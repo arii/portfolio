@@ -39,8 +39,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       <div id="projects-content" className="space-y-3.5">
         {displayedProjects.map((project, idx) => (
           <div key={idx} className="bg-card border border-border/80 p-3.5 rounded-xl space-y-2 hover:border-primary/50 transition-colors print:border-none print:p-0 print:bg-transparent">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="text-xs font-bold text-foreground print:text-black leading-snug">
+            <div className="flex flex-col-reverse items-start gap-1.5 sm:flex-row sm:justify-between sm:gap-2">
+              <h3 className="text-sm lg:text-xs font-bold text-foreground print:text-black leading-snug">
                 {project.link ? (() => {
                   const trimmed = project.title.trim();
                   const splitIdx = trimmed.lastIndexOf(' ');
@@ -51,7 +51,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       {leading}
                       <span className="whitespace-nowrap">
                         {trailing}
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="ml-1 inline-flex min-h-6 min-w-6 items-center justify-center align-middle text-muted-foreground hover:text-primary transition-colors print:hidden" aria-label={`Open ${project.title}`}>
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="ml-1 relative after:absolute after:-inset-2.5 lg:after:hidden inline-flex min-h-6 min-w-6 items-center justify-center align-middle text-muted-foreground hover:text-primary transition-colors print:hidden" aria-label={`Open ${project.title}`}>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       </span>
@@ -60,16 +60,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 })() : project.title}
               </h3>
               {project.metric && (
-                <span className="shrink-0 px-2 py-0.5 text-[10px] font-semibold rounded-md bg-primary/10 text-primary border border-primary/20 print:border-border print:text-black print:bg-transparent">
+                <span className="shrink-0 px-2 py-0.5 text-xs lg:text-[10px] font-semibold rounded-md bg-primary/10 text-primary border border-primary/20 print:border-border print:text-black print:bg-transparent">
                   {project.metric}
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed print:text-text-body">{project.description}</p>
+            <p className="text-xs lg:text-[11px] text-muted-foreground leading-relaxed print:text-text-body">{project.description}</p>
             {project.techStack && (
               <div className="flex flex-wrap gap-1 pt-1 print:hidden">
                 {project.techStack.map((tech, tIdx) => (
-                  <span key={tIdx} className="px-1.5 py-0.5 text-[9px] rounded-md bg-secondary/80 text-foreground border border-border/50">
+                  <span key={tIdx} className="px-1.5 py-0.5 text-xs lg:text-[9px] rounded-md bg-secondary/80 text-foreground border border-border/50">
                     {tech}
                   </span>
                 ))}
