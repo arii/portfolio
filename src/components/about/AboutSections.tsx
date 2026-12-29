@@ -4,7 +4,7 @@ import { ProfileData } from '@/data/aboutData';
 
 export const CareerHighlightsSection: React.FC<{ highlights: ProfileData['highlights'] }> = ({ highlights }) => (
   <div className="editorial-panel space-y-6 p-6 sm:p-8">
-    <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30">
+    <h2 className="section-title pb-3 border-b border-line/30">
       Career Highlights
     </h2>
     <div className="space-y-4">

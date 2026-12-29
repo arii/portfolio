@@ -17,11 +17,11 @@ export const ResumeHeader: React.FC<ResumeHeaderProps> = ({
     <Box as="header" className="border-b border-line/20 pb-5 sm:pb-8">
       <Stack direction={{ base: 'col', sm: 'row' }} justify="between" className="items-start sm:items-center gap-3 sm:gap-4">
         <Stack direction="col" className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">
+          <h1 className="page-title">
             <span className="print:hidden">Resume</span>
             <span className="hidden print:inline text-black">Ariel Anders, PhD</span>
           </h1>
-          <p className="text-text-dim text-sm sm:text-base leading-relaxed print:text-black">
+          <p className="page-lede print:text-black">
             Roboticist &amp; AI Engineer &middot; Professional experience, technical skills, and education.
           </p>
         </Stack>

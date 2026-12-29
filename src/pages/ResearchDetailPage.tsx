@@ -668,7 +668,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
               const id = textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
               return (
-                <h2 id={id || undefined} className="text-xl sm:text-2xl font-bold text-text-main mt-10 sm:mt-12 mb-4 pb-2 border-b border-line" {...props}>
+                <h2 id={id || undefined} className="section-title mt-10 sm:mt-12 mb-4 pb-2 border-b border-line" {...props}>
                   {children}
                 </h2>
               );

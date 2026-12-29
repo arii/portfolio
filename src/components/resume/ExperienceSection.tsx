@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Briefcase, ExternalLink } from 'lucide-react';
 import { ResumeExperience } from '@/data/resume';
+import { ResumeSectionHeader } from './ResumeSectionHeader';
 
 export interface ExperienceSectionProps {
   experiences: ResumeExperience[];
@@ -108,10 +109,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
 
   return (
     <section id="experience" className="print:mb-8 scroll-mt-24">
-      <div className="flex items-center space-x-3 mb-5 sm:mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
-        <Briefcase className="h-6 w-6 text-primary print:text-black" />
-        <h2 className="text-2xl font-semibold text-foreground print:text-black">Experience</h2>
-      </div>
+      <ResumeSectionHeader icon={Briefcase} title="Experience" />
       <div className="space-y-8 print:space-y-6">
         {primaryExperiences.map((exp, idx) => renderExperienceItem(exp, idx))}
 

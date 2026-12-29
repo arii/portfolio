@@ -149,7 +149,7 @@ const Consulting: React.FC = () => {
       {/* Services */}
       <Box as="section" className="space-y-5">
         <Stack direction="col" className="space-y-2">
-          <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">
+          <h2 className="section-title">
             What I help with
           </h2>
         </Stack>
@@ -186,7 +186,7 @@ const Consulting: React.FC = () => {
 
       {/* Engagement formats */}
       <Box as="section" className="space-y-5">
-        <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">
+        <h2 className="section-title">
           How engagements work
         </h2>
         <Grid cols={1} md={3} gap={5}>
@@ -217,7 +217,7 @@ const Consulting: React.FC = () => {
 
       {/* Selected work */}
       <Box as="section" aria-labelledby="work-heading" className="space-y-5">
-        <h2 id="work-heading" className="text-xl sm:text-2xl font-bold text-text-main tracking-tight">
+        <h2 id="work-heading" className="section-title">
           Selected work
         </h2>
         <Grid cols={1} md={3} gap={5}>
@@ -252,7 +252,7 @@ const Consulting: React.FC = () => {
         p={6}
         className="editorial-panel scroll-mt-24 sm:p-10 text-center space-y-4"
       >
-        <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight text-balance">
+        <h2 className="section-title text-balance">
           What are you working on?
         </h2>
         <p className="text-sm sm:text-base text-text-body leading-relaxed max-w-2xl mx-auto text-pretty">

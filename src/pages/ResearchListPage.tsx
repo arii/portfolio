@@ -62,8 +62,8 @@ const ResearchListPage: React.FC<ResearchListPageProps> = ({ onNavigate }) => {
 
       <div className="space-y-8 sm:space-y-14">
         <header className="space-y-2.5 border-b border-line/20 pb-5 sm:pb-8">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">Robotics &amp; Algorithmic Research</h1>
-          <p className="text-text-dim text-sm sm:text-base leading-relaxed">Planning under uncertainty, conformant belief-state manipulation, multi-robot coordination, and hardware automation systems.</p>
+          <h1 className="page-title">Robotics &amp; Algorithmic Research</h1>
+          <p className="page-lede">Planning under uncertainty, conformant belief-state manipulation, multi-robot coordination, and hardware automation systems.</p>
         </header>
 
         <section className="space-y-5 sm:space-y-8" id="thesis">

@@ -18,7 +18,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
 
   return (
     <Box className="editorial-panel" p={6}>
-      <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30 mb-6">
+      <h2 className="section-title pb-3 border-b border-line/30 mb-6">
         Frequently Asked Questions
       </h2>
       <Stack className="space-y-4">

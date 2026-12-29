@@ -23,10 +23,10 @@ const About: React.FC = () => {
       />
       <div className="space-y-8 sm:space-y-12">
       <header className="space-y-3 border-b border-line/20 pb-6 sm:pb-8">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text-main leading-tight">
+        <h1 className="page-title">
           About Ariel
         </h1>
-        <p className="text-text-dim text-sm sm:text-base leading-relaxed">
+        <p className="page-lede">
           Robotics background, research history, and personal interests.
         </p>
       </header>
@@ -80,7 +80,7 @@ const About: React.FC = () => {
 
         <section className="order-2 lg:order-none lg:col-span-8 lg:col-start-1 lg:row-start-1 space-y-8 sm:space-y-10">
           <div className="editorial-panel space-y-6 p-6 sm:p-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30">
+            <h2 className="section-title pb-3 border-b border-line/30">
               Biography
             </h2>
             <div className="space-y-4 text-text-body leading-relaxed text-sm sm:text-base">

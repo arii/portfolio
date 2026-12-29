@@ -1,6 +1,7 @@
 import React from 'react';
 import { FileText, ExternalLink } from 'lucide-react';
 import { ResumePublication } from '@/data/resume';
+import { ResumeSectionHeader } from './ResumeSectionHeader';
 
 export interface PublicationsSectionProps {
   publications: ResumePublication[];
@@ -21,34 +22,24 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
 
   return (
     <section id="publications" className="print:mb-6 print:break-inside-avoid scroll-mt-24">
-      <div className="flex flex-wrap items-center justify-between gap-x-3 mb-5 sm:mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
-        <div className="flex items-center space-x-3">
-          <FileText className="h-6 w-6 text-primary print:text-black" />
-          <h2 className="text-2xl font-semibold text-foreground print:text-black">Publications & Theses</h2>
-        </div>
-        <div className="flex items-center gap-3 print:hidden">
-          {isCollapsible && onToggleExpand && (
-            <button
-              type="button"
-              onClick={onToggleExpand}
-              className="text-xs font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-md transition-colors print:hidden min-h-[44px] min-w-[80px]"
-              aria-expanded={isExpanded}
-              aria-controls="publications-content"
-            >
-              {isExpanded ? 'Collapse' : 'Expand'}
-            </button>
-          )}
-          <a
-            href={scholarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline min-h-[44px] whitespace-nowrap"
-          >
-            <span>Google Scholar</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
-        </div>
-      </div>
+      <ResumeSectionHeader
+        icon={FileText}
+        title="Publications & Theses"
+        contentId="publications-content"
+        isCollapsible={isCollapsible}
+        isExpanded={isExpanded}
+        onToggleExpand={onToggleExpand}
+      >
+        <a
+          href={scholarUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline min-h-[44px] whitespace-nowrap"
+        >
+          <span>Google Scholar</span>
+          <ExternalLink className="w-3 h-3" />
+        </a>
+      </ResumeSectionHeader>
 
       <div id="publications-content" className="space-y-3">
         {displayedPublications.map((pub) => (

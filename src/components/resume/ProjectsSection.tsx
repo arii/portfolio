@@ -1,6 +1,7 @@
 import React from 'react';
 import { FolderGit2, ExternalLink } from 'lucide-react';
 import { ResumeProject } from '@/data/resume';
+import { ResumeSectionHeader } from './ResumeSectionHeader';
 
 export interface ProjectsSectionProps {
   projects: ResumeProject[];
@@ -19,23 +20,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   return (
     <section id="projects" className="print:mb-6 print:break-inside-avoid scroll-mt-24">
-      <div className="flex items-center justify-between mb-5 sm:mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
-        <div className="flex items-center space-x-3">
-          <FolderGit2 className="h-6 w-6 text-primary print:text-black" />
-          <h2 className="text-2xl font-semibold text-foreground print:text-black">Impact Projects</h2>
-        </div>
-        {isCollapsible && onToggleExpand && (
-          <button
-            type="button"
-            onClick={onToggleExpand}
-            className="text-xs font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-md transition-colors print:hidden min-h-[44px] min-w-[80px]"
-            aria-expanded={isExpanded}
-            aria-controls="projects-content"
-          >
-            {isExpanded ? 'Collapse' : 'Expand'}
-          </button>
-        )}
-      </div>
+      <ResumeSectionHeader
+        icon={FolderGit2}
+        title="Impact Projects"
+        contentId="projects-content"
+        isCollapsible={isCollapsible}
+        isExpanded={isExpanded}
+        onToggleExpand={onToggleExpand}
+      />
       <div id="projects-content" className="space-y-3.5">
         {displayedProjects.map((project, idx) => (
           <div key={idx} className="bg-card border border-border/80 p-3.5 rounded-xl space-y-2 hover:border-primary/50 transition-colors print:border-none print:p-0 print:bg-transparent">

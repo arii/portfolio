@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, ExternalLink } from 'lucide-react';
 import { ResumeHonor } from '@/data/resume';
+import { ResumeSectionHeader } from './ResumeSectionHeader';
 
 export interface HonorsSectionProps {
   honors: ResumeHonor[];
@@ -19,23 +20,14 @@ export const HonorsSection: React.FC<HonorsSectionProps> = ({
 
   return (
     <section id="honors" className="print:mb-8 print:break-inside-avoid scroll-mt-24">
-      <div className="flex items-center justify-between mb-5 sm:mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
-        <div className="flex items-center space-x-3">
-          <Award className="h-6 w-6 text-primary print:text-black" />
-          <h2 className="text-2xl font-semibold text-foreground print:text-black">Honors & Recognition</h2>
-        </div>
-        {isCollapsible && onToggleExpand && (
-          <button
-            type="button"
-            onClick={onToggleExpand}
-            className="text-xs font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-md transition-colors print:hidden min-h-[44px] min-w-[80px]"
-            aria-expanded={isExpanded}
-            aria-controls="honors-content"
-          >
-            {isExpanded ? 'Collapse' : 'Expand'}
-          </button>
-        )}
-      </div>
+      <ResumeSectionHeader
+        icon={Award}
+        title="Honors & Recognition"
+        contentId="honors-content"
+        isCollapsible={isCollapsible}
+        isExpanded={isExpanded}
+        onToggleExpand={onToggleExpand}
+      />
       <div id="honors-content" className="space-y-3">
         {displayedHonors.map((honor, idx) => {
           const trimmed = honor.title.trim();
