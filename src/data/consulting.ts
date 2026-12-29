@@ -48,6 +48,7 @@ export interface ConsultingService {
   id: string;
   title: string;
   description: string;
+  proof: string;
   iconName: ConsultingIconName;
 }
 
@@ -59,73 +60,49 @@ export interface EngagementFormat {
 
 export const CONSULTING_SERVICES: ConsultingService[] = [
   {
-    id: 'navigation',
-    title: 'Navigation & Localization',
+    id: 'bring-up',
+    title: '0-to-1 Bring-Up & Field Reliability',
     description:
-      'ROS 2 navigation bring-up, tuning, and localization debugging.',
+      'ROS 2 navigation bring-up, localization debugging, low-level arm and gripper control, sensor drivers, and state estimation.',
+    proof: 'First roboticist at Robust.AI · Ex-Waymo Motion Planning',
     iconName: 'compass',
   },
   {
-    id: 'planning',
-    title: 'Planning & Symbolic AI',
+    id: 'embodied-ai',
+    title: 'Embodied AI & Teleoperation Pipelines',
     description:
-      'Task and motion planning, behavior trees, and symbolic planners.',
-    iconName: 'compass',
-  },
-  {
-    id: 'controllers',
-    title: 'Low-Level Control',
-    description:
-      'Arm and gripper controllers, sensor drivers, and state estimation.',
-    iconName: 'compass',
-  },
-  {
-    id: 'teleop-data',
-    title: 'Teleoperation & Data Collection',
-    description:
-      'VR teleoperation over WebRTC, synchronized camera recording, and training-data cleanup.',
+      'VR teleoperation over WebRTC, synchronized camera recording, training-data cleanup, and deploying VLA or world models onto real hardware.',
+    proof: 'Deployed on real robot arms for early-stage startup contracts',
     iconName: 'cpu',
   },
   {
-    id: 'robot-learning',
-    title: 'VLA & World Models',
+    id: 'leadership',
+    title: 'Technical Leadership & Engineering Velocity',
     description:
-      'Vision-language-action (VLA) and world model setup, GPU serving, and on-robot debugging.',
-    iconName: 'cpu',
-  },
-  {
-    id: 'agents',
-    title: 'Agent Harnesses & CI/CD',
-    description:
-      'Agent harnesses, PR review agents, Python linting, CI/CD, and Docker builds.',
-    iconName: 'cpu',
+      'System architecture, task and motion planning, CI/CD, Docker builds, Python linting, and agent harnesses for robotics codebases.',
+    proof: 'MIT PhD in Computer Science · Robotics engineering since 2010',
+    iconName: 'users',
   },
 ];
 
 export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
   {
-    id: 'hands-on',
-    title: 'Hands-On Project',
+    id: 'ongoing',
+    title: 'Ongoing Leadership',
     description:
-      'A few weeks of engineering in your repo and on your robot, scoped to one problem.',
+      'Embedded part-time or ongoing. I guide system architecture, own critical subsystems, and unblock your team directly in the codebase.',
+  },
+  {
+    id: 'sprint',
+    title: 'Focused Full-Time Sprints',
+    description:
+      'Time-boxed, full-time pushes to hit a hardware milestone, ship an investor demo, or resolve a blocking reliability issue.',
   },
   {
     id: 'audit',
-    title: 'Technical Audit',
+    title: 'Audits & Diligence',
     description:
-      'A 2–4 week review of your navigation, localization, or planning stack. Deliverable: written findings report and prioritized fix roadmap.',
-  },
-  {
-    id: 'retainer',
-    title: 'Advisory Retainer',
-    description:
-      'Architecture reviews, design-doc feedback, and debugging support.',
-  },
-  {
-    id: 'calls',
-    title: 'Diligence Calls',
-    description:
-      'Single-session technical diligence for investors and teams.',
+      '2 to 4 week stack and architecture audits for startups, monthly advisory, and technical diligence calls for robotics investors.',
   },
 ];
 
@@ -144,9 +121,6 @@ export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
   'I join early-stage robotics startups to provide technical leadership and hands-on engineering across your codebase and hardware. Based in San Francisco; available remotely or on-site.';
-
-export const CONSULTING_TERMS =
-  'Engagements are ideally ongoing, with room for focused full-time sprints on a specific problem. I also take on 2–4 week technical audits, monthly advisory, and investor diligence calls.';
 
 export const CONSULTING_DESCRIPTION =
   'Robotics consultant in San Francisco for early-stage startups: navigation, planning, low-level control, teleoperation and data collection, VLA models, and CI/CD.';

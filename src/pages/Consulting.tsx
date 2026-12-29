@@ -12,7 +12,7 @@ import {
   CONSULTING_DESCRIPTION,
   CONSULTING_INTRO,
   CONSULTING_SELECTED_WORK,
-  CONSULTING_TERMS,
+  ENGAGEMENT_FORMATS,
   CONSULTING_SERVICES,
   SCHEDULING_URL,
 } from '@/data/consulting';
@@ -89,7 +89,10 @@ const Consulting: React.FC = () => {
           {CONSULTING_SERVICES.map((service) => (
             <div key={service.id} className={ROW}>
               <dt className={ROW_TITLE}>{service.title}</dt>
-              <dd className={ROW_BODY}>{service.description}</dd>
+              <dd className={ROW_BODY}>
+                {service.description}
+                <span className="mt-1 block text-sm text-text-dim">{service.proof}</span>
+              </dd>
             </div>
           ))}
         </dl>
@@ -118,9 +121,16 @@ const Consulting: React.FC = () => {
         </ul>
       </Box>
 
-      <Box as="section" id="contact" className="scroll-mt-24 space-y-2">
+      <Box as="section" id="contact" className="scroll-mt-24 space-y-3">
         <h2 className="section-title">Working together</h2>
-        <p className={ROW_BODY}>{CONSULTING_TERMS}</p>
+        <ul className="grid max-w-4xl gap-4 pb-2 md:grid-cols-3">
+          {ENGAGEMENT_FORMATS.map((format) => (
+            <li key={format.id} className="editorial-panel space-y-2 p-5">
+              <h3 className={ROW_TITLE}>{format.title}</h3>
+              <p className="text-sm text-text-body leading-relaxed">{format.description}</p>
+            </li>
+          ))}
+        </ul>
         <ConsultingContact />
       </Box>
       </Stack>
