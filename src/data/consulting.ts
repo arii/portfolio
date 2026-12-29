@@ -64,36 +64,49 @@ export interface ConsultingFaq {
 
 export const CONSULTING_SERVICES: ConsultingService[] = [
   {
-    id: 'robotics',
-    title: 'Robotics',
+    id: 'navigation',
+    title: 'Navigation & Localization',
     description:
-      'ROS and autonomy reviews, navigation and localization diagnosis, motion planning, and technical diligence.',
+      'Get a ROS 2 navigation stack running on your robot, tune it, and track down localization drift.',
     iconName: 'compass',
   },
   {
-    id: 'ai-implementation',
-    title: 'AI Implementation',
+    id: 'controllers',
+    title: 'Low-Level Control',
     description:
-      'CI/CD automation, PR review agents, and internal doc search.',
+      'Arm and gripper controllers tuned on hardware, sensor drivers, and motion planning.',
+    iconName: 'compass',
+  },
+  {
+    id: 'teleop-data',
+    title: 'Teleoperation & Data Collection',
+    description:
+      'VR headset teleoperation over WebRTC, synchronized camera recording, and the cleanup that turns operator drives into training data for robot learning.',
     iconName: 'cpu',
   },
   {
-    id: 'teaching',
-    title: 'Teaching',
+    id: 'infrastructure',
+    title: 'CI/CD & Tooling',
     description:
-      'Hands-on instruction in robotics, ROS, and autonomy. Custom exercises mapped to your production stack.',
-    iconName: 'users',
+      'Python linting, CI/CD pipelines, Docker builds, PR review agents, and deployment tooling for robots in the field.',
+    iconName: 'cpu',
   },
   {
-    id: 'technical-writing',
-    title: 'Technical Writing',
+    id: 'teaching-writing',
+    title: 'Teaching & Technical Writing',
     description:
-      'Architecture docs, engineering case studies, and system tutorials.',
+      'Hands-on instruction in robotics, ROS, and autonomy. Architecture docs, engineering case studies, and system tutorials.',
     iconName: 'writing',
   },
 ];
 
 export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
+  {
+    id: 'hands-on',
+    title: 'Hands-On Project',
+    description:
+      'A few weeks of engineering in your repo and on your robot, scoped to one problem.',
+  },
   {
     id: 'audit',
     title: 'Technical Audit',
@@ -123,7 +136,7 @@ export const CONSULTING_FAQS: ConsultingFaq[] = [
   {
     question: 'What kinds of robotics work do you take on?',
     answer:
-      'Navigation, localization, motion planning, and decision-making for mobile robots and autonomous vehicles, plus AI-assisted engineering infrastructure (agentic CI/CD, automated code review) for robotics teams.',
+      'Navigation, localization, motion planning, and low-level control for mobile robots and robot arms. Teleoperation and data collection for robot learning. CI/CD, linting, and automated code review for robotics teams.',
   },
   {
     question: 'How much does a robotics consultant cost?',
@@ -138,7 +151,7 @@ export const CONSULTING_FAQS: ConsultingFaq[] = [
   {
     question: 'What stacks do you work with?',
     answer:
-      'Python, C++, ROS 2 (and ROS 1), behavior trees, task and motion planning (TAMP), agentic CI/CD (Gemini, GitHub Actions), Docker, Linux, and AWS.',
+      'Python, C++, ROS 2 (and ROS 1), behavior trees, task and motion planning (TAMP), WebRTC teleoperation, agentic CI/CD (Gemini, GitHub Actions), Docker, Linux, and AWS.',
   },
 ];
 
@@ -156,7 +169,7 @@ export const CONSULTING_CREDENTIALS: string[] = [
 export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
-  'I audit navigation, localization, and motion planning stacks to isolate failures and prioritize fixes. I also take on AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
+  'I work with early-stage robotics startups on whatever is blocking the robot: navigation, localization, low-level control, teleoperation and data collection, or CI/CD. I start quickly and work in your codebase. I’m based in San Francisco and work remotely.';
 
 export const CONSULTING_DESCRIPTION =
-  'Robotics consultant in San Francisco: navigation, localization, and motion planning reviews, plus AI implementation, teaching, and technical writing.';
+  'Robotics consultant in San Francisco for early-stage startups: navigation, localization, low-level control, teleoperation and data collection, and CI/CD.';

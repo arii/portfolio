@@ -68,7 +68,7 @@ const Consulting: React.FC = () => {
       <Box as="header" className="grid items-center gap-6 md:grid-cols-[1fr_20rem] md:gap-10">
         <div className="space-y-4">
           <p className="editorial-label">Ariel Anders Consulting</p>
-          <h1 className="page-title text-balance">Robotics autonomy audits and advisory</h1>
+          <h1 className="page-title text-balance">Hands-on robotics engineering for early-stage startups</h1>
           <p className="text-text-body text-base sm:text-lg leading-relaxed max-w-2xl text-pretty">
             {CONSULTING_INTRO}
           </p>
