@@ -59,12 +59,12 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-md bg-secondary text-foreground print:bg-transparent print:text-black print:border print:border-black">
+                  <span className="px-1.5 py-0.5 text-xs lg:text-[9px] font-bold rounded-md bg-secondary text-foreground print:bg-transparent print:text-black print:border print:border-black">
                     {pub.type}
                   </span>
-                  <span className="text-[11px] text-muted-foreground font-medium">{pub.year}</span>
+                  <span className="text-xs lg:text-[11px] text-muted-foreground font-medium">{pub.year}</span>
                 </div>
-                <h3 className="text-xs font-bold text-foreground print:text-black leading-snug">
+                <h3 className="text-sm lg:text-xs font-bold text-foreground print:text-black leading-snug">
                   {pub.title}
                 </h3>
               </div>
@@ -73,7 +73,7 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
                   href={pub.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors shrink-0 mt-0.5 print:hidden"
+                  className="relative after:absolute after:-inset-3.5 lg:after:hidden text-muted-foreground hover:text-primary transition-colors shrink-0 mt-0.5 print:hidden"
                   title="View Publication"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -82,11 +82,11 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
             </div>
 
             {pub.authors && pub.authors.length > 0 && (
-              <p className="text-[11px] text-muted-foreground font-medium">{pub.authors.join(', ')}</p>
+              <p className="text-xs lg:text-[11px] text-muted-foreground font-medium">{pub.authors.join(', ')}</p>
             )}
 
             {pub.venue && (
-              <p className="text-[11px] text-muted-foreground/80 italic print:text-text-body">{pub.venue}</p>
+              <p className="text-xs lg:text-[11px] text-muted-foreground/80 italic print:text-text-body">{pub.venue}</p>
             )}
           </div>
         ))}

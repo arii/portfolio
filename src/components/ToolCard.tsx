@@ -40,7 +40,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
         <span className="pointer-events-none editorial-label block">
           {tool.category}
         </span>
-        <h3 className="font-bold text-text-main text-sm font-display group-hover:text-accent transition-colors text-balance">
+        <h3 className="font-bold text-text-main text-base sm:text-sm font-display group-hover:text-accent transition-colors text-balance">
           {tool.canonicalPath ? (
             <a
               href={tool.canonicalPath}
@@ -78,28 +78,28 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
         </div>
       )}
 
-      <p className="text-xs text-text-dim leading-relaxed whitespace-pre-line text-pretty">{tool.description}</p>
+      <p className="text-sm sm:text-xs text-text-dim leading-relaxed whitespace-pre-line text-pretty">{tool.description}</p>
 
       {tool.tags.length > 0 && (
-        <p className="pointer-events-none text-[11px] text-text-dim leading-relaxed pt-0.5">
+        <p className="pointer-events-none text-xs sm:text-[11px] text-text-dim leading-relaxed pt-0.5">
           {tool.tags.join(' · ')}
         </p>
       )}
 
       {hasMediaActions && (
-        <div className="pointer-events-none flex flex-wrap gap-1.5 pt-1 z-10 relative">
+        <div className="pointer-events-none flex flex-wrap gap-x-4 sm:gap-1.5 pt-1 z-10 relative">
           {tool.pdfUrl && (
-            <a href={tool.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF Report for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs font-medium">
+            <a href={tool.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF Report for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-11 sm:min-h-6 items-center gap-1 text-xs font-medium">
               <FileText className="h-3 w-3" /> PDF Report
             </a>
           )}
           {tool.videoUrl && (
-            <a href={tool.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Video Demo for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs font-medium">
+            <a href={tool.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Video Demo for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-11 sm:min-h-6 items-center gap-1 text-xs font-medium">
               <Video className="h-3 w-3" /> Video Demo
             </a>
           )}
           {tool.playlistUrl && (
-            <a href={tool.playlistUrl} target="_blank" rel="noopener noreferrer" aria-label={`Playlist for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-6 items-center gap-1 text-xs font-medium">
+            <a href={tool.playlistUrl} target="_blank" rel="noopener noreferrer" aria-label={`Playlist for ${tool.title}`} className="editorial-link pointer-events-auto inline-flex min-h-11 sm:min-h-6 items-center gap-1 text-xs font-medium">
               <ListVideo className="h-3 w-3" /> Playlist
             </a>
           )}
@@ -113,7 +113,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onNavigate }) => {
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="editorial-link pointer-events-auto inline-flex items-center gap-1 text-[10px] font-medium transition-colors cursor-pointer"
+              className="editorial-link pointer-events-auto inline-flex min-h-11 sm:min-h-6 items-center gap-1 text-xs sm:text-[10px] font-medium transition-colors cursor-pointer"
             >
               {link.type === 'video' ? <Video className="h-3 w-3" /> : link.type === 'pdf' ? <FileText className="h-3 w-3" /> : <ExternalLink className="h-3 w-3" />} {link.label}
             </a>

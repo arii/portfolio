@@ -51,7 +51,7 @@ export const HonorsSection: React.FC<HonorsSectionProps> = ({
                       {leading}
                       <span className="whitespace-nowrap">
                         {trailing}
-                        <a href={honor.link} target="_blank" rel="noopener noreferrer" aria-label={`Learn more about ${honor.title}`} className="ml-1 inline-flex min-h-6 min-w-6 items-center justify-center align-middle text-muted-foreground hover:text-primary transition-colors print:hidden">
+                        <a href={honor.link} target="_blank" rel="noopener noreferrer" aria-label={`Learn more about ${honor.title}`} className="ml-1 relative after:absolute after:-inset-2.5 lg:after:hidden inline-flex min-h-6 min-w-6 items-center justify-center align-middle text-muted-foreground hover:text-primary transition-colors print:hidden">
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       </span>

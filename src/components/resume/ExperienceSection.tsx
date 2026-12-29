@@ -41,7 +41,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Learn more about ${company || title}`}
-            className="ml-1.5 inline-flex min-h-6 min-w-6 items-center justify-center align-middle text-muted-foreground hover:text-primary transition-colors print:hidden"
+            className="ml-1.5 relative after:absolute after:-inset-2.5 lg:after:hidden inline-flex min-h-6 min-w-6 items-center justify-center align-middle text-muted-foreground hover:text-primary transition-colors print:hidden"
           >
             <ExternalLink className="w-4 h-4" />
           </a>

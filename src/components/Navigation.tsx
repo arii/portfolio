@@ -28,7 +28,7 @@ const Navigation: React.FC = () => {
     <>
       <header className="sticky top-0 z-40 w-full border-b border-line bg-bg">
         <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center space-x-3 group shrink-0">
+          <Link to="/" className="flex min-h-[44px] items-center space-x-3 group shrink-0">
             <div className="flex flex-col justify-center">
               <span className="text-sm sm:text-base font-bold tracking-tight text-foreground whitespace-nowrap">
                 {heroContent.brandTitle}

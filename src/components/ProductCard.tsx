@@ -28,7 +28,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
 
   const primaryHref = tool.externalUrl || tool.canonicalPath || tool.sourceUrl || '';
   const isExternalPrimary = Boolean(tool.externalUrl || (!tool.canonicalPath && tool.sourceUrl));
-  const isDiagram = tool.id === 'boomtick';
+  // Diagrams and very wide screenshots are shown whole instead of cropped.
+  const isDiagram = tool.id === 'boomtick' || tool.id === 'sf-promises';
 
   const handleInternalClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (targetSlug && !e.metaKey && !e.ctrlKey) {
