@@ -535,7 +535,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-2"
               >
                 <Download className="h-4 w-4 text-accent" />
                 <span>Download PDF Report</span>
@@ -546,7 +546,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-2"
               >
                 <Video className="h-4 w-4 text-accent" />
                 <span>Watch Video Demo</span>
@@ -557,7 +557,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.playlistUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-2"
               >
                 <Play className="h-4 w-4 text-accent" />
                 <span>Watch Playlist</span>
@@ -568,7 +568,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-2"
               >
                 <GithubIcon className="h-4 w-4" />
                 <span>Source Repository</span>
@@ -579,7 +579,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 href={matchingTool.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center space-x-2 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-2"
               >
                 <ExternalLink className="h-4 w-4 text-accent" />
                 <span>{matchingTool.externalLinkDisplayLabel || 'External Link'}</span>

@@ -101,7 +101,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`${tool.externalLinkDisplayLabel || 'Historical Demo'}: ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-1.5"
               >
                 <span>{tool.externalLinkDisplayLabel || 'Historical Demo'}</span><ExternalLink className="h-3.5 w-3.5" />
               </a>

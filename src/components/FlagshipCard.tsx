@@ -173,7 +173,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Watch Video for ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-1.5"
               >
                 <Video className="h-3.5 w-3.5 text-accent" /><span>Watch Video</span>
               </a>
@@ -197,7 +197,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Watch Playlist for ${tool.title}`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-1.5"
               >
                 <Play className="h-3.5 w-3.5 text-accent" />
                 <span>Watch Playlist</span>
@@ -210,7 +210,7 @@ const FlagshipCard: React.FC<FlagshipCardProps> = ({ tool, onNavigate }) => {
                 rel="noopener noreferrer"
                 aria-label={`Source Repo for ${tool.title} on GitHub`}
                 onClick={(e) => e.stopPropagation()}
-                className="editorial-link inline-flex items-center space-x-1.5 text-xs font-semibold transition-colors tap-target"
+                className="action-link space-x-1.5"
               >
                 <span>Source Repo</span><GithubIcon className="h-3.5 w-3.5" />
               </a>
