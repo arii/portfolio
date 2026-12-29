@@ -255,9 +255,6 @@ const Consulting: React.FC = () => {
         <h2 className="section-title text-balance">
           What are you working on?
         </h2>
-        <p className="text-sm sm:text-base text-text-body leading-relaxed max-w-2xl mx-auto text-pretty">
-          Tell me what you want to build, teach, or explain, and where you need help.
-        </p>
         <ConsultingCtaGroup
           alignCenter
           emailLabel={SCHEDULING_URL ? 'Or send an email' : `Email ${AUTHOR_EMAIL}`}

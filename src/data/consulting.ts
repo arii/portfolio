@@ -15,12 +15,12 @@ export const CONSULTING_SELECTED_WORK = [
     linkLabel: 'Read the research',
   },
   {
-    id: 'deployment-impact-analyzer',
-    title: 'Visual Impact / UX Audit',
+    id: 'feels',
+    title: 'Feels',
     description:
-      'Targeted Playwright visual validation for AI-generated code changes.',
-    href: '/devai/deployment-impact-analyzer/',
-    linkLabel: 'Read the case study',
+      'A robot arm that swirls a sealed cup and classifies what is inside from joint torque alone.',
+    href: '/research/feels/',
+    linkLabel: 'Read the research',
   },
   {
     id: 'sf-promises',
@@ -61,28 +61,28 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     id: 'robotics',
     title: 'Robotics',
     description:
-      'ROS and autonomy reviews, navigation and localization diagnosis, motion planning, and technical diligence. Get a prioritized plan for what to fix or validate next.',
+      'ROS and autonomy reviews, navigation and localization diagnosis, motion planning, and technical diligence.',
     iconName: 'compass',
   },
   {
     id: 'ai-implementation',
     title: 'AI Implementation',
     description:
-      'Build and evaluate AI workflows for a concrete engineering problem, from automated code review and CI/CD to search across your technical documentation.',
+      'CI/CD automation, PR review agents, and internal doc search.',
     iconName: 'cpu',
   },
   {
     id: 'teaching',
     title: 'Teaching',
     description:
-      'Hands-on instruction in robotics, ROS, and autonomy. Work through examples and exercises tailored to what your team needs to build.',
+      'Hands-on instruction in robotics, ROS, and autonomy. Custom exercises mapped to your production stack.',
     iconName: 'users',
   },
   {
     id: 'technical-writing',
     title: 'Technical Writing',
     description:
-      'Explain complex systems in architecture documents, engineering case studies, or tutorials that readers can use to understand and work with the system.',
+      'Architecture docs, engineering case studies, and system tutorials.',
     iconName: 'writing',
   },
 ];
@@ -92,19 +92,19 @@ export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
     id: 'audit',
     title: 'Technical Audit',
     description:
-      'A 2–4 week review of your navigation, localization, or planning stack. You get a written findings report and prioritized roadmap: what is solid, what is fragile, and what to fix first. Teams often use it to scope a follow-on engineering engagement.',
+      'A 2–4 week review of your navigation, localization, or planning stack. Deliverable: written findings report and prioritized fix roadmap.',
   },
   {
     id: 'retainer',
     title: 'Advisory Retainer',
     description:
-      'Ongoing access as you build: architecture reviews, design-doc feedback, and a second pair of expert eyes on the hard calls.',
+      'Architecture reviews, design-doc feedback, and debugging support.',
   },
   {
     id: 'calls',
     title: 'Diligence Calls',
     description:
-      'One-off expert calls for investors and teams evaluating a robotics bet, scoped to your questions.',
+      'Single-session technical diligence for investors and teams.',
   },
 ];
 
@@ -150,7 +150,7 @@ export const CONSULTING_CREDENTIALS: string[] = [
 export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
-  'I review navigation, localization, and motion planning for robotics teams and help them decide what to fix first. I also take on AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
+  'I audit navigation, localization, and motion planning stacks to isolate bottlenecks and prioritize fixes. I also take on AI implementation, teaching, and technical writing. I’m based in San Francisco and work remotely.';
 
 export const CONSULTING_DESCRIPTION =
   'Robotics consultant in San Francisco: navigation, localization, and motion planning reviews, plus AI implementation, teaching, and technical writing.';
