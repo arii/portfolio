@@ -48,8 +48,6 @@ export interface ConsultingService {
   id: string;
   title: string;
   description: string;
-  /** Where Ari has done this work; facts from the public resume. */
-  proof?: string;
   iconName: ConsultingIconName;
 }
 
@@ -64,50 +62,42 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     id: 'navigation',
     title: 'Navigation & Localization',
     description:
-      'Get a ROS 2 navigation stack running on your robot, tune it, and track down localization drift.',
-    proof:
-      'Led the navigation stack redesign at Robust.AI. Fixed a localization drift on autonomous forklifts at Civ Robotics.',
+      'ROS 2 navigation bring-up, tuning, and localization debugging.',
     iconName: 'compass',
   },
   {
     id: 'planning',
     title: 'Planning & Symbolic AI',
     description:
-      'Task and motion planning, behavior trees, and symbolic planners that have to hold up under uncertain sensing.',
-    proof:
-      'MIT PhD on manipulation planning under uncertainty. Onboard planning for pickups and drop-offs at Waymo.',
+      'Task and motion planning, behavior trees, and symbolic planners.',
     iconName: 'compass',
   },
   {
     id: 'controllers',
     title: 'Low-Level Control',
     description:
-      'Arm and gripper controllers tuned on hardware, sensor drivers, and state estimation.',
-    proof:
-      'IMU drivers, GPS filtering, and tilt compensation at Civ Robotics.',
+      'Arm and gripper controllers, sensor drivers, and state estimation.',
     iconName: 'compass',
   },
   {
     id: 'teleop-data',
     title: 'Teleoperation & Data Collection',
     description:
-      'VR headset teleoperation over WebRTC, synchronized camera recording, and the cleanup that turns operator drives into training data.',
+      'VR teleoperation over WebRTC, synchronized camera recording, and training-data cleanup.',
     iconName: 'cpu',
   },
   {
     id: 'robot-learning',
     title: 'VLA & World Models',
     description:
-      'Set up vision-language-action (VLA) models and world models, serve them from a GPU, and debug them on a real robot.',
+      'Vision-language-action (VLA) and world model setup, GPU serving, and on-robot debugging.',
     iconName: 'cpu',
   },
   {
     id: 'agents',
     title: 'Agent Harnesses & CI/CD',
     description:
-      'Agent harnesses for robots and robotics codebases, PR review agents, Python linting, CI/CD, and Docker builds.',
-    proof:
-      'Linting in CI and AWS IoT deployment tooling at Civ Robotics. Repo Auditor AI.',
+      'Agent harnesses, PR review agents, Python linting, CI/CD, and Docker builds.',
     iconName: 'cpu',
   },
 ];

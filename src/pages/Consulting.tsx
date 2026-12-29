@@ -19,7 +19,7 @@ import {
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ariel-anders/';
 
-const ROW = 'grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:gap-8';
+const ROW = 'grid gap-1 py-3 md:grid-cols-[16rem_1fr] md:gap-8';
 const ROW_TITLE = 'text-base font-bold text-text-main';
 const ROW_BODY = 'text-sm sm:text-base text-text-body leading-relaxed max-w-2xl';
 
@@ -89,10 +89,7 @@ const Consulting: React.FC = () => {
           {CONSULTING_SERVICES.map((service) => (
             <div key={service.id} className={ROW}>
               <dt className={ROW_TITLE}>{service.title}</dt>
-              <dd className={ROW_BODY}>
-                {service.description}
-                {service.proof && <span className="mt-1 block text-sm text-text-dim">{service.proof}</span>}
-              </dd>
+              <dd className={ROW_BODY}>{service.description}</dd>
             </div>
           ))}
         </dl>
@@ -100,7 +97,7 @@ const Consulting: React.FC = () => {
 
       <Box as="section" aria-labelledby="work-heading">
         <h2 id="work-heading" className="section-title pb-3">Selected work</h2>
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul className="grid max-w-4xl gap-6 md:grid-cols-3">
           {CONSULTING_SELECTED_WORK.map((item) => (
             <li key={item.id} className="space-y-2">
               <a href={item.href} className="block aspect-video overflow-hidden rounded-md border border-line bg-surface">
