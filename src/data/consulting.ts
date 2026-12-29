@@ -5,39 +5,6 @@
  * repeat these sentences verbatim.
  */
 
-export const CONSULTING_SELECTED_WORK = [
-  {
-    id: 'conformant-planning-manipulation',
-    title: 'Reliably Arranging Objects',
-    description:
-      'Reliable robot manipulation under sensing and control uncertainty, with a PR2 robot completing 24 of 25 block assemblies.',
-    image: '/assets/research/phd/icra_presentation.webp',
-    imageAlt: 'PR2 robot aligning a block against a fixture on a table',
-    href: '/research/conformant-planning-manipulation/',
-    linkLabel: 'Read the research',
-  },
-  {
-    id: 'feels',
-    title: 'Feels',
-    description:
-      'A 6-DOF xArm x850 that swirls a sealed cup and classifies contents from joint position, velocity, and torque (52% 3-way accuracy on 21 held-out cups).',
-    image: '/assets/research/feels.webp',
-    imageAlt: 'Robot arm lifting a sealed paper cup',
-    href: '/research/feels/',
-    linkLabel: 'Read the research',
-  },
-  {
-    id: 'delivery-bots',
-    title: 'Delivery Bots',
-    description:
-      'Decentralized multi-agent package delivery in dynamic human environments (RSS 2015 Best Paper Finalist & IJRR journal publication).',
-    image: '/assets/research/delivery-bots/coordination.webp',
-    imageAlt: 'Decentralized multi-robot package delivery and coordination under uncertainty',
-    href: '/research/delivery-bots/',
-    linkLabel: 'Read the research',
-  },
-];
-
 export type ConsultingIconName =
   | 'compass'
   | 'cpu'
@@ -48,7 +15,6 @@ export interface ConsultingService {
   id: string;
   title: string;
   description: string;
-  proof: string;
   iconName: ConsultingIconName;
 }
 
@@ -64,7 +30,6 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     title: '0-to-1 Bring-Up & Field Reliability',
     description:
       'ROS 2 navigation bring-up, localization debugging, low-level arm and gripper control, sensor drivers, and state estimation.',
-    proof: 'First roboticist at Robust.AI · Ex-Waymo Motion Planning',
     iconName: 'compass',
   },
   {
@@ -72,7 +37,6 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     title: 'Embodied AI & Teleoperation Pipelines',
     description:
       'VR teleoperation over WebRTC, synchronized camera recording, training-data cleanup, and deploying VLA or world models onto real hardware.',
-    proof: 'Deployed on real robot arms for early-stage startup contracts',
     iconName: 'cpu',
   },
   {
@@ -80,7 +44,6 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     title: 'Technical Leadership & Engineering Velocity',
     description:
       'System architecture, task and motion planning, CI/CD, Docker builds, Python linting, and agent harnesses for robotics codebases.',
-    proof: 'MIT PhD in Computer Science · Robotics engineering since 2010',
     iconName: 'users',
   },
 ];
