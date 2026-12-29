@@ -55,7 +55,7 @@ Rate limits and errors are handled conservatively: transient errors retry up to 
 
 ## Results
 
-As of December 28, 2026, the site lists:
+As of December 29, 2026, the site lists:
 
 - **168 published promises** across City Hall, SFO Airport, regional transit, sports, and tech:
   - **25 kept**
