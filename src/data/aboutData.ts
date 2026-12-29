@@ -73,11 +73,6 @@ export const profileData: ProfileData = {
       detail: "Technical audits, autonomy architecture advisory, and agentic CI/CD infrastructure."
     },
     {
-      period: "2025 – 2026",
-      title: "Civ Robotics",
-      detail: "Navigation & localization for autonomous forklifts (C++, Python, ROS 2)."
-    },
-    {
       period: "2022 – 2024",
       title: "Waymo",
       detail: "Senior SWE, Planning team: onboard motion planning & decision-making."
