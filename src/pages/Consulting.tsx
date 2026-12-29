@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '@/components/SEO';
+import SafeImage from '@/components/ui/SafeImage';
 import { FAQSection } from '@/components/about/FAQSection';
 import { Box, Stack } from '@/components/layout';
 import {
@@ -64,14 +65,26 @@ const Consulting: React.FC = () => {
       />
       <Stack direction="col" className="space-y-8 sm:space-y-12">
 
-      <Box as="header" className="space-y-4">
-        <p className="editorial-label">Ariel Anders Consulting</p>
-        <h1 className="page-title text-balance">Robotics autonomy audits and advisory</h1>
-        <p className="text-text-body text-base sm:text-lg leading-relaxed max-w-2xl text-pretty">
-          {CONSULTING_INTRO}
-        </p>
-        <p className="text-sm text-text-dim">{CONSULTING_CREDENTIALS.join(' · ')}</p>
-        <ConsultingContact />
+      <Box as="header" className="grid items-center gap-6 md:grid-cols-[1fr_20rem] md:gap-10">
+        <div className="space-y-4">
+          <p className="editorial-label">Ariel Anders Consulting</p>
+          <h1 className="page-title text-balance">Robotics autonomy audits and advisory</h1>
+          <p className="text-text-body text-base sm:text-lg leading-relaxed max-w-2xl text-pretty">
+            {CONSULTING_INTRO}
+          </p>
+          <p className="text-sm text-text-dim">{CONSULTING_CREDENTIALS.join(' · ')}</p>
+          <ConsultingContact />
+        </div>
+        <div className="overflow-hidden rounded-md border border-line">
+          <SafeImage
+            src="/assets/research/masters-thesis.webp"
+            alt="PR2 robot lifting a storage bin with both arms"
+            width={640}
+            height={480}
+            className="h-full w-full object-cover"
+            containerClassName="aspect-[4/3] w-full"
+          />
+        </div>
       </Box>
 
       <Box as="section" aria-labelledby="services-heading">
@@ -100,13 +113,22 @@ const Consulting: React.FC = () => {
 
       <Box as="section" aria-labelledby="work-heading">
         <h2 id="work-heading" className="section-title pb-3">Selected work</h2>
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="grid gap-6 md:grid-cols-3">
           {CONSULTING_SELECTED_WORK.map((item) => (
-            <li key={item.id} className={ROW}>
-              <a href={item.href} className={`editorial-link tap-target inline-flex items-center md:items-start md:min-h-0 ${ROW_TITLE}`}>
+            <li key={item.id} className="space-y-2">
+              <a href={item.href} className="block aspect-video overflow-hidden rounded-md border border-line bg-surface">
+                <SafeImage
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="h-full w-full object-cover object-left-top"
+                  containerClassName="w-full h-full"
+                  loading="lazy"
+                />
+              </a>
+              <a href={item.href} className={`editorial-link tap-target inline-flex items-center ${ROW_TITLE}`}>
                 {item.title}
               </a>
-              <p className={ROW_BODY}>{item.description}</p>
+              <p className="text-sm text-text-body leading-relaxed">{item.description}</p>
             </li>
           ))}
         </ul>

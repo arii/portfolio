@@ -11,6 +11,8 @@ export const CONSULTING_SELECTED_WORK = [
     title: 'Reliably Arranging Objects',
     description:
       'Reliable robot manipulation under sensing and control uncertainty, with a PR2 robot completing 24 of 25 block assemblies.',
+    image: '/assets/research/phd/icra_presentation.webp',
+    imageAlt: 'PR2 robot aligning a block against a fixture on a table',
     href: '/research/conformant-planning-manipulation/',
     linkLabel: 'Read the research',
   },
@@ -19,6 +21,8 @@ export const CONSULTING_SELECTED_WORK = [
     title: 'Feels',
     description:
       'A robot arm that swirls a sealed cup and classifies what is inside from joint torque alone.',
+    image: '/assets/research/feels.webp',
+    imageAlt: 'Robot arm lifting a sealed paper cup',
     href: '/research/feels/',
     linkLabel: 'Read the research',
   },
@@ -27,6 +31,8 @@ export const CONSULTING_SELECTED_WORK = [
     title: 'SF Promises',
     description:
       'Agentic verification of San Francisco public promises against archived official sources.',
+    image: '/assets/research/sf-promises/verdict-board.webp',
+    imageAlt: 'SF Promises verdict board showing kept, late, in-progress and broken promises',
     href: '/devai/sf-promises/',
     linkLabel: 'Read the case study',
   },
