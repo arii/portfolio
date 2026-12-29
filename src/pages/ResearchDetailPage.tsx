@@ -622,7 +622,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 );
               }
               return (
-                <code className="bg-surface text-accent-sky px-1.5 py-0.5 rounded font-mono text-xs border border-line normal-case" {...props}>
+                <code className="bg-surface text-accent-sky px-1.5 py-0.5 rounded font-mono text-xs border border-line normal-case whitespace-pre-wrap break-words" {...props}>
                   {children}
                 </code>
               );
@@ -755,7 +755,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                         href={cleanHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block text-xs font-medium text-accent hover:underline"
+                        className="inline-flex min-h-[44px] items-center text-xs font-medium text-accent hover:underline"
                         {...props}
                       >
                         Open on YouTube ↗
@@ -794,7 +794,7 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
 
               if (typeof childrenArray[0] === 'string' && childrenArray[0].startsWith('Jump to:')) {
                 return (
-                  <Stack direction="row" wrap className="gap-4 py-3 border-b border-line mb-8 text-sm font-semibold">
+                  <Stack direction="row" wrap align="center" className="gap-x-4 gap-y-0 py-1 border-b border-line mb-8 text-sm font-semibold [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center">
                     {children}
                   </Stack>
                 );

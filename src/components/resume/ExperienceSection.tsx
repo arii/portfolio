@@ -86,7 +86,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
       {exp.subRoles && exp.subRoles.length > 0 && (
         <div className="mt-3 space-y-4 pt-2 border-t border-border/40 print:border-border">
           {exp.subRoles.map((subRole, sIdx) => (
-            <div key={sIdx} className="space-y-2 pl-4 border-l-2 border-border/60 print:border-border">
+            <div key={sIdx} className="space-y-2 pl-3 sm:pl-4 border-l-2 border-border/60 print:border-border">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
                 <span className="text-sm font-bold text-foreground print:text-black">{subRole.title}</span>
                 <span className="text-xs text-muted-foreground font-medium print:text-text-dim">{subRole.period}</span>

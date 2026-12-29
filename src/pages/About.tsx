@@ -32,11 +32,11 @@ const About: React.FC = () => {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        {/* Bio section first on mobile via order, ahead of the sidebar;
-            explicit lg placement keeps
+        {/* On mobile the aside dissolves so the photo leads, then the bio,
+            then the sidebar panels; explicit lg placement keeps
             the desktop two-column layout unchanged. */}
-        <aside className="order-2 lg:order-none lg:col-span-4 lg:col-start-9 lg:row-start-1 space-y-6 sm:space-y-8">
-          <div className="editorial-panel relative group mx-auto lg:mx-0 max-w-sm overflow-hidden transition-all duration-300">
+        <aside className="contents lg:block lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:space-y-8">
+          <div className="order-1 w-full editorial-panel relative group mx-auto lg:mx-0 max-w-sm overflow-hidden transition-all duration-300">
             <div className="aspect-[4/3] sm:aspect-square max-h-72 sm:max-h-none w-full overflow-hidden">
               <SafeImage
                 src="/assets/roboticist.jpg"
@@ -54,7 +54,7 @@ const About: React.FC = () => {
 
           <AtAGlanceSidebar details={profileData.details} />
 
-          <div className="editorial-panel p-6 space-y-4">
+          <div className="order-3 editorial-panel p-6 space-y-4">
             <h3 className="text-sm font-semibold text-text-main flex items-center space-x-1.5 font-sans">
               <span>Connect</span>
             </h3>
@@ -78,7 +78,7 @@ const About: React.FC = () => {
           </div>
         </aside>
 
-        <section className="order-1 lg:order-none lg:col-span-8 lg:col-start-1 lg:row-start-1 space-y-8 sm:space-y-10">
+        <section className="order-2 lg:order-none lg:col-span-8 lg:col-start-1 lg:row-start-1 space-y-8 sm:space-y-10">
           <div className="editorial-panel space-y-6 p-6 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-bold text-text-main pb-3 border-b border-line/30">
               Biography

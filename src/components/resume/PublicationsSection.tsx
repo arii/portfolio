@@ -21,7 +21,7 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
 
   return (
     <section id="publications" className="print:mb-6 print:break-inside-avoid scroll-mt-24">
-      <div className="flex items-center justify-between mb-4 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 mb-4 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
         <div className="flex items-center space-x-2.5">
           <FileText className="h-5 w-5 text-primary print:text-black" />
           <h2 className="text-xl font-semibold text-foreground print:text-black">Publications & Theses</h2>
@@ -42,7 +42,7 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
             href={scholarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline min-h-[44px]"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline min-h-[44px] whitespace-nowrap"
           >
             <span>Google Scholar</span>
             <ExternalLink className="w-3 h-3" />

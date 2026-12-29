@@ -68,7 +68,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
               </p>
             </div>
 
-            <div className="text-text-body text-base sm:text-lg leading-relaxed text-pretty">
+            <div className="space-y-3 text-text-body text-base sm:text-lg leading-relaxed text-pretty">
               {heroContent.bioParagraphs.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}

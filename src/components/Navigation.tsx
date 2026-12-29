@@ -40,7 +40,7 @@ const Navigation: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex md:items-center gap-1 lg:gap-2 xl:gap-3">
+          <nav className="hidden md:flex md:items-center gap-0.5 lg:gap-2 xl:gap-3">
             {NAV_ITEMS.map((link) => {
               const Icon = link.icon;
               const active = isActive(link.path);
@@ -64,7 +64,7 @@ const Navigation: React.FC = () => {
 
           <Link
             to="/consulting/#contact"
-            className="hidden md:inline-flex items-center rounded-md border border-border px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold text-text-main hover:bg-muted transition-colors min-h-[44px] whitespace-nowrap"
+            className="hidden xl:inline-flex items-center rounded-md border border-border px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold text-text-main hover:bg-muted transition-colors min-h-[44px] whitespace-nowrap"
           >
             Work with me
           </Link>

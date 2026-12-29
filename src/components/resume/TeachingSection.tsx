@@ -39,7 +39,7 @@ export const TeachingSection: React.FC<TeachingSectionProps> = ({
       <div id="teaching-content" className="space-y-4">
         {displayedTeaching.map((item, idx) => (
           <div key={idx} className="space-y-1">
-            <div className="flex items-baseline justify-between gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-2 print:flex-row print:justify-between print:gap-2">
               <h3 className="text-sm font-bold text-foreground print:text-black">{item.title}</h3>
               <span className="text-xs text-muted-foreground font-medium print:text-text-dim shrink-0">{item.period}</span>
             </div>
