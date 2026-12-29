@@ -3,7 +3,7 @@
 // The build-id placeholder is replaced per build by the sw-build-id plugin in vite.config.ts so each deploy drops old caches
 // Prefixed by scope so production and /portfolio/preview/* workers never evict each other's caches
 const CACHE_PREFIX = `arii-portfolio:${self.registration.scope}:`;
-const CACHE_NAME = `${CACHE_PREFIX}c05a9bf4e1ff`;
+const CACHE_NAME = `${CACHE_PREFIX}9a7527aaf467`;
 const LEGACY_CACHE_NAME = 'arii-portfolio-v1';
 
 // Preview kill switch: PR previews must never be cached. An old preview
