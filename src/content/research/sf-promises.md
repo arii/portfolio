@@ -90,3 +90,4 @@ For example: Mayor Daniel Lurie's promise to open a **24/7 crisis stabilization 
 - **Live demo:** [arii.github.io/sf-promises](https://arii.github.io/sf-promises/) serves the full verdict board, quarantine registry, and per-promise verification trail
 - **Hugging Face dataset:** [huggingface.co/datasets/onasafari/sf-promises](https://huggingface.co/datasets/onasafari/sf-promises)
 - **Source code:** [github.com/arii/sf-promises](https://github.com/arii/sf-promises)
+- **Dev.to post:** [SF Promises: checking San Francisco's public commitments against saved sources](https://dev.to/arii/sf-promises-checking-san-franciscos-public-commitments-against-saved-sources-1jkg)
