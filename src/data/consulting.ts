@@ -1,6 +1,6 @@
 /**
  * Consulting page content: single source of truth for services, engagement
- * formats, FAQs, and credibility lines. The Consulting page owns this copy;
+ * formats, and credibility lines. The Consulting page owns this copy;
  * teasers elsewhere (Home featured cards, footer) must stay short and never
  * repeat these sentences verbatim.
  */
@@ -14,7 +14,6 @@ export const CONSULTING_SELECTED_WORK = [
     image: '/assets/research/phd/icra_presentation.webp',
     imageAlt: 'PR2 robot aligning a block against a fixture on a table',
     href: '/research/conformant-planning-manipulation/',
-    linkLabel: 'Read the research',
   },
   {
     id: 'feels',
@@ -24,7 +23,6 @@ export const CONSULTING_SELECTED_WORK = [
     image: '/assets/research/feels.webp',
     imageAlt: 'Robot arm lifting a sealed paper cup',
     href: '/research/feels/',
-    linkLabel: 'Read the research',
   },
   {
     id: 'delivery-bots',
@@ -34,21 +32,13 @@ export const CONSULTING_SELECTED_WORK = [
     image: '/assets/research/delivery-bots/coordination.webp',
     imageAlt: 'Decentralized multi-robot package delivery and coordination under uncertainty',
     href: '/research/delivery-bots/',
-    linkLabel: 'Read the research',
   },
 ];
-
-export type ConsultingIconName =
-  | 'compass'
-  | 'cpu'
-  | 'users'
-  | 'writing';
 
 export interface ConsultingService {
   id: string;
   title: string;
   description: string;
-  iconName: ConsultingIconName;
 }
 
 export interface EngagementFormat {
@@ -63,52 +53,40 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     title: 'Navigation & Localization',
     description:
       'ROS 2 navigation bring-up, tuning, and localization debugging.',
-    iconName: 'compass',
   },
   {
     id: 'planning',
     title: 'Planning & Symbolic AI',
     description:
       'Task and motion planning, behavior trees, and symbolic planners.',
-    iconName: 'compass',
   },
   {
     id: 'controllers',
     title: 'Low-Level Control',
     description:
       'Arm and gripper controllers, sensor drivers, and state estimation.',
-    iconName: 'compass',
   },
   {
     id: 'teleop-data',
     title: 'Teleoperation & Data Collection',
     description:
       'VR teleoperation over WebRTC, synchronized camera recording, and training-data cleanup.',
-    iconName: 'cpu',
   },
   {
     id: 'robot-learning',
     title: 'VLA & World Models',
     description:
       'Vision-language-action (VLA) and world model setup, GPU serving, and on-robot debugging.',
-    iconName: 'cpu',
   },
   {
     id: 'agents',
     title: 'Agent Harnesses & CI/CD',
     description:
       'Agent harnesses, PR review agents, Python linting, CI/CD, and Docker builds.',
-    iconName: 'cpu',
   },
 ];
 
 export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
-  {
-    id: 'hands-on',
-    title: 'Hands-On Project',
-    description:
-      'A few weeks of engineering in your repo and on your robot, scoped to one problem.',
-  },
   {
     id: 'audit',
     title: 'Technical Audit',

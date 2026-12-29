@@ -449,7 +449,7 @@ export function getResumeCareerSchema() {
         url: `${SITE_URL}/consulting/`,
       },
       startDate: '2026',
-      description: 'Provide technical advisory, autonomy architecture audits (ROS 2 navigation, localization, motion planning), and agentic CI/CD infrastructure for teams shipping autonomous systems.',
+      description: 'Hands-on engineering and technical leadership for early-stage robotics startups: navigation and localization, low-level control, VR teleoperation and data collection, VLA model deployment, and CI/CD.',
     },
     {
       '@type': 'OrganizationRole',

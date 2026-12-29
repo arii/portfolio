@@ -100,7 +100,7 @@ const Consulting: React.FC = () => {
         <ul className="grid max-w-4xl gap-6 md:grid-cols-3">
           {CONSULTING_SELECTED_WORK.map((item) => (
             <li key={item.id} className="space-y-2">
-              <a href={item.href} className="block aspect-video overflow-hidden rounded-md border border-line bg-surface">
+              <a href={item.href} tabIndex={-1} aria-hidden="true" className="block aspect-video overflow-hidden rounded-md border border-line bg-surface">
                 <SafeImage
                   src={item.image}
                   alt={item.imageAlt}
