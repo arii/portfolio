@@ -18,7 +18,7 @@ My core design constraint was simple: a search snippet is never evidence. Every 
 
 ## Winner: "Best Use Of Keenable" at the Archil Hackathon
 
-![SF Promises demo: outcome distribution of 86 verified promises across kept, in progress, broken, undecided, and later closed or reversed](/assets/research/sf-promises/verdict-board.webp)
+![SF Promises demo: outcome distribution of 168 published promises across kept, delivered late or partial, in progress, broken, undecided, and later closed or reversed](/assets/research/sf-promises/verdict-board.webp)
 
 I built SF Promises in one night during the **Archil "Agents need solid ground" Hackathon** on November 10, 2026. Out of 33 projects from 46 builders, it won **"Best Use Of Keenable"** (1 of 5 honors awarded). The judges pointed to how it uses Keenable's publication-date filters: researching a 2024 commitment searches documents published around that window, keeping discovery temporally grounded instead of leaning on retrospective summaries.
 
@@ -55,19 +55,24 @@ Rate limits and errors are handled conservatively: transient errors retry up to 
 
 ## Results
 
-Across the current dataset, the pipeline produced:
+As of December 28, 2026, the site lists:
 
-- **86 published promises** across City Hall, SFO Airport, regional transit, sports, and tech:
+- **168 published promises** across City Hall, SFO Airport, regional transit, sports, and tech:
   - **25 kept**
-  - **36 in progress**
+  - **3 delivered late or in part**
+  - **70 in progress**
   - **18 broken**
-  - **6 undecided**
+  - **51 undecided** (the deadline passed and no saved source settles it either way)
   - **1 later closed or reversed** (met, then reopened)
 - **13 quarantined items** caught by deterministic checks before reaching the public tables
 - **100% agreement** against a **25-promise hand-labeled gold set**
 - **0.0% false-accept rate** across **50 automated adversarial mutations**: mutated quotes and doctored claims were rejected before publication
 
-For example: Mayor Daniel Lurie's promise to open a **24/7 crisis stabilization center at 822 Geary Street** resolved as **kept** after the facility opened on April 28, 2025, and admitted 344 clients in its first 90 days, backed by four supporting sources and zero counter-sources. Conversely, the pledge to add **1,500 shelter beds in six months** resolved as **broken**. Every verdict links directly to its archived source so you can verify the trail yourself.
+For example: Mayor Daniel Lurie's promise to open a **24/7 crisis stabilization center at 822 Geary Street** resolved as **kept** after the facility opened on April 28, 2025, and admitted 344 people in its first five months, backed by four supporting sources and zero counter-sources. Conversely, the pledge to add **1,500 shelter beds in six months** resolved as **broken**. Every verdict links directly to its archived source so you can verify the trail yourself.
+
+![The record panel for the crisis stabilization center: verbatim quote, source URL, saved file hash, and retrieval date](/assets/research/sf-promises/record-provenance.webp)
+
+![Charts from the site: verdicts, promises by domain, and promises over time](/assets/research/sf-promises/charts.webp)
 
 ---
 
