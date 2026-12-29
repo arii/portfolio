@@ -4,7 +4,6 @@ import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
 import About from '@/pages/About';
 import Consulting from '@/pages/Consulting';
-import ConsultingPrototype from '@/pages/ConsultingPrototype';
 import DevAI from '@/pages/DevAI';
 import Research from '@/pages/Research';
 import Resume from '@/pages/Resume';
@@ -44,10 +43,6 @@ export const routes = [
       {
         path: 'consulting',
         element: <Consulting />,
-      },
-      {
-        path: 'consulting-prototype',
-        element: <ConsultingPrototype />,
       },
       {
         path: 'devai',

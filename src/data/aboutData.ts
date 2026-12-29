@@ -70,7 +70,7 @@ export const profileData: ProfileData = {
     {
       period: "2026 – Present",
       title: "Ariel Anders Consulting",
-      detail: "Technical audits, autonomy architecture advisory, and agentic CI/CD infrastructure."
+      detail: "Hands-on engineering and technical leadership for early-stage robotics startups."
     },
     {
       period: "2025 – 2026",

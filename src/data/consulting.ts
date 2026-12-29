@@ -1,6 +1,6 @@
 /**
- * Consulting page content: single source of truth for services, engagement
- * formats, and credibility lines. The Consulting page owns this copy;
+ * Consulting page content: single source of truth for services and
+ * credibility lines. The Consulting page owns this copy;
  * teasers elsewhere (Home featured cards, footer) must stay short and never
  * repeat these sentences verbatim.
  */
@@ -36,12 +36,6 @@ export const CONSULTING_SELECTED_WORK = [
 ];
 
 export interface ConsultingService {
-  id: string;
-  title: string;
-  description: string;
-}
-
-export interface EngagementFormat {
   id: string;
   title: string;
   description: string;
@@ -83,27 +77,6 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     title: 'Agent Harnesses & CI/CD',
     description:
       'Agent harnesses, PR review agents, Python linting, CI/CD, and Docker builds.',
-  },
-];
-
-export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
-  {
-    id: 'audit',
-    title: 'Technical Audit',
-    description:
-      'A 2–4 week review of your navigation, localization, or planning stack. Deliverable: written findings report and prioritized fix roadmap.',
-  },
-  {
-    id: 'retainer',
-    title: 'Advisory Retainer',
-    description:
-      'Architecture reviews, design-doc feedback, and debugging support.',
-  },
-  {
-    id: 'calls',
-    title: 'Diligence Calls',
-    description:
-      'Single-session technical diligence for investors and teams.',
   },
 ];
 
