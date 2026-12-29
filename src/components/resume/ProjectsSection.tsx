@@ -19,10 +19,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   return (
     <section id="projects" className="print:mb-6 print:break-inside-avoid scroll-mt-24">
-      <div className="flex items-center justify-between mb-4 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
-        <div className="flex items-center space-x-2.5">
-          <FolderGit2 className="h-5 w-5 text-primary print:text-black" />
-          <h2 className="text-xl font-semibold text-foreground print:text-black">Impact Projects</h2>
+      <div className="flex items-center justify-between mb-5 sm:mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
+        <div className="flex items-center space-x-3">
+          <FolderGit2 className="h-6 w-6 text-primary print:text-black" />
+          <h2 className="text-2xl font-semibold text-foreground print:text-black">Impact Projects</h2>
         </div>
         {isCollapsible && onToggleExpand && (
           <button

@@ -21,10 +21,10 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
 
   return (
     <section id="publications" className="print:mb-6 print:break-inside-avoid scroll-mt-24">
-      <div className="flex flex-wrap items-center justify-between gap-x-3 mb-4 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
-        <div className="flex items-center space-x-2.5">
-          <FileText className="h-5 w-5 text-primary print:text-black" />
-          <h2 className="text-xl font-semibold text-foreground print:text-black">Publications & Theses</h2>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 mb-5 sm:mb-6 border-b border-border/40 pb-2 print:border-b-2 print:border-black">
+        <div className="flex items-center space-x-3">
+          <FileText className="h-6 w-6 text-primary print:text-black" />
+          <h2 className="text-2xl font-semibold text-foreground print:text-black">Publications & Theses</h2>
         </div>
         <div className="flex items-center gap-3 print:hidden">
           {isCollapsible && onToggleExpand && (
