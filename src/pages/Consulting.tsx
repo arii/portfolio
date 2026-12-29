@@ -1,22 +1,19 @@
 import React from 'react';
 import SEO from '@/components/SEO';
 import SafeImage from '@/components/ui/SafeImage';
-import { FAQSection } from '@/components/about/FAQSection';
 import { Box, Stack } from '@/components/layout';
 import {
   AUTHOR_EMAIL,
   getPageBreadcrumbSchema,
-  getFAQSchema,
   getPersonAndProfileSchema,
 } from '@/utils/schema';
 import {
   CONSULTING_CREDENTIALS,
   CONSULTING_DESCRIPTION,
-  CONSULTING_FAQS,
   CONSULTING_INTRO,
   CONSULTING_SELECTED_WORK,
+  CONSULTING_TERMS,
   CONSULTING_SERVICES,
-  ENGAGEMENT_FORMATS,
   SCHEDULING_URL,
 } from '@/data/consulting';
 
@@ -52,7 +49,6 @@ const Consulting: React.FC = () => {
   const consultingSchemas = [
     getPersonAndProfileSchema('/consulting'),
     getPageBreadcrumbSchema('Consulting', '/consulting/'),
-    getFAQSchema(CONSULTING_FAQS, '/consulting'),
   ];
 
   return (
@@ -88,24 +84,15 @@ const Consulting: React.FC = () => {
       </Box>
 
       <Box as="section" aria-labelledby="services-heading">
-        <h2 id="services-heading" className="section-title pb-3">What I help with</h2>
+        <h2 id="services-heading" className="section-title pb-3">What I work on</h2>
         <dl className="divide-y divide-line border-y border-line">
           {CONSULTING_SERVICES.map((service) => (
             <div key={service.id} className={ROW}>
               <dt className={ROW_TITLE}>{service.title}</dt>
-              <dd className={ROW_BODY}>{service.description}</dd>
-            </div>
-          ))}
-        </dl>
-      </Box>
-
-      <Box as="section" aria-labelledby="formats-heading">
-        <h2 id="formats-heading" className="section-title pb-3">How engagements work</h2>
-        <dl className="divide-y divide-line border-y border-line">
-          {ENGAGEMENT_FORMATS.map((format) => (
-            <div key={format.id} className={ROW}>
-              <dt className={ROW_TITLE}>{format.title}</dt>
-              <dd className={ROW_BODY}>{format.description}</dd>
+              <dd className={ROW_BODY}>
+                {service.description}
+                {service.proof && <span className="mt-1 block text-sm text-text-dim">{service.proof}</span>}
+              </dd>
             </div>
           ))}
         </dl>
@@ -134,10 +121,9 @@ const Consulting: React.FC = () => {
         </ul>
       </Box>
 
-      <FAQSection faqs={CONSULTING_FAQS} flat />
-
       <Box as="section" id="contact" className="scroll-mt-24 space-y-2">
-        <h2 className="section-title">What are you working on?</h2>
+        <h2 className="section-title">Working together</h2>
+        <p className={ROW_BODY}>{CONSULTING_TERMS}</p>
         <ConsultingContact />
       </Box>
       </Stack>

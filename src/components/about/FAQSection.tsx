@@ -5,11 +5,9 @@ import { FAQItem } from '@/utils/schema';
 
 export interface FAQSectionProps {
   faqs: FAQItem[];
-  /** Render without the surrounding panel. */
-  flat?: boolean;
 }
 
-export const FAQSection: React.FC<FAQSectionProps> = ({ faqs, flat }) => {
+export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
   const [openIndexes, setOpenIndexes] = useState<number[]>([]);
 
   const toggleItem = (index: number) => {
@@ -19,7 +17,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs, flat }) => {
   };
 
   return (
-    <Box as="section" className={flat ? undefined : 'editorial-panel'} p={flat ? undefined : 6}>
+    <Box as="section" className="editorial-panel" p={6}>
       <h2 className="section-title pb-3">
         Frequently Asked Questions
       </h2>

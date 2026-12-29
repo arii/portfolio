@@ -48,6 +48,8 @@ export interface ConsultingService {
   id: string;
   title: string;
   description: string;
+  /** Where Ari has done this work; facts from the public resume. */
+  proof?: string;
   iconName: ConsultingIconName;
 }
 
@@ -57,46 +59,60 @@ export interface EngagementFormat {
   description: string;
 }
 
-export interface ConsultingFaq {
-  question: string;
-  answer: string;
-}
-
 export const CONSULTING_SERVICES: ConsultingService[] = [
   {
     id: 'navigation',
     title: 'Navigation & Localization',
     description:
       'Get a ROS 2 navigation stack running on your robot, tune it, and track down localization drift.',
+    proof:
+      'Led the navigation stack redesign at Robust.AI. Fixed a localization drift on autonomous forklifts at Civ Robotics.',
+    iconName: 'compass',
+  },
+  {
+    id: 'planning',
+    title: 'Planning & Symbolic AI',
+    description:
+      'Task and motion planning, behavior trees, and symbolic planners that have to hold up under uncertain sensing.',
+    proof:
+      'MIT PhD on manipulation planning under uncertainty. Onboard planning for pickups and drop-offs at Waymo.',
     iconName: 'compass',
   },
   {
     id: 'controllers',
     title: 'Low-Level Control',
     description:
-      'Arm and gripper controllers tuned on hardware, sensor drivers, and motion planning.',
+      'Arm and gripper controllers tuned on hardware, sensor drivers, and state estimation.',
+    proof:
+      'IMU drivers, GPS filtering, and tilt compensation at Civ Robotics.',
     iconName: 'compass',
   },
   {
     id: 'teleop-data',
     title: 'Teleoperation & Data Collection',
     description:
-      'VR headset teleoperation over WebRTC, synchronized camera recording, and the cleanup that turns operator drives into training data for robot learning.',
+      'VR headset teleoperation over WebRTC, synchronized camera recording, and the cleanup that turns operator drives into training data.',
+    proof:
+      'Built for a robot arm on a 2026 startup contract.',
     iconName: 'cpu',
   },
   {
-    id: 'infrastructure',
-    title: 'CI/CD & Tooling',
+    id: 'robot-learning',
+    title: 'VLA & World Models',
     description:
-      'Python linting, CI/CD pipelines, Docker builds, PR review agents, and deployment tooling for robots in the field.',
+      'Set up vision-language-action (VLA) models and world models, serve them from a GPU, and debug them on a real robot.',
+    proof:
+      'Ran a VLA policy on a real arm on a 2026 startup contract.',
     iconName: 'cpu',
   },
   {
-    id: 'teaching-writing',
-    title: 'Teaching & Technical Writing',
+    id: 'agents',
+    title: 'Agent Harnesses & CI/CD',
     description:
-      'Hands-on instruction in robotics, ROS, and autonomy. Architecture docs, engineering case studies, and system tutorials.',
-    iconName: 'writing',
+      'Agent harnesses for robots and robotics codebases, PR review agents, Python linting, CI/CD, and Docker builds.',
+    proof:
+      'Linting in CI and AWS IoT deployment tooling at Civ Robotics. Repo Auditor AI.',
+    iconName: 'cpu',
   },
 ];
 
@@ -127,34 +143,6 @@ export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
   },
 ];
 
-export const CONSULTING_FAQS: ConsultingFaq[] = [
-  {
-    question: 'What does a robotics consultant do?',
-    answer:
-      'I review autonomy stacks, diagnose navigation and localization failures, advise on architecture decisions, and assess whether a robotics system is ready for the real world. The output is a written plan.',
-  },
-  {
-    question: 'What kinds of robotics work do you take on?',
-    answer:
-      'Navigation, localization, motion planning, and low-level control for mobile robots and robot arms. Teleoperation and data collection for robot learning. CI/CD, linting, and automated code review for robotics teams.',
-  },
-  {
-    question: 'How much does a robotics consultant cost?',
-    answer:
-      'I price technical audits as fixed-scope engagements and advisory as a monthly retainer. Every engagement starts with a scoped quote.',
-  },
-  {
-    question: 'Do you work remotely or on-site?',
-    answer:
-      'I am based in San Francisco, work remotely worldwide, and travel for on-site audits and diligence in the Bay Area and beyond.',
-  },
-  {
-    question: 'What stacks do you work with?',
-    answer:
-      'Python, C++, ROS 2 (and ROS 1), behavior trees, task and motion planning (TAMP), WebRTC teleoperation, agentic CI/CD (Gemini, GitHub Actions), Docker, Linux, and AWS.',
-  },
-];
-
 export const CONSULTING_CREDENTIALS: string[] = [
   'MIT PhD, Computer Science',
   'Ex-Waymo Motion Planning',
@@ -169,7 +157,10 @@ export const CONSULTING_CREDENTIALS: string[] = [
 export const SCHEDULING_URL = 'https://cal.com/ariel-anders/20min';
 
 export const CONSULTING_INTRO =
-  'I work with early-stage robotics startups on whatever is blocking the robot: navigation, localization, low-level control, teleoperation and data collection, or CI/CD. I start quickly and work in your codebase. I’m based in San Francisco and work remotely.';
+  'I join early-stage robotics startups and work on whatever is blocking the robot, in your codebase and on your hardware. I’m based in San Francisco and work remotely.';
+
+export const CONSULTING_TERMS =
+  'Most engagements are a few weeks of hands-on work on one problem. I also do 2–4 week technical audits, monthly advisory, and diligence calls for investors.';
 
 export const CONSULTING_DESCRIPTION =
-  'Robotics consultant in San Francisco for early-stage startups: navigation, localization, low-level control, teleoperation and data collection, and CI/CD.';
+  'Robotics consultant in San Francisco for early-stage startups: navigation, planning, low-level control, teleoperation and data collection, VLA models, and CI/CD.';

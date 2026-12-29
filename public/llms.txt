@@ -1,6 +1,6 @@
 # Ariel Anders, PhD — AI & Robotics Engineering Portfolio
 
-> Ariel Anders, PhD, is a roboticist and AI engineer in San Francisco who consults for robotics teams. Consulting is for early-stage robotics startups and covers navigation, localization, low-level control, teleoperation and data collection, and CI/CD. Previously a senior software engineer on Waymo's Planning team and the first roboticist at Robust.AI. PhD from MIT, 2019.
+> Ariel Anders, PhD, is a roboticist and AI engineer in San Francisco who consults for robotics teams. Consulting is for early-stage robotics startups and covers navigation, planning, low-level control, teleoperation and data collection, VLA models, and CI/CD. Previously a senior software engineer on Waymo's Planning team and the first roboticist at Robust.AI. PhD from MIT, 2019.
 
 ## Core Pages
 
