@@ -8,9 +8,11 @@ import {
   getPersonAndProfileSchema,
 } from '@/utils/schema';
 import {
+  CONSULTING_CREDENTIALS,
   CONSULTING_DESCRIPTION,
   CONSULTING_INTRO,
-  ENGAGEMENT_FORMATS,
+  CONSULTING_SELECTED_WORK,
+  CONSULTING_TERMS,
   CONSULTING_SERVICES,
   SCHEDULING_URL,
 } from '@/data/consulting';
@@ -66,9 +68,7 @@ const Consulting: React.FC = () => {
           <p className="text-text-body text-base sm:text-lg leading-relaxed max-w-2xl text-pretty">
             {CONSULTING_INTRO}
           </p>
-          <p className="text-sm text-text-dim">
-            Background: <a href="/resume/" className="editorial-link">Resume</a> · <a href="/research/" className="editorial-link">Research</a> · <a href="/about/" className="editorial-link">About</a>
-          </p>
+          <p className="text-sm text-text-dim">{CONSULTING_CREDENTIALS.join(' · ')}</p>
           <ConsultingContact />
         </div>
         <div className="relative overflow-hidden rounded-md border border-line after:absolute after:inset-y-0 after:left-0 after:w-1/3 after:bg-gradient-to-r after:from-bg/70 after:to-transparent">
@@ -95,16 +95,32 @@ const Consulting: React.FC = () => {
         </dl>
       </Box>
 
-      <Box as="section" id="contact" className="scroll-mt-24 space-y-3">
-        <h2 className="section-title pb-1">Working together</h2>
-        <dl className="max-w-4xl divide-y divide-line border-y border-line">
-          {ENGAGEMENT_FORMATS.map((format) => (
-            <div key={format.id} className={ROW}>
-              <dt className={ROW_TITLE}>{format.title}</dt>
-              <dd className={ROW_BODY}>{format.description}</dd>
-            </div>
+      <Box as="section" aria-labelledby="work-heading">
+        <h2 id="work-heading" className="section-title pb-3">Selected work</h2>
+        <ul className="grid max-w-4xl gap-6 md:grid-cols-3">
+          {CONSULTING_SELECTED_WORK.map((item) => (
+            <li key={item.id} className="space-y-2">
+              <a href={item.href} className="block aspect-video overflow-hidden rounded-md border border-line bg-surface">
+                <SafeImage
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="h-full w-full object-cover object-left-top"
+                  containerClassName="w-full h-full"
+                  loading="lazy"
+                />
+              </a>
+              <a href={item.href} className={`editorial-link tap-target inline-flex items-center ${ROW_TITLE}`}>
+                {item.title}
+              </a>
+              <p className="text-sm text-text-body leading-relaxed">{item.description}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
+      </Box>
+
+      <Box as="section" id="contact" className="scroll-mt-24 space-y-2">
+        <h2 className="section-title">Working together</h2>
+        <p className={ROW_BODY}>{CONSULTING_TERMS}</p>
         <ConsultingContact />
       </Box>
       </Stack>
