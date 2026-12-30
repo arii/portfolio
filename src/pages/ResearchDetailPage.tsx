@@ -338,6 +338,16 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
     );
   }
 
+  // A header link is dropped when the article body already links to the same URL.
+  const headerLink = (url?: string) => (url && !post.content.includes(url) ? url : undefined);
+  const headerLinks = {
+    pdfUrl: headerLink(matchingTool?.pdfUrl),
+    videoUrl: headerLink(matchingTool?.videoUrl),
+    playlistUrl: headerLink(matchingTool?.playlistUrl),
+    sourceUrl: headerLink(matchingTool?.sourceUrl),
+    externalUrl: headerLink(matchingTool?.externalUrl),
+  };
+
   const firstImage = [...post.content.matchAll(/!\[.*?\]\((.*?)\)/g)]
     .map((m) => m[1].split('#')[0])
     .find((url) => !/\.(mp4|webm)$/i.test(url));
@@ -528,11 +538,11 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
           </span>
         </div>
 
-        {matchingTool && (matchingTool.pdfUrl || matchingTool.videoUrl || matchingTool.playlistUrl || matchingTool.sourceUrl || matchingTool.externalUrl) && (
+        {(headerLinks.pdfUrl || headerLinks.videoUrl || headerLinks.playlistUrl || headerLinks.sourceUrl || headerLinks.externalUrl) && (
           <div className="flex flex-wrap gap-3 pt-4 border-t border-line/50">
-            {matchingTool.pdfUrl && (
+            {headerLinks.pdfUrl && (
               <a
-                href={matchingTool.pdfUrl}
+                href={headerLinks.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="action-link space-x-2"
@@ -541,9 +551,9 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 <span>Download PDF Report</span>
               </a>
             )}
-            {matchingTool.videoUrl && (
+            {headerLinks.videoUrl && (
               <a
-                href={matchingTool.videoUrl}
+                href={headerLinks.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="action-link space-x-2"
@@ -552,9 +562,9 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 <span>Watch Video Demo</span>
               </a>
             )}
-            {matchingTool.playlistUrl && (
+            {headerLinks.playlistUrl && (
               <a
-                href={matchingTool.playlistUrl}
+                href={headerLinks.playlistUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="action-link space-x-2"
@@ -563,9 +573,9 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 <span>Watch Playlist</span>
               </a>
             )}
-            {matchingTool.sourceUrl && (
+            {headerLinks.sourceUrl && (
               <a
-                href={matchingTool.sourceUrl}
+                href={headerLinks.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="action-link space-x-2"
@@ -574,15 +584,15 @@ const ResearchDetailPage: React.FC<ResearchDetailPageProps> = ({ slug, onBack })
                 <span>Source Repository</span>
               </a>
             )}
-            {matchingTool.externalUrl && !matchingTool.pdfUrl && (
+            {headerLinks.externalUrl && !matchingTool?.pdfUrl && (
               <a
-                href={matchingTool.externalUrl}
+                href={headerLinks.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="action-link space-x-2"
               >
                 <ExternalLink className="h-4 w-4 text-accent" />
-                <span>{matchingTool.externalLinkDisplayLabel || 'External Link'}</span>
+                <span>{matchingTool?.externalLinkDisplayLabel || 'External Link'}</span>
               </a>
             )}
           </div>
